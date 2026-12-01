@@ -123,6 +123,22 @@ Options :
   l'en-tête `[Orientation]` du PGN).
 - `--sortie` : fichier JSON à écrire dans `ouvertures/`.
 
+### Filtrer les lignes avec Stockfish (`filtrer_eval.py`)
+
+Pour ne garder que les lignes favorables au joueur, ce script analyse chaque
+ligne avec Stockfish et supprime celles où l'adversaire obtient plus d'un pion
+d'avantage :
+
+```bash
+python3 filtrer_eval.py ouvertures/slave.json            # analyse seule
+python3 filtrer_eval.py ouvertures/slave.json --sec      # applique et sauvegarde
+```
+
+Options : `--moteur CHEMIN` (binaire Stockfish ; sur Windows, télécharge-le
+sur github.com/official-stockfish/Stockfish/releases puis passe son chemin),
+`--seuil CP` (défaut 100 centi-pions), `--depth N` (défaut 18). À relancer
+après chaque régénération depuis le PGN.
+
 Comment les poids sont calculés :
 - L'étude est lue **avec toutes ses variantes imbriquées**. À chaque position,
   le poids d'un coup de l'ordinateur = nombre d'apparitions de ce coup
