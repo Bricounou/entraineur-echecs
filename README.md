@@ -56,6 +56,10 @@ Colin M.L. Burnett, licence GPL 2+, distribuées via Wikimedia Commons.
      nouvelle ligne.
    - « Relancer la ligne » : refaire **la même ligne** depuis le début.
    - « Menu » (ou `Échap`) : retour au menu.
+6. La liste des coups joués s'affiche dans le panneau de droite, en notation
+   française : les coups de l'ordinateur en blanc, les tiens en vert. Elle
+   reste visible en fin de ligne, pratique pour noter ou partager la ligne
+   travaillée.
 
 ## Format des fichiers d'ouvertures (`ouvertures/*.json`)
 
