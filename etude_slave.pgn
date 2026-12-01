@@ -12,7 +12,7 @@
 [UTCTime "06:55:56"]
 [Orientation "black"]
 
-1. d4 d5 2. c4 c6 { [%csl Gc8,Ge6,Gc6,Gb5][%cal Gc8g4,Ge7e6,Gd5c4,Gb7b5,Gb5c4,Gf1c4] } (2... e6 { [%csl Gc6][%cal Gc7c6] } 3. Nf3 Nf6 (3... c5) 4. g3 { [%csl Ge6][%cal Gg2a8,Gc7c6] } 4... c6 { [%csl Gc8] }) 3. cxd5 (3. e3) (3. Nf3 { [%csl Ge3][%cal Ge2e3] } 3... Nf6 { [%csl Gd5,Gb7,Ge5][%cal Gc8f5,Gd1b3,Gb3b7,Gb7b6,Ge7e5] } 4. e3 (4. Nc3 dxc4 { [%cal Gb7b5] } 5. a4 { [%csl Gc4][%cal Gb7b5,Ge2e4] } (5. e4 { [%csl Gc4][%cal Gf1c4] } 5... b5 { [%csl Gc4] }) (5. e3 b5 6. a4 { [%csl Gc8] })) (4. g3 { [%csl Gg2,Ge6,Gc8][%cal Gf1g2,Ge7e6] } 4... Bf5 5. Bg2 (5. Qb3 { [%csl Gb7] } 5... b6 { [%csl Gd5,Gc6] }) 5... e6 { [%cal Gg2b7] }) (4. Qc2 { [%csl Gf5][%cal Gc2f5,Gc8f5] })) (3. Nc3 dxc4 (3... Nf6 4. e3 (4. Nf3 dxc4 5. a4 { [%csl Ge2,Gd4] }) (4. cxd5 cxd5) 4... g6 5. Nf3 Bg7 { [%csl Gc5][%cal Gc6c5] }) (3... e5)) 3... cxd5 { [%cal Gc8c1] } *
+1. d4 d5 2. c4 c6 { [%csl Gc8,Ge6,Gc6,Gb5][%cal Gc8g4,Ge7e6,Gd5c4,Gb7b5,Gb5c4,Gf1c4] } (2... e6 { [%csl Gc6][%cal Gc7c6] } 3. Nf3 Nf6 (3... c5) 4. g3 { [%csl Ge6][%cal Gg2a8,Gc7c6] } 4... c6 { [%csl Gc8] }) 3. cxd5 (3. e3) (3. Nf3 { [%csl Ge3][%cal Ge2e3] } 3... Nf6 { [%csl Gd5,Gb7,Ge5][%cal Gc8f5,Gd1b3,Gb3b7,Gb7b6,Ge7e5] } 4. e3 (4. Nc3 dxc4 { [%cal Gb7b5] } 5. a4 { [%csl Gc4][%cal Gb7b5,Ge2e4] } (5. e4 { [%csl Gc4][%cal Gf1c4] } 5... b5 { [%csl Gc4] }) (5. e3 b5 6. a4 { [%csl Gc8] })) (4. g3 { [%csl Gg2,Ge6,Gc8][%cal Gf1g2,Ge7e6] } 4... Bf5 5. Bg2 5... e6 { [%cal Gg2b7] }) (4. Qc2 { [%csl Gf5][%cal Gc2f5,Gc8f5] })) (3. Nc3 dxc4 (3... Nf6 4. e3 (4. Nf3 dxc4 5. a4 { [%csl Ge2,Gd4] }) (4. cxd5 cxd5) 4... g6 5. Nf3 Bg7 { [%csl Gc5][%cal Gc6c5] }) (3... e5)) 3... cxd5 { [%cal Gc8c1] } *
 
 [Event "World-ch01 Steinitz-Zukertort +10-5=5"]
 [Site "USA"]
