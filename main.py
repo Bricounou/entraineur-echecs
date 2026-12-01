@@ -340,6 +340,28 @@ def texte_multi_lignes(ecran, texte, police, couleur, x, y, largeur_max):
     return y + len(lignes) * (police.get_height() + 6)
 
 
+def dessiner_historique(ecran, historique, joueur_blanc, police, x, y_haut, y_bas):
+    if not historique:
+        return
+    ecran.blit(police.render("Coups joués :", True, TEXTE), (x, y_haut))
+    y = y_haut + 26
+    hauteur_ligne = police.get_height() + 4
+    paires = list(range(0, len(historique), 2))
+    max_lignes = max(1, (y_bas - y) // hauteur_ligne)
+    if len(paires) > max_lignes:
+        paires = paires[len(paires) - max_lignes:]
+    for i in paires:
+        surf = police.render(f"{i // 2 + 1}.", True, (150, 154, 170))
+        ecran.blit(surf, (x, y))
+        x_cur = x + surf.get_width() + 7
+        for k in range(i, min(i + 2, len(historique))):
+            couleur = SUCCES if (k % 2 == 0) == joueur_blanc else TEXTE
+            surf = police.render(san_fr(historique[k]), True, couleur)
+            ecran.blit(surf, (x_cur, y))
+            x_cur += surf.get_width() + 9
+        y += hauteur_ligne
+
+
 def dessiner_boutons(ecran, boutons, police, souris):
     for label, rect, _action in boutons:
         couleur = BOUTON_SURVOL if rect.collidepoint(souris) else BOUTON
@@ -477,6 +499,11 @@ def main():
                     ecran.blit(sous, (PANNEAU_X, y + 20))
                 aide = police_petite.render("Échap : menu", True, TEXTE)
                 ecran.blit(aide, (PANNEAU_X, HAUTEUR - 50))
+            dessiner_historique(ecran, entrainement.historique,
+                                entrainement.ouverture.get("couleur_joueur", "blancs") == "blancs",
+                                police_petite, PANNEAU_X,
+                                y + (54 if not entrainement.terminee else 26),
+                                HAUTEUR - 60)
 
         pygame.display.flip()
         horloge.tick(FPS)
