@@ -53,6 +53,22 @@ def parcourir(noeud, board, trie_noeud):
         board.pop()
 
 
+def hauteur(arete):
+    if not arete["enfants"]:
+        return 0
+    return 1 + max(hauteur(e) for e in arete["enfants"].values())
+
+
+def purger(trie_noeud, ply, profondeur_min):
+    """Supprime les branches dont aucune ligne n'atteint profondeur_min demi-coups."""
+    gardes = {}
+    for san, arete in trie_noeud["enfants"].items():
+        purger(arete, ply + 1, profondeur_min)
+        if (ply + 1) + hauteur(arete) >= profondeur_min:
+            gardes[san] = arete
+    trie_noeud["enfants"] = gardes
+
+
 def convertir(trie_noeud, ply, profondeur, joueur_noirs):
     enfants = trie_noeud["enfants"]
     if not enfants or ply >= profondeur:
@@ -80,6 +96,9 @@ def main():
     parseur.add_argument("--sortie", required=True, help="fichier JSON de sortie")
     parseur.add_argument("--profondeur", type=int, default=24,
                          help="profondeur maximale en demi-coups (défaut : 24)")
+    parseur.add_argument("--profondeur-min", type=int, default=0,
+                         help="supprime les lignes plus courtes que ce nombre de "
+                              "demi-coups (défaut : 0, tout garder)")
     parseur.add_argument("--couleur", choices=("blancs", "noirs"),
                          help="force la couleur du joueur (défaut : en-tête Orientation)")
     arguments = parseur.parse_args()
@@ -96,6 +115,11 @@ def main():
         if noirs and blancs:
             print("Attention : Orientation mixte dans le PGN ; majorité retenue.")
         joueur_noirs = noirs >= blancs
+
+    if arguments.profondeur_min > 0:
+        purger(racine, 0, arguments.profondeur_min)
+        if not racine["enfants"]:
+            sys.exit("Aucune ligne n'atteint la profondeur minimale demandée.")
 
     arbre = convertir(racine, 0, arguments.profondeur, joueur_noirs)
     resultat = {
