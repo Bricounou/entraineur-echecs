@@ -95,6 +95,8 @@ class Entrainement:
         self.terminee = False
         self.dernier_coup = None
         self.heure_coup_ia = None
+        self.historique = []
+        self.reprise = None
         self.preparer_tour()
 
     def preparer_tour(self):
@@ -118,7 +120,7 @@ class Entrainement:
         self.heure_coup_ia = None
         self.selection = None
         self.coups_possibles = []
-        self.message = "Ligne terminée ! Bien joué. (Espace pour rejouer)"
+        self.message = "Ligne terminée ! Bien joué. (Espace : nouvelle ligne)"
         self.message_couleur = SUCCES
 
     def avancer(self, san):
@@ -130,9 +132,17 @@ class Entrainement:
             self.preparer_tour()
 
     def jouer_ia(self):
-        coups = list(self.noeud["ia"].keys())
-        poids = [max(1, int(self.noeud["ia"][c])) for c in coups]
-        san = random.choices(coups, weights=poids, k=1)[0]
+        if (self.reprise is not None and self.reprise < len(self.historique)
+                and self.historique[self.reprise] in self.noeud["ia"]):
+            san = self.historique[self.reprise]
+            self.reprise += 1
+            if self.reprise >= len(self.historique):
+                self.reprise = None
+        else:
+            coups = list(self.noeud["ia"].keys())
+            poids = [max(1, int(self.noeud["ia"][c])) for c in coups]
+            san = random.choices(coups, weights=poids, k=1)[0]
+            self.historique.append(san)
         move = self.board.parse_san(san)
         self.dernier_coup = move
         self.board.push(move)
@@ -149,16 +159,57 @@ class Entrainement:
         choisi = acceptes.get(move.uci())
         if choisi is None:
             self.essais += 1
-            self.message = "Coup incorrect ! La pièce reste à sa place. Réessaie."
-            self.message_couleur = ERREUR
             if self.essais >= 3 and self.noeud.get("toi"):
-                self.message += " Indice : " + self.noeud["toi"][0]
+                solutions = " ou ".join(self.noeud["toi"])
+                self.message = ("Solution : " + solutions +
+                                " — rejoue ce coup, ou clique sur « Relancer la ligne ».")
+            else:
+                self.message = "Coup incorrect ! La pièce reste à sa place. Réessaie."
+            self.message_couleur = ERREUR
             self.selection = None
             self.coups_possibles = []
             return
+        if self.reprise is not None and self.reprise < len(self.historique):
+            if choisi == self.historique[self.reprise]:
+                self.reprise += 1
+                if self.reprise >= len(self.historique):
+                    self.reprise = None
+            else:
+                self.historique = self.historique[:self.reprise] + [choisi]
+                self.reprise = None
+        else:
+            self.historique.append(choisi)
         self.dernier_coup = move
         self.board.push(move)
         self.avancer(choisi)
+
+    def relancer_ligne(self):
+        """Reprend la même ligne depuis le début : l'ordinateur rejoue ses coups,
+        l'utilisateur rejoue les siens."""
+        self.board = chess.Board()
+        self.noeud = self.ouverture["arbre"]
+        self.terminee = False
+        self.dernier_coup = None
+        self.selection = None
+        self.coups_possibles = []
+        self.essais = 0
+        self.message = ""
+        self.message_couleur = TEXTE
+        self.reprise = None
+        for i, san in enumerate(self.historique):
+            if "ia" in self.noeud:
+                if san not in self.noeud["ia"]:
+                    self.historique = []
+                    break
+                move = self.board.parse_san(san)
+                self.dernier_coup = move
+                self.board.push(move)
+                self.noeud = self.noeud["suite"][san]
+            else:
+                self.reprise = i
+                self.preparer_tour()
+                return
+        self.preparer_tour()
 
     def rejouer(self):
         self.__init__(self.ouverture)
@@ -328,10 +379,13 @@ def main():
             boutons, choix = boutons_menu_ouvertures(ouvertures, couleur_choisie, police_bouton)
         else:
             Largeur, H = PANNEAU_LARGEUR, 48
-            boutons = [("Menu", pygame.Rect(PANNEAU_X, PLATEAU_Y, Largeur, H), ("menu", None))]
+            boutons = [("Menu", pygame.Rect(PANNEAU_X, PLATEAU_Y, Largeur, H), ("menu", None)),
+                       ("Relancer la ligne",
+                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 60, Largeur, H),
+                        ("relancer", None))]
             if entrainement.terminee:
-                boutons.append(("Rejouer cette ouverture",
-                                pygame.Rect(PANNEAU_X, PLATEAU_Y + 60, Largeur, H),
+                boutons.append(("Nouvelle ligne",
+                                pygame.Rect(PANNEAU_X, PLATEAU_Y + 120, Largeur, H),
                                 ("rejouer", None)))
 
         for event in pygame.event.get():
@@ -357,6 +411,8 @@ def main():
                             etat = "couleur"
                         elif genre == "rejouer":
                             entrainement.rejouer()
+                        elif genre == "relancer":
+                            entrainement.relancer_ligne()
                         elif genre == "ouverture":
                             entrainement = Entrainement(valeur)
                             etat = "jeu"
@@ -391,7 +447,9 @@ def main():
             dessiner_boutons(ecran, boutons, police_bouton, souris)
             y = texte_multi_lignes(ecran, entrainement.message, police_texte,
                                    entrainement.message_couleur,
-                                   PANNEAU_X, PLATEAU_Y + 130, PANNEAU_LARGEUR)
+                                   PANNEAU_X,
+                                   PLATEAU_Y + (180 if entrainement.terminee else 130),
+                                   PANNEAU_LARGEUR)
             if not entrainement.terminee:
                 if "ia" in entrainement.noeud:
                     sous = police_petite.render(
