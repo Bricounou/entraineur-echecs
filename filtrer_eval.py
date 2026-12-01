@@ -1,10 +1,14 @@
-"""Filtre un fichier d'ouverture avec Stockfish : supprime les lignes
-defavorables au joueur (couleur du fichier), d'apres l'evaluation de la
-position finale de chaque ligne.
+"""Filtre et annote un fichier d'ouverture avec Stockfish.
+
+1. Analyse la position finale de chaque ligne et de chaque coup de fin de
+   ligne, du point de vue du joueur (couleur du fichier).
+2. Avec --sec : supprime les lignes defavorables au joueur (au-dela de
+   --seuil) puis enregistre les evaluations dans le JSON (cles "eval" et
+   "fins"), que main.py affiche en fin de ligne.
 
 Utilisation :
     python3 filtrer_eval.py ouvertures/slave.json            # analyse seule
-    python3 filtrer_eval.py ouvertures/slave.json --sec      # applique et sauvegarde
+    python3 filtrer_eval.py ouvertures/slave.json --sec      # purge + annotations
 
 Options :
     --moteur CHEMIN  binaire Stockfish (defaut : cherche "stockfish")
@@ -35,7 +39,21 @@ def trouver_moteur(chemin):
 def evaluer_position(moteur, board, depth):
     info = moteur.analyse(board, chess.engine.Limit(depth=depth))
     score = info["score"].white()
-    return score.score(mate_score=100000)
+    if score.is_mate():
+        return {"mate": 1 if score.moves > 0 else -1}
+    return {"cp": score.score()}
+
+
+def vers_cp(ev):
+    if "mate" in ev:
+        return 99999 * ev["mate"]
+    return ev["cp"]
+
+
+def vers_texte(ev):
+    if "mate" in ev:
+        return "#"
+    return f"{ev['cp'] / 100:+.2f}"
 
 
 def evaluer_lignes(moteur, racine, depth):
@@ -56,6 +74,28 @@ def evaluer_lignes(moteur, racine, depth):
     return evals
 
 
+def evaluer_fins(moteur, racine, depth):
+    """Evalue les coups du joueur qui terminent une ligne (pas de suite)."""
+    fins = {}
+
+    def parcourir(noeud, coups, board):
+        suite = noeud.get("suite") or {}
+        for san in noeud.get("toi", []):
+            if san not in suite:
+                b = board.copy()
+                b.push(b.parse_san(san))
+                fins[(tuple(coups), san)] = evaluer_position(moteur, b, depth)
+        for san, enfant in suite.items():
+            b = board.copy()
+            b.push(b.parse_san(san))
+            coups.append(san)
+            parcourir(enfant, coups, b)
+            coups.pop()
+
+    parcourir(racine, [], chess.Board())
+    return fins
+
+
 def purger(noeud, evals, seuil, joueur_noirs, chemin):
     """Purge en place les options defavorables ; renvoie l'eval minimale
     (point de vue blancs) des lignes restantes. Ne vide jamais un noeud :
@@ -69,14 +109,15 @@ def purger(noeud, evals, seuil, joueur_noirs, chemin):
         chemin.pop()
 
     def cote_joueur(ev):
-        return ev if joueur_noirs else -ev
+        cp = vers_cp(ev)
+        return cp if joueur_noirs else -cp
 
     gardes = {s: e for s, e in evals_options.items() if cote_joueur(e) <= seuil}
     if not gardes:
         meilleur = min(evals_options, key=lambda s: cote_joueur(evals_options[s]))
         gardes = {meilleur: evals_options[meilleur]}
         print(f"  garde la moins mauvaise : {' '.join(chemin)} {meilleur} "
-              f"({evals_options[meilleur] / 100:+.2f})")
+              f"({vers_texte(evals_options[meilleur])})")
     for san, ev in evals_options.items():
         if san not in gardes:
             del noeud["suite"][san]
@@ -84,8 +125,25 @@ def purger(noeud, evals, seuil, joueur_noirs, chemin):
                 del noeud["ia"][san]
             if "toi" in noeud and san in noeud["toi"]:
                 noeud["toi"].remove(san)
-            print(f"  supprime : {' '.join(chemin)} {san} ({ev / 100:+.2f})")
-    return min(gardes.values())
+            print(f"  supprime : {' '.join(chemin)} {san} ({vers_texte(ev)})")
+    return min(gardes.values(), key=vers_cp)
+
+
+def annoter(noeud, evals, fins, chemin):
+    """Ecrit les evaluations dans le JSON : "eval" sur les feuilles,
+    "fins" {coup: eval} sur les noeuds ou un coup termine la ligne."""
+    suite = noeud.get("suite") or {}
+    if not suite and tuple(chemin) in evals:
+        noeud["eval"] = evals[tuple(chemin)]
+    fins_noeud = {san: fins[(tuple(chemin), san)]
+                  for san in noeud.get("toi", [])
+                  if (tuple(chemin), san) in fins}
+    if fins_noeud:
+        noeud["fins"] = fins_noeud
+    for san, enfant in suite.items():
+        chemin.append(san)
+        annoter(enfant, evals, fins, chemin)
+        chemin.pop()
 
 
 def compter_lignes(noeud):
@@ -101,7 +159,8 @@ def main():
     parseur.add_argument("--seuil", type=int, default=100)
     parseur.add_argument("--depth", type=int, default=18)
     parseur.add_argument("--sec", action="store_true",
-                         help="applique la purge et sauvegarde le fichier")
+                         help="applique la purge, annote les evaluations "
+                              "et sauvegarde le fichier")
     arguments = parseur.parse_args()
 
     with open(arguments.fichier, encoding="utf-8") as f:
@@ -117,13 +176,15 @@ def main():
               f"seuil {arguments.seuil} cp pour les "
               f"{'noirs' if joueur_noirs else 'blancs'})...")
         evals = evaluer_lignes(moteur, racine, arguments.depth)
+        fins = evaluer_fins(moteur, racine, arguments.depth)
     finally:
         moteur.quit()
 
     print("Evaluations des lignes (du point de vue du joueur) :")
-    cles = sorted(evals, key=lambda c: evals[c] if joueur_noirs else -evals[c])
+    cles = sorted(evals, key=lambda c: (vers_cp(evals[c]) if joueur_noirs
+                                        else -vers_cp(evals[c])))
     for coups in cles:
-        ev = evals[coups] if joueur_noirs else -evals[coups]
+        ev = vers_cp(evals[coups]) if joueur_noirs else -vers_cp(evals[coups])
         marque = "  <-- MAUVAIS" if ev > arguments.seuil else ""
         print(f"  {ev / 100:+6.2f}  {' '.join(coups)}{marque}")
 
@@ -133,10 +194,12 @@ def main():
 
     print("Purge des lignes defavorables...")
     purger(racine, evals, arguments.seuil, joueur_noirs, [])
+    annoter(racine, evals, fins, [])
     donnees["arbre"] = racine
     with open(arguments.fichier, "w", encoding="utf-8") as f:
         json.dump(donnees, f, ensure_ascii=False, indent=1)
-    print(f"Fichier sauvegarde : {compter_lignes(racine)} lignes restantes.")
+    print(f"Fichier sauvegarde : {compter_lignes(racine)} lignes restantes, "
+          "evaluations enregistrees.")
 
 
 if __name__ == "__main__":
