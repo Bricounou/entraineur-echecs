@@ -138,8 +138,7 @@ class Entrainement:
         self.heure_coup_ia = None
         self.selection = None
         self.coups_possibles = []
-        self.message = ("Ligne terminée ! Bien joué." + self.texte_evaluation(san)
-                        + " (Espace : nouvelle ligne)")
+        self.message = "Ligne terminée ! Bien joué." + self.texte_evaluation(san)
         self.message_couleur = SUCCES
 
     def texte_evaluation(self, san):
