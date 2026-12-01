@@ -1,0 +1,76 @@
+{
+  "nom": "Italienne",
+  "couleur_joueur": "blancs",
+  "arbre": {
+    "toi": ["e4"],
+    "suite": {
+      "e4": {
+        "ia": {"e5": 100},
+        "suite": {
+          "e5": {
+            "toi": ["Nf3"],
+            "suite": {
+              "Nf3": {
+                "ia": {"Nc6": 100},
+                "suite": {
+                  "Nc6": {
+                    "toi": ["Bc4"],
+                    "suite": {
+                      "Bc4": {
+                        "ia": {"Bc5": 70, "Nf6": 30},
+                        "suite": {
+                          "Bc5": {
+                            "toi": ["c3"],
+                            "suite": {
+                              "c3": {
+                                "ia": {"Nf6": 100},
+                                "suite": {
+                                  "Nf6": {
+                                    "toi": ["d3"],
+                                    "suite": {
+                                      "d3": {
+                                        "ia": {"d6": 100},
+                                        "suite": {
+                                          "d6": {"toi": ["O-O"]}
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "Nf6": {
+                            "toi": ["d3"],
+                            "suite": {
+                              "d3": {
+                                "ia": {"Bc5": 100},
+                                "suite": {
+                                  "Bc5": {
+                                    "toi": ["c3"],
+                                    "suite": {
+                                      "c3": {
+                                        "ia": {"d6": 100},
+                                        "suite": {
+                                          "d6": {"toi": ["O-O"]}
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

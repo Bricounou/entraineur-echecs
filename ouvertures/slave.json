@@ -1,0 +1,60 @@
+{
+  "nom": "Slave",
+  "couleur_joueur": "noirs",
+  "arbre": {
+    "ia": {"d4": 100},
+    "suite": {
+      "d4": {
+        "toi": ["d5"],
+        "suite": {
+          "d5": {
+            "ia": {"c4": 100},
+            "suite": {
+              "c4": {
+                "toi": ["c6"],
+                "suite": {
+                  "c6": {
+                    "ia": {"Nf3": 100},
+                    "suite": {
+                      "Nf3": {
+                        "toi": ["Nf6"],
+                        "suite": {
+                          "Nf6": {
+                            "ia": {"Nc3": 100},
+                            "suite": {
+                              "Nc3": {
+                                "toi": ["dxc4"],
+                                "suite": {
+                                  "dxc4": {
+                                    "ia": {"a4": 100},
+                                    "suite": {
+                                      "a4": {
+                                        "toi": ["Bf5"],
+                                        "suite": {
+                                          "Bf5": {
+                                            "ia": {"e3": 100},
+                                            "suite": {
+                                              "e3": {"toi": ["e6"]}
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "nom": "Française",
+  "couleur_joueur": "noirs",
+  "arbre": {
+    "ia": {"e4": 100},
+    "suite": {
+      "e4": {
+        "toi": ["e6"],
+        "suite": {
+          "e6": {
+            "ia": {"d4": 100},
+            "suite": {
+              "d4": {
+                "toi": ["d5"],
+                "suite": {
+                  "d5": {
+                    "ia": {"Nc3": 100},
+                    "suite": {
+                      "Nc3": {
+                        "toi": ["Bb4"],
+                        "suite": {
+                          "Bb4": {
+                            "ia": {"e5": 100},
+                            "suite": {
+                              "e5": {
+                                "toi": ["c5"],
+                                "suite": {
+                                  "c5": {
+                                    "ia": {"a3": 100},
+                                    "suite": {
+                                      "a3": {
+                                        "toi": ["Bxc3+"],
+                                        "suite": {
+                                          "Bxc3+": {
+                                            "ia": {"bxc3": 100},
+                                            "suite": {
+                                              "bxc3": {"toi": ["Ne7"]}
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

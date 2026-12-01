@@ -1,0 +1,40 @@
+{
+  "nom": "Scandinave",
+  "couleur_joueur": "noirs",
+  "arbre": {
+    "ia": {"e4": 100},
+    "suite": {
+      "e4": {
+        "toi": ["d5"],
+        "suite": {
+          "d5": {
+            "ia": {"exd5": 100},
+            "suite": {
+              "exd5": {
+                "toi": ["Qxd5"],
+                "suite": {
+                  "Qxd5": {
+                    "ia": {"Nc3": 100},
+                    "suite": {
+                      "Nc3": {
+                        "toi": ["Qa5"],
+                        "suite": {
+                          "Qa5": {
+                            "ia": {"Nf3": 100},
+                            "suite": {
+                              "Nf3": {"toi": ["c6"]}
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
