@@ -233,6 +233,7 @@ class Entrainement:
             self.historique.append(choisi)
         self.dernier_coup = move
         self.board.push(move)
+        self.case_erreur = None
         self.avancer(choisi)
 
     def relancer_ligne(self):
