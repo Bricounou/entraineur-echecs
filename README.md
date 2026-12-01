@@ -111,6 +111,10 @@ python3 pgn_vers_ouvertures.py etude_slave.pgn --nom Slave --sortie ouvertures/s
 Options :
 - `--profondeur N` : profondeur maximale des lignes en demi-coups (défaut 24,
   soit 12 coups) — coupe les longues parties de référence qui vont jusqu'au mat.
+- `--profondeur-min N` : supprime les lignes plus courtes que N demi-coups
+  (défaut 0 = tout garder). Utile pour éliminer les sondes très courtes d'une
+  étude ; `slave.json` est générée avec `--profondeur-min 10` (5 coups joués
+  minimum).
 - `--couleur blancs|noirs` : force la couleur du joueur (sinon déduite de
   l'en-tête `[Orientation]` du PGN).
 - `--sortie` : fichier JSON à écrire dans `ouvertures/`.
