@@ -382,11 +382,10 @@ def main():
             boutons = [("Menu", pygame.Rect(PANNEAU_X, PLATEAU_Y, Largeur, H), ("menu", None)),
                        ("Relancer la ligne",
                         pygame.Rect(PANNEAU_X, PLATEAU_Y + 60, Largeur, H),
-                        ("relancer", None))]
-            if entrainement.terminee:
-                boutons.append(("Nouvelle ligne",
-                                pygame.Rect(PANNEAU_X, PLATEAU_Y + 120, Largeur, H),
-                                ("rejouer", None)))
+                        ("relancer", None)),
+                       ("Nouvelle ligne",
+                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 120, Largeur, H),
+                        ("rejouer", None))]
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -447,9 +446,7 @@ def main():
             dessiner_boutons(ecran, boutons, police_bouton, souris)
             y = texte_multi_lignes(ecran, entrainement.message, police_texte,
                                    entrainement.message_couleur,
-                                   PANNEAU_X,
-                                   PLATEAU_Y + (180 if entrainement.terminee else 130),
-                                   PANNEAU_LARGEUR)
+                                   PANNEAU_X, PLATEAU_Y + 180, PANNEAU_LARGEUR)
             if not entrainement.terminee:
                 if "ia" in entrainement.noeud:
                     sous = police_petite.render(

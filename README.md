@@ -50,9 +50,11 @@ Colin M.L. Burnett, licence GPL 2+, distribuées via Wikimedia Commons.
    coup (l'ordinateur rejoue exactement ses coups précédents) pour que tu
    répètes la ligne qui t'a posé problème. Si tu changes de réponse en cours de
    route, la suite s'adapte naturellement.
-5. Fin de ligne : message de succès, `Espace` ou « Nouvelle ligne » pour une
-   ligne aléatoire, « Relancer la ligne » pour la refaire à l'identique,
-   `Échap` pour le menu.
+5. Les trois boutons du panneau sont disponibles à tout moment :
+   - « Nouvelle ligne » (ou `Espace` en fin de ligne) : tirage pondéré d'une
+     nouvelle ligne.
+   - « Relancer la ligne » : refaire **la même ligne** depuis le début.
+   - « Menu » (ou `Échap`) : retour au menu.
 
 ## Format des fichiers d'ouvertures (`ouvertures/*.json`)
 
