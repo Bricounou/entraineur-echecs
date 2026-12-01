@@ -23,6 +23,7 @@ FOND = (39, 43, 54)
 CLAIRE = (240, 217, 181)
 FONCEE = (181, 136, 99)
 SURLIGNAGE = (155, 199, 0)
+SURLIGNAGE_ROUGE = (214, 79, 64)
 ALPHA_SURLIGNAGE = 0.41
 TEXTE = (235, 235, 235)
 BOUTON = (72, 78, 96)
@@ -40,6 +41,11 @@ POLICES_GLYPHES = ["segoeuisymbol", "applesymbols", "dejavusans", "freesans", "a
 def teinte_surlignage(couleur_case):
     return tuple(int((1 - ALPHA_SURLIGNAGE) * c + ALPHA_SURLIGNAGE * s)
                  for c, s in zip(couleur_case, SURLIGNAGE))
+
+
+def teinte_erreur(couleur_case):
+    return tuple(int((1 - ALPHA_SURLIGNAGE) * c + ALPHA_SURLIGNAGE * s)
+                 for c, s in zip(couleur_case, SURLIGNAGE_ROUGE))
 
 
 def charger_pieces(taille):
@@ -115,6 +121,8 @@ class Entrainement:
         self.heure_coup_ia = None
         self.historique = []
         self.reprise = None
+        self.case_erreur = None
+        self.erreur_vive = False
         self.preparer_tour()
 
     def preparer_tour(self):
@@ -128,7 +136,12 @@ class Entrainement:
             self.message_couleur = TEXTE
             self.heure_coup_ia = pygame.time.get_ticks() + DELAI_COUP_IA
         elif "toi" in self.noeud:
-            self.message = "À toi de jouer : trouve le meilleur coup."
+            if self.erreur_vive:
+                self.erreur_vive = False
+                self.message = "À toi de jouer : les Blancs viennent de fauter " \
+                               "(case en rouge). Punis-les !"
+            else:
+                self.message = "À toi de jouer : trouve le meilleur coup."
             self.message_couleur = TEXTE
         else:
             self.marquer_terminee()
@@ -178,6 +191,10 @@ class Entrainement:
             poids = [max(1, int(self.noeud["ia"][c])) for c in coups]
             san = random.choices(coups, weights=poids, k=1)[0]
             self.historique.append(san)
+        err = self.noeud.get("erreur") or {}
+        if err.get("san") == san and "case" in err:
+            self.case_erreur = chess.parse_square(err["case"])
+            self.erreur_vive = True
         move = self.board.parse_san(san)
         self.dernier_coup = move
         self.board.push(move)
@@ -231,6 +248,8 @@ class Entrainement:
         self.message = ""
         self.message_couleur = TEXTE
         self.reprise = None
+        self.case_erreur = None
+        self.erreur_vive = False
         for i, san in enumerate(self.historique):
             if "ia" in self.noeud:
                 if san not in self.noeud["ia"]:
@@ -316,10 +335,14 @@ def dessiner_plateau(ecran, board, police, police_coords, entrainement, pieces):
             rect = pygame.Rect(PLATEAU_X + col * TAILLE_CASE, PLATEAU_Y + ligne * TAILLE_CASE,
                                TAILLE_CASE, TAILLE_CASE)
             couleur_base = CLAIRE if (ligne + col) % 2 == 0 else FONCEE
-            surlignee = case == entrainement.selection or (
-                entrainement.dernier_coup and case in (entrainement.dernier_coup.from_square,
-                                                       entrainement.dernier_coup.to_square))
-            couleur = teinte_surlignage(couleur_base) if surlignee else couleur_base
+            if entrainement.case_erreur is not None and case == entrainement.case_erreur:
+                couleur = teinte_erreur(couleur_base)
+            elif case == entrainement.selection or (
+                    entrainement.dernier_coup and case in (entrainement.dernier_coup.from_square,
+                                                           entrainement.dernier_coup.to_square)):
+                couleur = teinte_surlignage(couleur_base)
+            else:
+                couleur = couleur_base
             pygame.draw.rect(ecran, couleur, rect)
 
             couleur_coords = FONCEE if couleur_base == CLAIRE else CLAIRE
