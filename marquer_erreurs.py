@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Marque le coup blanc fautif des lignes favorables aux Noirs.
+"""Marque le coup fautif de l'adversaire dans les lignes favorables au joueur.
 
 Stockfish analyse chaque ligne dont l'evaluation finale est a l'avantage
-des Noirs, repere le coup blanc apres lequel l'evaluation s'effondre
-(l'erreur blanche) et l'enregistre dans le JSON :
+du joueur, repere le coup de l'adversaire apres lequel l'evaluation
+s'effondre (son erreur) et l'enregistre dans le JSON :
 
     "erreur": {"san": "Qxb7", "case": "b7"}
 
@@ -12,8 +12,9 @@ main.py surligne ensuite la case en rouge quand l'ordinateur joue ce coup.
 Usage :
     python marquer_erreurs.py ouvertures/slave.json [--moteur CHEMIN] [--depth 16]
 
-Ne modifie que les ouvertures jouees par les Noirs ; necessite Stockfish
-(telechargeable sur github.com/official-stockfish/Stockfish/releases).
+Necessite Stockfish (telechargeable sur
+github.com/official-stockfish/Stockfish/releases) et les evaluations
+de filtrer_eval.py --sec.
 """
 import argparse
 import json
@@ -24,7 +25,7 @@ import chess.engine
 
 SEUIL_ERREUR = 120
 SEUIL_SECOURS = 60
-SEUIL_AVANTAGE_NOIRS = -50
+SEUIL_AVANTAGE_JOUEUR = 50
 
 
 def vers_cp(ev):
@@ -44,32 +45,38 @@ def evaluer_position(moteur, board, depth, memo):
     return cp
 
 
-def trouver_erreur(moteur, coups, depth, memo):
-    """Retourne (san, case) du premier coup blanc fautif de la ligne, ou None."""
+def trouver_erreur(moteur, coups, depth, memo, adversaire_blancs):
+    """Retourne l'index du premier coup fautif de l'adversaire, ou None."""
     board = chess.Board()
     evals = [evaluer_position(moteur, board, depth, memo)]
     for san in coups:
         board.push_san(san)
         evals.append(evaluer_position(moteur, board, depth, memo))
-    chutes = [(evals[i] - evals[i + 1], i) for i in range(0, len(coups), 2)]
-    for chute, i in chutes:
-        if chute >= SEUIL_ERREUR:
+    chutes = []
+    premier = 0 if adversaire_blancs else 1
+    for i in range(premier, len(coups), 2):
+        perte = evals[i] - evals[i + 1] if adversaire_blancs else evals[i + 1] - evals[i]
+        chutes.append((perte, i))
+    for perte, i in chutes:
+        if perte >= SEUIL_ERREUR:
             return i
-    chute, i = max(chutes)
-    if chute >= SEUIL_SECOURS:
+    perte, i = max(chutes)
+    if perte >= SEUIL_SECOURS:
         return i
     return None
 
 
-def marquer(racine, moteur, depth):
+def marquer(racine, moteur, depth, joueur_noirs):
     stats = {"lignes": 0, "marquees": 0}
     memo = {}
 
     def marche(noeud, coups, noeuds_ia):
         if "eval" in noeud:
-            stats["lignes"] += 1
-            if vers_cp(noeud["eval"]) <= SEUIL_AVANTAGE_NOIRS:
-                idx = trouver_erreur(moteur, coups, depth, memo)
+            cp = vers_cp(noeud["eval"])
+            cote_joueur = -cp if joueur_noirs else cp
+            if cote_joueur >= SEUIL_AVANTAGE_JOUEUR:
+                stats["lignes"] += 1
+                idx = trouver_erreur(moteur, coups, depth, memo, joueur_noirs)
                 if idx is not None:
                     board = chess.Board()
                     for san in coups[:idx + 1]:
@@ -98,18 +105,16 @@ def main():
 
     with open(args.fichier, encoding="utf-8") as f:
         donnees = json.load(f)
-    if donnees.get("couleur_joueur") != "noirs":
-        print("Ce script ne marque que les ouvertures jouees par les Noirs.")
-        return
+    joueur_noirs = donnees.get("couleur_joueur", "blancs") == "noirs"
 
     with chess.engine.SimpleEngine.popen_uci(args.moteur) as moteur:
         moteur.configure({"Threads": 4, "Hash": 512})
-        stats = marquer(donnees["arbre"], moteur, args.depth)
+        stats = marquer(donnees["arbre"], moteur, args.depth, joueur_noirs)
 
     with open(args.fichier, "w", encoding="utf-8") as f:
         json.dump(donnees, f, ensure_ascii=False, indent=2)
-    print(f"Lignes a avantage noir : {stats['lignes']}, "
-          f"erreurs blanches marquees : {stats['marquees']}")
+    print(f"Lignes a avantage joueur : {stats['lignes']}, "
+          f"erreurs adverses marquees : {stats['marquees']}")
 
 
 if __name__ == "__main__":
