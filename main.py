@@ -133,18 +133,36 @@ class Entrainement:
         else:
             self.marquer_terminee()
 
-    def marquer_terminee(self):
+    def marquer_terminee(self, san=None):
         self.terminee = True
         self.heure_coup_ia = None
         self.selection = None
         self.coups_possibles = []
-        self.message = "Ligne terminée ! Bien joué. (Espace : nouvelle ligne)"
+        self.message = ("Ligne terminée ! Bien joué." + self.texte_evaluation(san)
+                        + " (Espace : nouvelle ligne)")
         self.message_couleur = SUCCES
+
+    def texte_evaluation(self, san):
+        if san is None:
+            return ""
+        ev = (self.noeud.get("fins") or {}).get(san)
+        if not ev:
+            return ""
+        if "mate" in ev:
+            return f" Évaluation : mat pour les " \
+                   f"{'Blancs' if ev['mate'] > 0 else 'Noirs'}."
+        cp = ev["cp"]
+        if self.ouverture.get("couleur_joueur", "blancs") == "noirs":
+            cp = -cp
+        if abs(cp) < 50:
+            return " Évaluation : position équilibrée."
+        cote = "Noirs" if cp > 0 else "Blancs"
+        return f" Évaluation : avantage aux {cote} ({abs(cp) / 100:.1f})."
 
     def avancer(self, san):
         suivant = self.noeud.get("suite", {}).get(san)
         if suivant is None:
-            self.marquer_terminee()
+            self.marquer_terminee(san)
         else:
             self.noeud = suivant
             self.preparer_tour()

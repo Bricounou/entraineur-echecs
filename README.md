@@ -56,7 +56,11 @@ Colin M.L. Burnett, licence GPL 2+, distribuées via Wikimedia Commons.
      nouvelle ligne.
    - « Relancer la ligne » : refaire **la même ligne** depuis le début.
    - « Menu » (ou `Échap`) : retour au menu.
-6. La liste des coups joués s'affiche dans le panneau de droite, en notation
+6. En fin de ligne, l'**évaluation Stockfish** de la position finale est
+   affichée (par ex. « Évaluation : avantage aux Noirs (0.6). »). Les
+   évaluations sont précalculées par `filtrer_eval.py --sec` et stockées dans
+   le JSON : aucune installation de Stockfish n'est nécessaire pour jouer.
+7. La liste des coups joués s'affiche dans le panneau de droite, en notation
    française : les coups de l'ordinateur en blanc, les tiens en vert. Elle
    reste visible en fin de ligne, pratique pour noter ou partager la ligne
    travaillée.
@@ -65,7 +69,9 @@ Colin M.L. Burnett, licence GPL 2+, distribuées via Wikimedia Commons.
 
 Chaque fichier décrit un arbre de variantes. Un nud contient soit
 `ia` (coups de l'ordinateur avec poids), soit `toi` (coups considérés bons), et
-éventuellement `suite` (les nuds enfants, indexés par le coup joué en SAN) :
+éventuellement `suite` (les nuds enfants, indexés par le coup joué en SAN).
+Les clés facultatives `eval` (feuilles) et `fins` (évaluation des coups
+qui terminent une ligne) sont ajoutées par `filtrer_eval.py --sec` :
 
 ```json
 {
