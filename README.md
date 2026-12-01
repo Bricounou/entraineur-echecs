@@ -25,6 +25,16 @@ Le dépôt contient une configuration `.devcontainer/` avec un bureau virtuel :
 
 Offert jusqu'à ~60 h par mois avec un compte GitHub gratuit.
 
+## Design
+
+Le rendu reprend l'apparence de lichess : pièces « cburnett », couleurs de plateau
+`#F0D9B5` / `#B58863`, surbrillance jaune-vert (calculée comme sur lichess :
+mélange du vert `#9BC700` à 41 % sur la couleur de la case) à la fois pour la
+case sélectionnée et pour les cases du dernier coup joué, coordonnées intégrées aux cases.
+
+Les pièces (PNG dans `assets/pieces/`) sont l'ensemble « cburnett » de
+Colin M.L. Burnett, licence GPL 2+, distribuées via Wikimedia Commons.
+
 ## Utilisation
 
 1. Menu 1 : choisir **Blancs** ou **Noirs** (l'échiquier se retourne si tu prends les noirs).
