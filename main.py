@@ -16,14 +16,14 @@ FPS = 60
 DELAI_COUP_IA = 500  # ms
 
 DOSSIER_OUVERTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ouvertures")
+DOSSIER_PIECES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "pieces")
 
-# Couleurs
+# Couleurs (plateau et surbrillance identiques à lichess)
 FOND = (39, 43, 54)
 CLAIRE = (240, 217, 181)
 FONCEE = (181, 136, 99)
-SELECTION = (246, 246, 105)
-COUP_POSSIBLE = (130, 151, 105)
-DERNIER_COUP = (205, 210, 120)
+SURLIGNAGE = (155, 199, 0)
+ALPHA_SURLIGNAGE = 0.41
 TEXTE = (235, 235, 235)
 BOUTON = (72, 78, 96)
 BOUTON_SURVOL = (94, 102, 124)
@@ -32,6 +32,22 @@ SUCCES = (130, 200, 120)
 
 GLYPHES = {'P': '♟', 'N': '♞', 'B': '♝', 'R': '♜', 'Q': '♛', 'K': '♚'}
 POLICES_GLYPHES = ["segoeuisymbol", "applesymbols", "dejavusans", "freesans", "arial"]
+
+
+def teinte_surlignage(couleur_case):
+    return tuple(int((1 - ALPHA_SURLIGNAGE) * c + ALPHA_SURLIGNAGE * s)
+                 for c, s in zip(couleur_case, SURLIGNAGE))
+
+
+def charger_pieces(taille):
+    images = {}
+    for blanc, prefixe in ((True, 'w'), (False, 'b')):
+        for lettre in GLYPHES:
+            chemin = os.path.join(DOSSIER_PIECES, f"{prefixe}{lettre}.png")
+            if os.path.isfile(chemin):
+                image = pygame.image.load(chemin).convert_alpha()
+                images[(blanc, lettre)] = pygame.transform.smoothscale(image, (taille, taille))
+    return images
 
 
 def obtenir_police(taille):
@@ -79,6 +95,8 @@ class Entrainement:
         self.terminee = False
         self.dernier_coup = None
         self.heure_coup_ia = None
+        self.historique = []
+        self.reprise = None
         self.preparer_tour()
 
     def preparer_tour(self):
@@ -102,7 +120,7 @@ class Entrainement:
         self.heure_coup_ia = None
         self.selection = None
         self.coups_possibles = []
-        self.message = "Ligne terminée ! Bien joué. (Espace pour rejouer)"
+        self.message = "Ligne terminée ! Bien joué. (Espace : nouvelle ligne)"
         self.message_couleur = SUCCES
 
     def avancer(self, san):
@@ -114,9 +132,17 @@ class Entrainement:
             self.preparer_tour()
 
     def jouer_ia(self):
-        coups = list(self.noeud["ia"].keys())
-        poids = [max(1, int(self.noeud["ia"][c])) for c in coups]
-        san = random.choices(coups, weights=poids, k=1)[0]
+        if (self.reprise is not None and self.reprise < len(self.historique)
+                and self.historique[self.reprise] in self.noeud["ia"]):
+            san = self.historique[self.reprise]
+            self.reprise += 1
+            if self.reprise >= len(self.historique):
+                self.reprise = None
+        else:
+            coups = list(self.noeud["ia"].keys())
+            poids = [max(1, int(self.noeud["ia"][c])) for c in coups]
+            san = random.choices(coups, weights=poids, k=1)[0]
+            self.historique.append(san)
         move = self.board.parse_san(san)
         self.dernier_coup = move
         self.board.push(move)
@@ -133,16 +159,57 @@ class Entrainement:
         choisi = acceptes.get(move.uci())
         if choisi is None:
             self.essais += 1
-            self.message = "Coup incorrect ! La pièce reste à sa place. Réessaie."
-            self.message_couleur = ERREUR
             if self.essais >= 3 and self.noeud.get("toi"):
-                self.message += " Indice : " + self.noeud["toi"][0]
+                solutions = " ou ".join(self.noeud["toi"])
+                self.message = ("Solution : " + solutions +
+                                " — rejoue ce coup, ou clique sur « Relancer la ligne ».")
+            else:
+                self.message = "Coup incorrect ! La pièce reste à sa place. Réessaie."
+            self.message_couleur = ERREUR
             self.selection = None
             self.coups_possibles = []
             return
+        if self.reprise is not None and self.reprise < len(self.historique):
+            if choisi == self.historique[self.reprise]:
+                self.reprise += 1
+                if self.reprise >= len(self.historique):
+                    self.reprise = None
+            else:
+                self.historique = self.historique[:self.reprise] + [choisi]
+                self.reprise = None
+        else:
+            self.historique.append(choisi)
         self.dernier_coup = move
         self.board.push(move)
         self.avancer(choisi)
+
+    def relancer_ligne(self):
+        """Reprend la même ligne depuis le début : l'ordinateur rejoue ses coups,
+        l'utilisateur rejoue les siens."""
+        self.board = chess.Board()
+        self.noeud = self.ouverture["arbre"]
+        self.terminee = False
+        self.dernier_coup = None
+        self.selection = None
+        self.coups_possibles = []
+        self.essais = 0
+        self.message = ""
+        self.message_couleur = TEXTE
+        self.reprise = None
+        for i, san in enumerate(self.historique):
+            if "ia" in self.noeud:
+                if san not in self.noeud["ia"]:
+                    self.historique = []
+                    break
+                move = self.board.parse_san(san)
+                self.dernier_coup = move
+                self.board.push(move)
+                self.noeud = self.noeud["suite"][san]
+            else:
+                self.reprise = i
+                self.preparer_tour()
+                return
+        self.preparer_tour()
 
     def rejouer(self):
         self.__init__(self.ouverture)
@@ -187,7 +254,10 @@ class Entrainement:
 
 
 # --- RENDU ---
-def dessiner_piece(ecran, police, symbole, blanc, rect):
+def dessiner_piece(ecran, police, symbole, blanc, rect, image=None):
+    if image is not None:
+        ecran.blit(image, image.get_rect(center=rect.center))
+        return
     if blanc:
         for dx, dy in ((2, 2), (-2, 2), (2, -2), (-2, -2)):
             ombre = police.render(symbole, True, (20, 20, 20))
@@ -201,7 +271,7 @@ def dessiner_piece(ecran, police, symbole, blanc, rect):
     ecran.blit(texte, texte.get_rect(center=rect.center))
 
 
-def dessiner_plateau(ecran, board, police, police_coords, entrainement):
+def dessiner_plateau(ecran, board, police, police_coords, entrainement, pieces):
     for ligne in range(8):
         for col in range(8):
             if entrainement.vue_inversee:
@@ -210,33 +280,28 @@ def dessiner_plateau(ecran, board, police, police_coords, entrainement):
                 case = chess.square(col, 7 - ligne)
             rect = pygame.Rect(PLATEAU_X + col * TAILLE_CASE, PLATEAU_Y + ligne * TAILLE_CASE,
                                TAILLE_CASE, TAILLE_CASE)
-            couleur = CLAIRE if (ligne + col) % 2 == 0 else FONCEE
-            if case == entrainement.selection:
-                couleur = SELECTION
-            elif entrainement.dernier_coup and case in (entrainement.dernier_coup.from_square,
-                                                        entrainement.dernier_coup.to_square):
-                couleur = DERNIER_COUP
+            couleur_base = CLAIRE if (ligne + col) % 2 == 0 else FONCEE
+            surlignee = case == entrainement.selection or (
+                entrainement.dernier_coup and case in (entrainement.dernier_coup.from_square,
+                                                       entrainement.dernier_coup.to_square))
+            couleur = teinte_surlignage(couleur_base) if surlignee else couleur_base
             pygame.draw.rect(ecran, couleur, rect)
 
-            if case in entrainement.coups_possibles:
-                centre = rect.center
-                pygame.draw.circle(ecran, COUP_POSSIBLE, centre, TAILLE_CASE // 6)
+            couleur_coords = FONCEE if couleur_base == CLAIRE else CLAIRE
+            if ligne == 7:
+                lettre = chr(ord('a') + (7 - col if entrainement.vue_inversee else col))
+                surf = police_coords.render(lettre, True, couleur_coords)
+                ecran.blit(surf, surf.get_rect(bottomright=(rect.right - 4, rect.bottom - 3)))
+            if col == 0:
+                numero = str(ligne + 1 if entrainement.vue_inversee else 8 - ligne)
+                surf = police_coords.render(numero, True, couleur_coords)
+                ecran.blit(surf, surf.get_rect(topleft=(rect.left + 4, rect.top + 3)))
 
             piece = board.piece_at(case)
             if piece:
                 dessiner_piece(ecran, police, GLYPHES[piece.symbol().upper()],
-                               piece.color == chess.WHITE, rect)
-
-    for col in range(8):
-        lettre = chr(ord('a') + (7 - col if entrainement.vue_inversee else col))
-        surf = police_coords.render(lettre, True, TEXTE)
-        ecran.blit(surf, surf.get_rect(midbottom=(PLATEAU_X + col * TAILLE_CASE + TAILLE_CASE // 2,
-                                                  PLATEAU_Y + 8 * TAILLE_CASE + 4)))
-    for lig in range(8):
-        numero = str(ligne + 1 if entrainement.vue_inversee else 8 - ligne)
-        surf = police_coords.render(numero, True, TEXTE)
-        ecran.blit(surf, surf.get_rect(midright=(PLATEAU_X - 6,
-                                                 PLATEAU_Y + lig * TAILLE_CASE + TAILLE_CASE // 2)))
+                               piece.color == chess.WHITE, rect,
+                               pieces.get((piece.color == chess.WHITE, piece.symbol().upper())))
 
 
 def texte_multi_lignes(ecran, texte, police, couleur, x, y, largeur_max):
@@ -295,12 +360,14 @@ def main():
     police_texte = pygame.font.SysFont(None, 26)
     police_petite = pygame.font.SysFont(None, 20)
     police_pieces = obtenir_police(int(TAILLE_CASE * 0.78))
-    police_coords = pygame.font.SysFont(None, 20)
+    police_coords = pygame.font.SysFont(None, int(TAILLE_CASE * 0.22))
+    pieces = charger_pieces(TAILLE_CASE)
 
     ouvertures = charger_ouvertures()
     etat = "couleur"
     couleur_choisie = "blancs"
     entrainement = None
+    choix = []
     autoquit_ms = int(os.environ.get("CHESS_AUTOQUIT_MS", "0"))
     debut = pygame.time.get_ticks()
 
@@ -312,11 +379,13 @@ def main():
             boutons, choix = boutons_menu_ouvertures(ouvertures, couleur_choisie, police_bouton)
         else:
             Largeur, H = PANNEAU_LARGEUR, 48
-            boutons = [("Menu", pygame.Rect(PANNEAU_X, PLATEAU_Y, Largeur, H), ("menu", None))]
-            if entrainement.terminee:
-                boutons.append(("Rejouer cette ouverture",
-                                pygame.Rect(PANNEAU_X, PLATEAU_Y + 60, Largeur, H),
-                                ("rejouer", None)))
+            boutons = [("Menu", pygame.Rect(PANNEAU_X, PLATEAU_Y, Largeur, H), ("menu", None)),
+                       ("Relancer la ligne",
+                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 60, Largeur, H),
+                        ("relancer", None)),
+                       ("Nouvelle ligne",
+                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 120, Largeur, H),
+                        ("rejouer", None))]
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -341,6 +410,8 @@ def main():
                             etat = "couleur"
                         elif genre == "rejouer":
                             entrainement.rejouer()
+                        elif genre == "relancer":
+                            entrainement.relancer_ligne()
                         elif genre == "ouverture":
                             entrainement = Entrainement(valeur)
                             etat = "jeu"
@@ -370,11 +441,12 @@ def main():
                     " dans le dossier ouvertures/", True, ERREUR)
                 ecran.blit(msg, msg.get_rect(center=(LARGEUR // 2, 420)))
         else:
-            dessiner_plateau(ecran, entrainement.board, police_pieces, police_coords, entrainement)
+            dessiner_plateau(ecran, entrainement.board, police_pieces, police_coords,
+                             entrainement, pieces)
             dessiner_boutons(ecran, boutons, police_bouton, souris)
             y = texte_multi_lignes(ecran, entrainement.message, police_texte,
                                    entrainement.message_couleur,
-                                   PANNEAU_X, PLATEAU_Y + 130, PANNEAU_LARGEUR)
+                                   PANNEAU_X, PLATEAU_Y + 180, PANNEAU_LARGEUR)
             if not entrainement.terminee:
                 if "ia" in entrainement.noeud:
                     sous = police_petite.render(
