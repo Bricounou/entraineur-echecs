@@ -1,0 +1,75 @@
+{
+  "nom": "Espagnole",
+  "couleur_joueur": "blancs",
+  "arbre": {
+    "toi": ["e4"],
+    "suite": {
+      "e4": {
+        "ia": {"e5": 100},
+        "suite": {
+          "e5": {
+            "toi": ["Nf3"],
+            "suite": {
+              "Nf3": {
+                "ia": {"Nc6": 100},
+                "suite": {
+                  "Nc6": {
+                    "toi": ["Bb5"],
+                    "suite": {
+                      "Bb5": {
+                        "ia": {"a6": 100},
+                        "suite": {
+                          "a6": {
+                            "toi": ["Ba4"],
+                            "suite": {
+                              "Ba4": {
+                                "ia": {"Nf6": 100},
+                                "suite": {
+                                  "Nf6": {
+                                    "toi": ["O-O"],
+                                    "suite": {
+                                      "O-O": {
+                                        "ia": {"Be7": 100},
+                                        "suite": {
+                                          "Be7": {
+                                            "toi": ["Re1"],
+                                            "suite": {
+                                              "Re1": {
+                                                "ia": {"b5": 100},
+                                                "suite": {
+                                                  "b5": {
+                                                    "toi": ["Bb3"],
+                                                    "suite": {
+                                                      "Bb3": {
+                                                        "ia": {"d6": 100},
+                                                        "suite": {
+                                                          "d6": {"toi": ["c3"]}
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "nom": "Écossaise",
+  "couleur_joueur": "blancs",
+  "arbre": {
+    "toi": ["e4"],
+    "suite": {
+      "e4": {
+        "ia": {"e5": 100},
+        "suite": {
+          "e5": {
+            "toi": ["Nf3"],
+            "suite": {
+              "Nf3": {
+                "ia": {"Nc6": 100},
+                "suite": {
+                  "Nc6": {
+                    "toi": ["d4"],
+                    "suite": {
+                      "d4": {
+                        "ia": {"exd4": 100},
+                        "suite": {
+                          "exd4": {
+                            "toi": ["Nxd4"],
+                            "suite": {
+                              "Nxd4": {
+                                "ia": {"Nf6": 60, "Bc5": 40},
+                                "suite": {
+                                  "Nf6": {
+                                    "toi": ["Nxc6"],
+                                    "suite": {
+                                      "Nxc6": {
+                                        "ia": {"bxc6": 100},
+                                        "suite": {
+                                          "bxc6": {"toi": ["e5"]}
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "Bc5": {
+                                    "toi": ["Nb3"],
+                                    "suite": {
+                                      "Nb3": {
+                                        "ia": {"Bb6": 100},
+                                        "suite": {
+                                          "Bb6": {"toi": ["Be2"]}
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

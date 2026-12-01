@@ -1,0 +1,67 @@
+# Entraîneur d'ouvertures d'échecs
+
+Jeu d'échecs en Python (pygame + python-chess) conçu pour **travailler les ouvertures** :
+tu choisis ta couleur puis une ouverture, l'ordinateur joue des coups tirés au hasard
+(poids pondérés) dans l'ouverture, et tu dois répondre à chaque fois par le meilleur coup.
+En cas d'erreur, la pièce reste à sa place et un message t'invite à réessayer
+(un indice s'affiche après 3 essais ratés).
+
+## Installation
+
+```bash
+pip install pygame chess
+python3 main.py
+```
+
+## Utilisation
+
+1. Menu 1 : choisir **Blancs** ou **Noirs** (l'échiquier se retourne si tu prends les noirs).
+2. Menu 2 : choisir l'ouverture.
+   - Blancs : Écossaise, Espagnole, Italienne.
+   - Noirs : Slave, Française, Scandinave.
+3. Entraînement : clique sur une pièce puis sur sa case d'arrivée.
+   - Bon coup : l'ordinateur enchaîne avec un coup tiré au hasard pondéré.
+   - Mauvais coup : message d'erreur, la pièce ne bouge pas, tu réessayes.
+4. Fin de ligne : message de succès, `Espace` ou le bouton pour rejouer, `Échap` pour le menu.
+
+## Format des fichiers d'ouvertures (`ouvertures/*.json`)
+
+Chaque fichier décrit un arbre de variantes. Un nud contient soit
+`ia` (coups de l'ordinateur avec poids), soit `toi` (coups considérés bons), et
+éventuellement `suite` (les nuds enfants, indexés par le coup joué en SAN) :
+
+```json
+{
+  "nom": "Française",
+  "couleur_joueur": "noirs",
+  "arbre": {
+    "ia": {"e4": 100},
+    "suite": {
+      "e4": {
+        "toi": ["e6"],
+        "suite": {
+          "e6": { "ia": {"d4": 80, "Nc3": 20} }
+        }
+      }
+    }
+  }
+}
+```
+
+Règles :
+- `couleur_joueur` : `"blancs"` ou `"noirs"` — détermine dans quel menu l'ouverture apparaît
+  et qui commence l'arbre (`ia` si l'ordinateur a l'initiative, `toi` si c'est toi).
+- Coups en notation SAN anglaise : `Nf3`, `exd4`, `Bxc3+`, `O-O`, `O-O-O`.
+- Poids : tout nombre positif ; un coup avec poids 80 sort en moyenne 4 fois plus
+  souvent qu'un coup avec poids 20.
+- Plusieurs coups dans `toi` = plusieurs réponses acceptées.
+- Un nud sans `suite` (ou sans enfant pour le coup joué) termine la ligne.
+
+Après avoir modifié ou ajouté un fichier, vérifie-le :
+
+```bash
+python3 verifier_ouvertures.py
+```
+
+Il signale les coups illégaux ou mal orthographiés, les poids invalides, les nuds
+incohérents et les erreurs d'alternance (qui doit jouer à quel nud).
