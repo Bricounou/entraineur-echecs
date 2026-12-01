@@ -64,6 +64,10 @@ Colin M.L. Burnett, licence GPL 2+, distribuées via Wikimedia Commons.
    française : les coups de l'ordinateur en blanc, les tiens en vert. Elle
    reste visible en fin de ligne, pratique pour noter ou partager la ligne
    travaillée.
+8. Dans les lignes favorables aux Noirs, quand l'ordinateur joue le coup
+   blanc fautif repéré par Stockfish (`marquer_erreurs.py`), la case d'arrivée
+   de ce coup est surlignée **en rouge** et le message devient « À toi de
+   jouer : les Blancs viennent de fauter (case en rouge). Punis-les ! ».
 
 ## Format des fichiers d'ouvertures (`ouvertures/*.json`)
 
@@ -71,7 +75,9 @@ Chaque fichier décrit un arbre de variantes. Un nud contient soit
 `ia` (coups de l'ordinateur avec poids), soit `toi` (coups considérés bons), et
 éventuellement `suite` (les nuds enfants, indexés par le coup joué en SAN).
 Les clés facultatives `eval` (feuilles) et `fins` (évaluation des coups
-qui terminent une ligne) sont ajoutées par `filtrer_eval.py --sec` :
+qui terminent une ligne) sont ajoutées par `filtrer_eval.py --sec`, et la clé
+facultative `erreur` (coup blanc fautif d'une ligne favorable aux Noirs, avec
+sa case d'arrivée) par `marquer_erreurs.py` :
 
 ```json
 {
@@ -144,6 +150,27 @@ Options : `--moteur CHEMIN` (binaire Stockfish ; sur Windows, télécharge-le
 sur github.com/official-stockfish/Stockfish/releases puis passe son chemin),
 `--seuil CP` (défaut 100 centi-pions), `--depth N` (défaut 18). À relancer
 après chaque régénération depuis le PGN.
+
+### Repérer les erreurs blanches (`marquer_erreurs.py`)
+
+Pour les lignes favorables aux Noirs, ce script fait rejouer chaque ligne à
+Stockfish et repère le coup blanc après lequel l'évaluation s'effondre
+(l'erreur blanche). Il l'enregistre dans le JSON :
+
+```json
+"erreur": { "san": "Qd1", "case": "d1" }
+```
+
+`main.py` surligne alors la case en rouge quand l'ordinateur joue ce coup.
+Une chute d'au moins 1,2 pion marque l'erreur ; à défaut, la plus grosse
+chute d'au moins 0,6 pion est retenue.
+
+```bash
+python3 marquer_erreurs.py ouvertures/slave.json --moteur CHEMIN [--depth 16]
+```
+
+À relancer après `filtrer_eval.py --sec` (les évaluations doivent être
+présentes).
 
 Comment les poids sont calculés :
 - L'étude est lue **avec toutes ses variantes imbriquées**. À chaque position,
