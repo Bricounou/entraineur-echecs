@@ -44,8 +44,9 @@ Colin M.L. Burnett, licence GPL 2+, distribuées via Wikimedia Commons.
 3. Entraînement : clique sur une pièce puis sur sa case d'arrivée.
    - Bon coup : l'ordinateur enchaîne avec un coup tiré au hasard pondéré.
    - Mauvais coup : message d'erreur, la pièce ne bouge pas, tu réessayes.
-   - Après 3 erreurs sur la même position : la solution s'affiche ; rejoue-la
-     pour continuer la ligne, ou relance la ligne depuis le début.
+   - Après 3 erreurs sur la même position : la solution s'affiche en notation
+     française (Cf3, Fxc4, petit roque…) ; rejoue-la pour continuer la ligne,
+     ou relance la ligne depuis le début.
 4. Bouton « Relancer la ligne » : reprend **la même ligne** depuis le premier
    coup (l'ordinateur rejoue exactement ses coups précédents) pour que tu
    répètes la ligne qui t'a posé problème. Si tu changes de réponse en cours de

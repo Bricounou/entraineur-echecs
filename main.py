@@ -31,6 +31,9 @@ ERREUR = (240, 110, 100)
 SUCCES = (130, 200, 120)
 
 GLYPHES = {'P': '♟', 'N': '♞', 'B': '♝', 'R': '♜', 'Q': '♛', 'K': '♚'}
+
+# Notation française des pièces pour l'affichage des solutions
+PIECES_FR = {"N": "C", "B": "F", "R": "T", "Q": "D", "K": "R"}
 POLICES_GLYPHES = ["segoeuisymbol", "applesymbols", "dejavusans", "freesans", "arial"]
 
 
@@ -74,6 +77,21 @@ def charger_ouvertures():
             donnees.setdefault("couleur_joueur", "blancs")
             ouvertures.append(donnees)
     return ouvertures
+
+
+def san_fr(san):
+    """Traduit un coup SAN anglais en notation française (Cf3, Fxc4, e8=D...)."""
+    if san.startswith("O-O-O"):
+        return "grand roque"
+    if san.startswith("O-O"):
+        return "petit roque"
+    if san and san[0] in PIECES_FR:
+        san = PIECES_FR[san[0]] + san[1:]
+    if "=" in san:
+        i = san.index("=") + 1
+        if i < len(san) and san[i] in PIECES_FR:
+            san = san[:i] + PIECES_FR[san[i]] + san[i + 1:]
+    return san
 
 
 def poids_total(noeud):
@@ -160,7 +178,7 @@ class Entrainement:
         if choisi is None:
             self.essais += 1
             if self.essais >= 3 and self.noeud.get("toi"):
-                solutions = " ou ".join(self.noeud["toi"])
+                solutions = " ou ".join(san_fr(s) for s in self.noeud["toi"])
                 self.message = ("Solution : " + solutions +
                                 " — rejoue ce coup, ou clique sur « Relancer la ligne ».")
             else:
