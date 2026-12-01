@@ -138,8 +138,10 @@ class Entrainement:
         elif "toi" in self.noeud:
             if self.erreur_vive:
                 self.erreur_vive = False
-                self.message = "À toi de jouer : les Blancs viennent de fauter " \
-                               "(case en rouge). Punis-les !"
+                adversaire = ("Noirs" if self.ouverture.get("couleur_joueur", "blancs") == "blancs"
+                              else "Blancs")
+                self.message = f"À toi de jouer : les {adversaire} viennent de fauter " \
+                               f"(case en rouge). Punis-les !"
             else:
                 self.message = "À toi de jouer : trouve le meilleur coup."
             self.message_couleur = TEXTE
@@ -159,16 +161,16 @@ class Entrainement:
             return ""
         ev = (self.noeud.get("fins") or {}).get(san)
         if not ev:
+            ev = self.noeud.get("eval")
+        if not ev:
             return ""
         if "mate" in ev:
             return f" Évaluation : mat pour les " \
                    f"{'Blancs' if ev['mate'] > 0 else 'Noirs'}."
         cp = ev["cp"]
-        if self.ouverture.get("couleur_joueur", "blancs") == "noirs":
-            cp = -cp
         if abs(cp) < 50:
             return " Évaluation : position équilibrée."
-        cote = "Noirs" if cp > 0 else "Blancs"
+        cote = "Blancs" if cp > 0 else "Noirs"
         return f" Évaluation : avantage aux {cote} ({abs(cp) / 100:.1f})."
 
     def avancer(self, san):

@@ -39,7 +39,7 @@ Colin M.L. Burnett, licence GPL 2+, distribuées via Wikimedia Commons.
 
 1. Menu 1 : choisir **Blancs** ou **Noirs** (l'échiquier se retourne si tu prends les noirs).
 2. Menu 2 : choisir l'ouverture.
-   - Blancs : Écossaise, Espagnole, Italienne.
+   - Blancs : Écossaise, Espagnole, Italienne, Sicilienne.
    - Noirs : Slave, Française, Scandinave.
 3. Entraînement : clique sur une pièce puis sur sa case d'arrivée.
    - Bon coup : l'ordinateur enchaîne avec un coup tiré au hasard pondéré.
@@ -64,10 +64,10 @@ Colin M.L. Burnett, licence GPL 2+, distribuées via Wikimedia Commons.
    française : les coups de l'ordinateur en blanc, les tiens en vert. Elle
    reste visible en fin de ligne, pratique pour noter ou partager la ligne
    travaillée.
-8. Dans les lignes favorables aux Noirs, quand l'ordinateur joue le coup
-   blanc fautif repéré par Stockfish (`marquer_erreurs.py`), la case d'arrivée
+8. Dans les lignes favorables au joueur, quand l'ordinateur joue le coup
+   fautif repéré par Stockfish (`marquer_erreurs.py`), la case d'arrivée
    de ce coup est surlignée **en rouge** et le message devient « À toi de
-   jouer : les Blancs viennent de fauter (case en rouge). Punis-les ! ».
+   jouer : les Blancs/les Noirs viennent de fauter (case en rouge). Punis-les ! ».
 
 ## Format des fichiers d'ouvertures (`ouvertures/*.json`)
 
@@ -76,7 +76,8 @@ Chaque fichier décrit un arbre de variantes. Un nud contient soit
 éventuellement `suite` (les nuds enfants, indexés par le coup joué en SAN).
 Les clés facultatives `eval` (feuilles) et `fins` (évaluation des coups
 qui terminent une ligne) sont ajoutées par `filtrer_eval.py --sec`, et la clé
-facultative `erreur` (coup blanc fautif d'une ligne favorable aux Noirs, avec
+facultative `erreur` (coup fautif de l'adversaire dans une ligne favorable
+au joueur, avec
 sa case d'arrivée) par `marquer_erreurs.py` :
 
 ```json
@@ -151,11 +152,11 @@ sur github.com/official-stockfish/Stockfish/releases puis passe son chemin),
 `--seuil CP` (défaut 100 centi-pions), `--depth N` (défaut 18). À relancer
 après chaque régénération depuis le PGN.
 
-### Repérer les erreurs blanches (`marquer_erreurs.py`)
+### Repérer les erreurs adverses (`marquer_erreurs.py`)
 
-Pour les lignes favorables aux Noirs, ce script fait rejouer chaque ligne à
-Stockfish et repère le coup blanc après lequel l'évaluation s'effondre
-(l'erreur blanche). Il l'enregistre dans le JSON :
+Pour les lignes favorables au joueur, ce script fait rejouer chaque ligne à
+Stockfish et repère le coup de l'adversaire après lequel l'évaluation
+s'effondre (son erreur). Il l'enregistre dans le JSON :
 
 ```json
 "erreur": { "san": "Qd1", "case": "d1" }
