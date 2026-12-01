@@ -87,3 +87,34 @@ python3 verifier_ouvertures.py
 
 Il signale les coups illégaux ou mal orthographiés, les poids invalides, les nuds
 incohérents et les erreurs d'alternance (qui doit jouer à quel nud).
+
+## Convertir une étude Lichess en ouverture (`pgn_vers_ouvertures.py`)
+
+Tu peux transformer n'importe quel export PGN d'étude Lichess (bouton
+*Partager → Exporter PGN* sur l'étude) en fichier d'ouverture pondéré :
+
+```bash
+python3 pgn_vers_ouvertures.py etude_slave.pgn --nom Slave --sortie ouvertures/slave.json
+```
+
+Options :
+- `--profondeur N` : profondeur maximale des lignes en demi-coups (défaut 24,
+  soit 12 coups) — coupe les longues parties de référence qui vont jusqu'au mat.
+- `--couleur blancs|noirs` : force la couleur du joueur (sinon déduite de
+  l'en-tête `[Orientation]` du PGN).
+- `--sortie` : fichier JSON à écrire dans `ouvertures/`.
+
+Comment les poids sont calculés :
+- L'étude est lue **avec toutes ses variantes imbriquées**. À chaque position,
+  le poids d'un coup de l'ordinateur = nombre d'apparitions de ce coup
+  (ligne principale + variantes). La ligne principale, jouée dans tous les
+  chapitres, ressort donc bien plus souvent que les variantes rares.
+- Côté joueur, **tous les coups vus dans l'étude sont acceptés** : tu peux
+  t'entraîner sur les alternatives de l'étude. Si tu veux resserrer
+  l'automatisme sur la ligne principale, supprime les coups superflus des
+  listes `"toi"` dans le JSON généré.
+
+Le fichier `etude_slave.pgn` (étude « La défense slave ») est fourni comme
+exemple et a servi à générer `ouvertures/slave.json`. Pour utiliser ta version
+complète de l'étude, exporte-la depuis Lichess, remplace le fichier et relance
+la commande ci-dessus.
