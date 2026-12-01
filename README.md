@@ -13,6 +13,18 @@ pip install pygame chess
 python3 main.py
 ```
 
+## Tester sans installer Python (GitHub Codespaces)
+
+Le dépôt contient une configuration `.devcontainer/` avec un bureau virtuel :
+
+1. Sur la page du dépôt : bouton vert **Code** → onglet **Codespaces** → **Create codespace on main**.
+2. Laisse le codespace démarrer (1-2 min). Un onglet/panneau **Bureau (le jeu s'affiche ici)**
+   s'ouvre automatiquement (port 6080) ; sinon, onglet **Ports** → clique sur le port 6080.
+3. Dans le terminal du codespace : `python3 main.py` (pygame et chess sont préinstallés).
+4. La fenêtre du jeu apparaît dans le panneau **Bureau** — jouable à la souris.
+
+Offert jusqu'à ~60 h par mois avec un compte GitHub gratuit.
+
 ## Utilisation
 
 1. Menu 1 : choisir **Blancs** ou **Noirs** (l'échiquier se retourne si tu prends les noirs).

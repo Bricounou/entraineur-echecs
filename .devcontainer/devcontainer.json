@@ -1,0 +1,19 @@
+{
+  "name": "Entraîneur d'échecs",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "vscode",
+      "webPort": "6080",
+      "vncPort": "5901"
+    }
+  },
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "Bureau (le jeu s'affiche ici)",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "postCreateCommand": "pip install --user pygame chess"
+}
