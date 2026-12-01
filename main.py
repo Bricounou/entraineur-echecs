@@ -301,6 +301,7 @@ def main():
     etat = "couleur"
     couleur_choisie = "blancs"
     entrainement = None
+    choix = []
     autoquit_ms = int(os.environ.get("CHESS_AUTOQUIT_MS", "0"))
     debut = pygame.time.get_ticks()
 
