@@ -14,7 +14,7 @@ PANNEAU_X = PLATEAU_X + 8 * TAILLE_CASE + 24
 PANNEAU_LARGEUR = LARGEUR - PANNEAU_X - 24
 FPS = 60
 DELAI_COUP_IA = 500  # ms
-NB_COUPS_BASES = 10  # 5 coups pleins
+NB_COUPS_BASES = 16  # 8 coups pleins
 
 DOSSIER_OUVERTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ouvertures")
 DOSSIER_PIECES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "pieces")

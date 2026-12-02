@@ -55,7 +55,7 @@ Colin M.L. Burnett, licence GPL 2+, distribuées via Wikimedia Commons.
    - « Nouvelle ligne » (ou `Espace` en fin de ligne) : tirage pondéré d'une
      nouvelle ligne.
    - « Relancer la ligne » : refaire **la même ligne** depuis le début.
-   - « Réviser les bases » : rejouer la **ligne principale des 5 premiers
+   - « Réviser les bases » : rejouer la **ligne principale des 8 premiers
      coups** (le coup le plus fréquent de l'ordinateur, le premier coup
      proposé pour toi). Un coup hors de cette ligne est refusé ; après 3
      erreurs, la solution s'affiche. « Relancer la ligne » redémarre la
