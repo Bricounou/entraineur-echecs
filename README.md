@@ -66,7 +66,8 @@ Colin M.L. Burnett, licence GPL 2+, distribuées via Wikimedia Commons.
    évaluations sont précalculées par `filtrer_eval.py --sec` et stockées dans
    le JSON : aucune installation de Stockfish n'est nécessaire pour jouer.
 7. La liste des coups joués s'affiche dans le panneau de droite, en notation
-   française : les coups de l'ordinateur en blanc, les tiens en vert. Elle
+   française : les coups de l'ordinateur en blanc, les tiens en vert, et en
+   **rouge** les coups où tu t'es trompé avant de trouver le bon. Elle
    reste visible en fin de ligne, pratique pour noter ou partager la ligne
    travaillée.
 8. Dans les lignes favorables au joueur, quand l'ordinateur joue le coup
