@@ -39,7 +39,7 @@ Colin M.L. Burnett, licence GPL 2+, distribuées via Wikimedia Commons.
 
 1. Menu 1 : choisir **Blancs** ou **Noirs** (l'échiquier se retourne si tu prends les noirs).
 2. Menu 2 : choisir l'ouverture.
-   - Blancs : Écossaise, Espagnole, Italienne, Sicilienne Dxd4.
+   - Blancs : Écossaise, Espagnole, Italienne, Sicilienne Dxd4, Système de Londres.
    - Noirs : Slave, Française, Scandinave.
 3. Entraînement : clique sur une pièce puis sur sa case d'arrivée.
    - Bon coup : l'ordinateur enchaîne avec un coup tiré au hasard pondéré.
