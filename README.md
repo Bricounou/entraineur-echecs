@@ -51,10 +51,15 @@ Colin M.L. Burnett, licence GPL 2+, distribuées via Wikimedia Commons.
    coup (l'ordinateur rejoue exactement ses coups précédents) pour que tu
    répètes la ligne qui t'a posé problème. Si tu changes de réponse en cours de
    route, la suite s'adapte naturellement.
-5. Les trois boutons du panneau sont disponibles à tout moment :
+5. Les quatre boutons du panneau sont disponibles à tout moment :
    - « Nouvelle ligne » (ou `Espace` en fin de ligne) : tirage pondéré d'une
      nouvelle ligne.
    - « Relancer la ligne » : refaire **la même ligne** depuis le début.
+   - « Réviser les bases » : rejouer la **ligne principale des 5 premiers
+     coups** (le coup le plus fréquent de l'ordinateur, le premier coup
+     proposé pour toi). Un coup hors de cette ligne est refusé ; après 3
+     erreurs, la solution s'affiche. « Relancer la ligne » redémarre la
+     révision, « Nouvelle ligne » en sort.
    - « Menu » (ou `Échap`) : retour au menu.
 6. En fin de ligne, l'**évaluation Stockfish** de la position finale est
    affichée (par ex. « Évaluation : avantage aux Noirs (0.6). »). Les

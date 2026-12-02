@@ -14,6 +14,7 @@ PANNEAU_X = PLATEAU_X + 8 * TAILLE_CASE + 24
 PANNEAU_LARGEUR = LARGEUR - PANNEAU_X - 24
 FPS = 60
 DELAI_COUP_IA = 500  # ms
+NB_COUPS_BASES = 10  # 5 coups pleins
 
 DOSSIER_OUVERTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ouvertures")
 DOSSIER_PIECES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "pieces")
@@ -123,7 +124,52 @@ class Entrainement:
         self.reprise = None
         self.case_erreur = None
         self.erreur_vive = False
+        self.mode_bases = False
+        self.base_coups = []
+        self.base_finie = False
         self.preparer_tour()
+
+    def construire_bases(self, nb=NB_COUPS_BASES):
+        """Ligne de base : coup le plus frequent de l'ordinateur, premier coup
+        propose au joueur, sur les nb premiers demi-coups."""
+        noeud = self.ouverture["arbre"]
+        coups = []
+        while len(coups) < nb:
+            if "ia" in noeud:
+                if not noeud["ia"]:
+                    break
+                san = max(noeud["ia"], key=noeud["ia"].get)
+            elif noeud.get("toi"):
+                san = noeud["toi"][0]
+            else:
+                break
+            coups.append(san)
+            suivant = noeud.get("suite", {}).get(san)
+            if suivant is None:
+                break
+            noeud = suivant
+        return coups
+
+    def reviser_bases(self):
+        self.__init__(self.ouverture)
+        self.base_coups = self.construire_bases()
+        if len(self.base_coups) < 2:
+            return
+        self.mode_bases = True
+        self.historique = list(self.base_coups)
+        self.reprise = 0
+        self.preparer_tour()
+
+    def marquer_bases_terminees(self):
+        self.terminee = True
+        self.heure_coup_ia = None
+        self.selection = None
+        self.coups_possibles = []
+        self.message = (f"Bases révisées ! Tu as rejoué les "
+                        f"{len(self.base_coups) // 2} premiers coups de la ligne "
+                        f"principale. Espace ou « Nouvelle ligne » pour une vraie "
+                        f"ligne, « Réviser les bases » pour recommencer.")
+        self.message_couleur = SUCCES
 
     def preparer_tour(self):
         self.selection = None
@@ -131,12 +177,20 @@ class Entrainement:
         self.essais = 0
         if self.terminee:
             return
+        if self.mode_bases and self.base_finie:
+            self.marquer_bases_terminees()
+            return
         if "ia" in self.noeud:
             self.message = "L'ordinateur réfléchit..."
             self.message_couleur = TEXTE
             self.heure_coup_ia = pygame.time.get_ticks() + DELAI_COUP_IA
         elif "toi" in self.noeud:
-            if self.erreur_vive:
+            if self.mode_bases:
+                numero = (max(0, self.reprise or 0)) // 2 + 1
+                self.message = (f"Révision des bases : coup {numero} sur "
+                                f"{len(self.base_coups) // 2}. Trouve le coup de "
+                                f"la ligne principale.")
+            elif self.erreur_vive:
                 self.erreur_vive = False
                 adversaire = ("Noirs" if self.ouverture.get("couleur_joueur", "blancs") == "blancs"
                               else "Blancs")
@@ -188,13 +242,15 @@ class Entrainement:
             self.reprise += 1
             if self.reprise >= len(self.historique):
                 self.reprise = None
+                if self.mode_bases:
+                    self.base_finie = True
         else:
             coups = list(self.noeud["ia"].keys())
             poids = [max(1, int(self.noeud["ia"][c])) for c in coups]
             san = random.choices(coups, weights=poids, k=1)[0]
             self.historique.append(san)
         err = self.noeud.get("erreur") or {}
-        if err.get("san") == san and "case" in err:
+        if not self.mode_bases and err.get("san") == san and "case" in err:
             self.case_erreur = chess.parse_square(err["case"])
             self.erreur_vive = True
         move = self.board.parse_san(san)
@@ -223,11 +279,27 @@ class Entrainement:
             self.selection = None
             self.coups_possibles = []
             return
+        if self.mode_bases and self.reprise is not None \
+                and choisi != self.historique[self.reprise]:
+            attendu = self.historique[self.reprise]
+            self.essais += 1
+            if self.essais >= 3:
+                self.message = ("Solution : " + san_fr(attendu) +
+                                " — rejoue ce coup pour continuer la révision.")
+            else:
+                self.message = ("Ce n'est pas le coup de la ligne principale ! "
+                                "Réessaie.")
+            self.message_couleur = ERREUR
+            self.selection = None
+            self.coups_possibles = []
+            return
         if self.reprise is not None and self.reprise < len(self.historique):
             if choisi == self.historique[self.reprise]:
                 self.reprise += 1
                 if self.reprise >= len(self.historique):
                     self.reprise = None
+                    if self.mode_bases:
+                        self.base_finie = True
             else:
                 self.historique = self.historique[:self.reprise] + [choisi]
                 self.reprise = None
@@ -253,6 +325,7 @@ class Entrainement:
         self.reprise = None
         self.case_erreur = None
         self.erreur_vive = False
+        self.base_finie = False
         for i, san in enumerate(self.historique):
             if "ia" in self.noeud:
                 if san not in self.noeud["ia"]:
@@ -464,11 +537,14 @@ def main():
             Largeur, H = PANNEAU_LARGEUR, 48
             boutons = [("Menu", pygame.Rect(PANNEAU_X, PLATEAU_Y, Largeur, H), ("menu", None)),
                        ("Relancer la ligne",
-                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 60, Largeur, H),
+                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 56, Largeur, H),
                         ("relancer", None)),
                        ("Nouvelle ligne",
-                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 120, Largeur, H),
-                        ("rejouer", None))]
+                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 112, Largeur, H),
+                        ("rejouer", None)),
+                       ("Réviser les bases",
+                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 168, Largeur, H),
+                        ("bases", None))]
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -495,6 +571,8 @@ def main():
                             entrainement.rejouer()
                         elif genre == "relancer":
                             entrainement.relancer_ligne()
+                        elif genre == "bases":
+                            entrainement.reviser_bases()
                         elif genre == "ouverture":
                             entrainement = Entrainement(valeur)
                             etat = "jeu"
@@ -529,7 +607,7 @@ def main():
             dessiner_boutons(ecran, boutons, police_bouton, souris)
             y = texte_multi_lignes(ecran, entrainement.message, police_texte,
                                    entrainement.message_couleur,
-                                   PANNEAU_X, PLATEAU_Y + 180, PANNEAU_LARGEUR)
+                                   PANNEAU_X, PLATEAU_Y + 228, PANNEAU_LARGEUR)
             if not entrainement.terminee:
                 if "ia" in entrainement.noeud:
                     sous = police_petite.render(
