@@ -1,0 +1,127 @@
+[Event "London System - Pièges et thématiques: Introduction: London System"]
+[Date "2021.07.18"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D00"]
+[Opening "Queen's Pawn Game: Accelerated London System"]
+[StudyName "London System - Pièges et thématiques"]
+[ChapterName "Introduction: London System"]
+[ChapterURL "https://lichess.org/study/AgpKnnmL/7qOOHSmp"]
+[Annotator "https://lichess.org/@/JGraf04"]
+[UTCDate "2021.07.18"]
+[UTCTime "14:06:05"]
+[Orientation "white"]
+
+{ [%csl Gd2][%cal Gd2d4] } 1. d4 { [%cal Gd2d4] } 1... d5 { [%cal Gc1f4] } 2. Bf4 { [%cal Gc1f4] } 2... Bf5 { [%cal Ge2e3] } 3. e3 { [%cal Ge2e3] } 3... e6 { [%cal Gg1f3] } 4. Nf3 Nf6 { [%cal Gb1d2] } 5. Nbd2 c5 { [%cal Gc2c3] } 6. c3 Nc6 { [%cal Gd1b3] } 7. Qb3 Rb8 { [%cal Gf1e2] } 8. Be2 Bd6 { [%csl Gd6,Gg3][%cal Gf4g3] } 9. Bg3 { C'est important de faire Bg3 dans cette position (si Bd6xBg3, reprise par pion h donc ouverture de la colonne h pour attaquer sur la colonne en cas de roque). } { [%csl Gg3,Gd6][%cal Gf4g3] } 9... O-O { C'est l'une des différentes formes développées du London System (certaines modifications sont évidemment possibles).
+Voyons désormais certains pièges qu'on peut tendre aux noirs pendant ce développement. } *
+
+[Event "London System - Pièges et thématiques: Piège n1 : En cas de fou blanc (développé) bloqué par e6"]
+[Date "2021.07.18"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D00"]
+[Opening "Queen's Pawn Game: Accelerated London System"]
+[StudyName "London System - Pièges et thématiques"]
+[ChapterName "Piège n1 : En cas de fou blanc (développé) bloqué par e6"]
+[ChapterURL "https://lichess.org/study/AgpKnnmL/EOIAyZ1r"]
+[Annotator "https://lichess.org/@/JGraf04"]
+[UTCDate "2021.07.18"]
+[UTCTime "18:17:49"]
+[Orientation "white"]
+
+{ [%cal Gd2d4] } 1. d4 d5 { [%cal Gc1f4] } 2. Bf4 Bf5 { [%csl Gf5][%cal Ge2e3] } 3. e3 Nc6 { [%cal Gc2c3] } 4. c3 Nf6 { [%cal Gg1f3] } 5. Nf3 { [%csl Ge7][%cal Ge7e6] } 5... e6? { Ce coup bloque le fou blanc, qui ne peut donc pas revenir défendre le pion b faible.
+Le piège (assez récurrent d'ailleurs) a donc lieu maintenant : Qb3. } { [%csl Gd1][%cal Ge7e6,Gd1b3] } 6. Qb3! { Le bon coup pour les noirs est désormais Rb8.
+Cependant, le piège ne fonctionne qu'en cas de b6 (qui peut souvent arriver).
+Or, si l'adversaire fait le bon coup, la position est complètement jouable et votre dame développée. } { [%cal Gd1b3,Gb3b7,Gb7c6,Gb7a8] } 6... b6?? { [%csl Gb6][%cal Gf1b5] } 7. Bb5!! Qd7! { [%cal Gb3a4] } 8. Qa4 $18 { Le cavalier noir est alors perdu dans l'échange, la partie est gagnante. Du côté des noirs, il est très important de déclouer la dame, sinon elle se fera aussi prendre par les blancs (ça créera en + une fourchette) et la partie se finira par un abandon inéluctable. } { [%csl Gd7,Gd6][%cal Gd7c8,Gd7d8,Gd7e7] } 8... Qc8 { [%cal Gb5c6] } 9. Bxc6+ { Fin du 1er piège, position vraiment gagnante et avantage de matériel.
+Abandon des noirs. } { [%cal Gc6a8,Gc6e8] } *
+
+[Event "London System - Pièges et thématiques: Piège n2 : Si le cavalier noir part en h5"]
+[Date "2021.07.18"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A45"]
+[Opening "Indian Defense: Accelerated London System"]
+[StudyName "London System - Pièges et thématiques"]
+[ChapterName "Piège n2 : Si le cavalier noir part en h5"]
+[ChapterURL "https://lichess.org/study/AgpKnnmL/yTopTByT"]
+[Annotator "https://lichess.org/@/JGraf04"]
+[UTCDate "2021.07.18"]
+[UTCTime "19:42:28"]
+[Orientation "white"]
+
+{ [%cal Gd2d4] } 1. d4 Nf6 { [%cal Gc1f4] } 2. Bf4 d5 { [%cal Ge2e3] } 3. e3 e6 { [%cal Gc2c3] } 4. c3 c6 { Début d'ouverture classique. Ce piège marche généralement mieux sur des débutants car c'est en faisant une erreur simple que les noirs peuvent provoquer ce piège. } { [%cal Gg1f3] } 5. Nf3 { [%csl Gh5,Gf6][%cal Gf6h5] } 5... Nh5? { Cette erreur est assez récurrente, à bas niveau notamment, et peut potentiellement entraîner un piège plutôt sympathique. } { [%cal Gh5f4,Gf4g5] } 6. Bg5 { [%cal Gh5f6,Gd8b6] } 6... f6?? { [%csl Gf6][%cal Gg5h4] } 7. Bh4 g5?? { Le piège est désormais mis en place : } { [%cal Gf3g5] } 8. Nxg5!! { [%csl Gg5][%cal Gf6g5] } 8... fxg5 { [%cal Gd1h5] } 9. Qxh5+ { [%csl Gd7][%cal Gh5e8,Ge8d7] } 9... Kd7 { [%cal Gh4g5] } 10. Bxg5 { On a donc gagné 2 pions ainsi qu'un grand avantage positionnel, que ce soit en terme de développement ou en impossibilité adverse de roquer.
+L'avantage est au blanc, qui devrait normalement gagner la partie sans trop de problèmes. } *
+
+[Event "London System - Pièges et thématiques: Piège n3 : Fou e7 et coups douteux"]
+[Date "2021.07.18"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A45"]
+[Opening "Indian Defense: Accelerated London System"]
+[StudyName "London System - Pièges et thématiques"]
+[ChapterName "Piège n3 : Fou e7 et coups douteux"]
+[ChapterURL "https://lichess.org/study/AgpKnnmL/IedY2XA9"]
+[Annotator "https://lichess.org/@/JGraf04"]
+[UTCDate "2021.07.18"]
+[UTCTime "20:01:16"]
+[Orientation "white"]
+
+{ [%cal Gd2d4] } 1. d4 Nf6 { [%cal Gc1f4] } 2. Bf4 d5 { [%cal Ge2e3] } 3. e3 e6 { [%cal Gg1f3] } 4. Nf3 c5 { [%cal Gc2c3] } 5. c3 Nc6 { [%cal Gb1d2] } 6. Nbd2 Be7?! { [%cal Gf8e7,Gf1d3] } 7. Bd3 O-O { [%cal Gf3e5] } 8. Ne5! Nxe5?! { [%csl Ge5][%cal Gc6e5,Gd4e5] } 9. dxe5 Nd7 { [%cal Gh2h4] } 10. h4!! { H4 peut sembler particulier comme coup, mais il est en réalité excellent car il peut permettre d'appui au cavalier plus tard pour attaquer le roi. } { [%cal Gd2f3,Gf3g5] } 10... c4 { [%cal Gd3h7] } 11. Bxh7+!! { Ce sacrifice va permettre d'ouvrir le jeu et donc de menacer très activement le roi noir. } { [%csl Gh7][%cal Gb1h7] } 11... Kxh7 { [%cal Gd1h5] } 12. Qh5+ Kg8 { Il est maintenant temps d'activer son cavalier pour attaquer le roi adverse. } { [%cal Gd2f3] } 13. Nf3 { [%cal Gf3g5] } 13... f6! { f6 est le meilleur coup car il est permet de bloquer la venue du cavalier. Mais malheureusement pour les noirs, ça ne va pas suffire... } { [%csl Gf6][%cal Gf3g5] } 14. Ng5!! fxg5 { [%cal Gh4g5] } 15. hxg5 { En effet, après sacrifice du cavalier, la reprise du pion permet d'ouvrir la colonne H et une dame et une tour sont déjà dessus ! Gros danger pour le roi noir.
+Le mat est (presque) inéluctable (et en cas de non-mats, immense avantage blanc donc abandon)
+Simulons quand même une série de coups potentiels (sachant que le seul moyen de ne pas faire mat est Qe8 puis sacrifice de dame en mangeant le pion qu'on va avancer en g6) } { [%cal Gh1h8] } 15... Qe8 { [%cal Gg5g6] } 16. g6 $7 { [%csl Gg6] } 16... Rf5 { [%cal Gh5h8] } 17. Qh8# { Victoire des blancs. } { [%csl Gf8,Gf7,Gh7,Gh8,Gg7] } *
+
+[Event "London System - Pièges et thématiques: Piège n4 : Après un certain échange de cavaliers..."]
+[Date "2021.07.18"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A45"]
+[Opening "Indian Defense: Accelerated London System"]
+[StudyName "London System - Pièges et thématiques"]
+[ChapterName "Piège n4 : Après un certain échange de cavaliers..."]
+[ChapterURL "https://lichess.org/study/AgpKnnmL/Wg7fsx1i"]
+[Annotator "https://lichess.org/@/JGraf04"]
+[UTCDate "2021.07.18"]
+[UTCTime "21:22:15"]
+[Orientation "white"]
+
+{ [%cal Gd2d4] } 1. d4 Nf6 { [%cal Gc1f4] } 2. Bf4 d5 { [%cal Ge2e3] } 3. e3 e6 { [%cal Gg1f3] } 4. Nf3 c5 { [%cal Gc2c3] } 5. c3 Nc6 { [%cal Gb1d2] } 6. Nbd2 Bd6 { [%cal Gf4g3] } 7. Bg3 O-O { [%cal Gf1d3] } 8. Bd3 Qe7 { [%cal Gf3e5] } 9. Ne5 { On est donc sur une position très classique du London System.
+Le prochain coup est le déclencheur du piège (c'est à ce moment là qu'il commence à devenir probable à réaliser)
+. } 9... Nd7 { [%csl Gd7][%cal Gf6d7,Ge5d7] } 10. Nxd7 { S'il reprend de la dame, la partie reste normale et le piège n'est pas déclenchable.
+S'il reprend du fou comme on va le faire, le piège est alors mis en place : } 10... Bxd7?? { [%csl Gd7][%cal Gc8d7,Gg3d6] } 11. Bxd6 Qxd6 { [%cal Gd4c5] } 12. dxc5 Qxc5 { [%cal Gd3h7] } 13. Bxh7+! Kxh7 { [%cal Gd1h5] } 14. Qh5+ Kg8 { Cette combinaison de coup a permis de retirer le pion h7 et donc d'agresser intensivement le roi noir. } { [%cal Gd2e4] } 15. Ne4!! { Ce coup est magistral. Il permet d'avancer vers le roi ainsi que de mettre une pression sur la dame.
+Le pion ne peut pas prendre le cavalier car sinon la dame blanche prend la dame noire (voir seconde combinaison sous le prochain coup) } 15... Qe7 { [%cal Ge4g5] } (15... dxe4 { [%csl Ge4][%cal Gd5e4,Gh5c5] } 16. Qxc5 { [%csl Gc5] }) 16. Ng5 { Il y a une menace de mat en 1. La seule défense possible pour les noirs est de prendre le cavalier avec la dame. } { [%csl Gh7][%cal Gh5h7,Gg5h7] } 16... Qxg5 { [%csl Gg5][%cal Gh5g5,Ge7g5] } 17. Qxg5 { Abandon des noirs. } { [%csl Gg5] } *
+
+[Event "London System - Pièges et thématiques: Piège n5 : c5 et attaque de dame sur b2"]
+[Date "2021.07.18"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A45"]
+[Opening "Indian Defense: Accelerated London System"]
+[StudyName "London System - Pièges et thématiques"]
+[ChapterName "Piège n5 : c5 et attaque de dame sur b2"]
+[ChapterURL "https://lichess.org/study/AgpKnnmL/kAa4DNSo"]
+[Annotator "https://lichess.org/@/JGraf04"]
+[UTCDate "2021.07.18"]
+[UTCTime "21:55:24"]
+[Orientation "white"]
+
+{ [%cal Gd2d4] } 1. d4 Nf6 { [%cal Gc1f4] } 2. Bf4 c5 { Ce pion en c5 sert à créer du contre-jeu pour mon London System. En effet, il permet à la dame noire de vite sortir en b6 ou, en cas de prise par les blancs, d'aller en a5 pour récupérer ce pion et déjà avoir 2 pièces développées. } { [%csl Gc5][%cal Gc7c5,Gd4c5,Gc5d4] } 3. d5 { [%cal Gd4d5] } 3... Qb6 { [%cal Gb1c3] } 4. Nc3?! { Ce coup peut sembler étonnant car elle donne à la dame noire le pion b2.
+Cependant, ce n'est pas très grave car cela fait perdre des temps au joueur adverse et peut servir à le piéger : } { [%csl Gc3][%cal Gb1c3,Gb6b2] } 4... Qxb2! { [%csl Gc3,Ga1][%cal Gb2c3,Gb2a1,Gf4d2,Gd1a1] } 5. Bd2 { Cette position est nulle. Les blancs ne perdent pas d'avantage malgré le pion perdu et le fou qu'on sous-développe.
+Si la dame noire ne bouge pas (n'importe quel autre coup fait l'affaire), le piège pourra être activé. } 5... d6 { [%cal Ga1b1] } 6. Rb1 { [%csl Ga3][%cal Gb1b6,Ga1c1] } 6... Qa3 $7 { [%csl Ga3][%cal Gc3b5] } 7. Nb5! { Ce cavalier en b5 permet d'attaquer la dame qui ne pourra malheureusement pour les noirs pas défendre la case c7 (en allant en a5) car le fou en d2 attaque cette case.
+Les blancs obtiennent donc une fourchette et un bon avantage matériel. } { [%csl Gc7][%cal Gb5a3,Gb5c7,Ga3a5,Ga5c7,Gd2a5] } 7... Qxa2 { [%cal Gb5c7] } 8. Nc7+ { [%csl Gc7][%cal Gc7a8,Gc7e8] } 8... Kd7 { [%cal Gc7a8] } 9. Nxa8 { Les blancs ont un bel avantage. } *
+
+[Event "London System - Pièges et thématiques: Piège n6 : Bon développement des 2 côtés puis fou b7 chez l'adversaire"]
+[Date "2021.07.18"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A45"]
+[Opening "Indian Defense: Accelerated London System"]
+[StudyName "London System - Pièges et thématiques"]
+[ChapterName "Piège n6 : Bon développement des 2 côtés puis fou b7 chez l'adversaire"]
+[ChapterURL "https://lichess.org/study/AgpKnnmL/vbaxYSKT"]
+[Annotator "https://lichess.org/@/JGraf04"]
+[UTCDate "2021.07.18"]
+[UTCTime "22:15:00"]
+[Orientation "white"]
+
+{ [%cal Gd2d4] } 1. d4 Nf6 { [%cal Gc1f4] } 2. Bf4 d5 { [%cal Ge2e3] } 3. e3 e6 { [%cal Gg1f3] } 4. Nf3 c5 { [%cal Gc2c3] } 5. c3 Nc6 { [%cal Gb1d2] } 6. Nbd2 Bd6 { [%cal Gf4g3] } 7. Bg3 O-O { [%cal Gf1d3] } 8. Bd3 { Développement très classique. } 8... b6!? { [%csl Gb6][%cal Gb7b6,Gf3e5] } 9. Ne5 Bb7 { La structure est désormais bonne pour mettre en place le potentiel piège. } { [%csl Gb7][%cal Gc8b7,Gd2f3] } 10. Ndf3 { Le bon coup noir dans cette situation est h6, mais imaginons que le joueur noir ne l'ait pas vu : } 10... Re8? { [%cal Gf3g5] } 11. Ng5 { [%csl Gf7][%cal Gg5f7,Ge5f7,Ge8f8] } 11... Rf8 { [%csl Gf3,Gf8][%cal Gd1f3] } 12. Qf3!! { La dame est f3 est très importante, le piège est lancé. } { [%csl Gf3][%cal Gd1f3] } 12... h6 { [%csl Gf7][%cal Gh6g5,Ge5f7] } 13. Nexf7!! { Ce coup est le coup majeur du piège. Il attaque la dame et crée un vis-à-vis entre les fous. } { [%csl Gf7][%cal Ge5f7,Gf7d8,Gg5f7,Gg3d6] } 13... Rxf7 { [%csl Gh7][%cal Gd3h7] } 14. Bh7+!! { [%csl Gh7][%cal Gd3h7,Gf6h7] } 14... Nxh7 { [%csl Gf7][%cal Gg5f7,Gf3f7,Gf6h7] } 15. Qxf7+ Kh8 { [%cal Gf7b7] } 16. Qxb7 hxg5 { Cet "échange" massif permet aux deux joueurs de se retrouver à égalité d'un point de vue matériel. Mais maintenant les blancs peuvent prendre le fou ennemi et donc gagner un avantage matériel assez conséquent puisque si la dame noire défend le fou, la dame blanche pourra alors prendre la tour. } { [%csl Gd6][%cal Gg3d6,Gd8a8,Gd8d6,Gb7a8] } 17. Bxd6 { [%csl Gd6,Ga8][%cal Gd8d6,Gd8a8,Gb7a8,Gb7c6] } 17... Rc8 { Le fou blanc peut alors fuir, la structure noire est endommagée et les blancs ont un avantage matériel.
+Énorme avantage pour les blancs (piège cependant peu réalisable, car beaucoup de coups peuvent contrer le piège). } *
