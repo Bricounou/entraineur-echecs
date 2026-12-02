@@ -38,6 +38,10 @@ def evaluer_position(moteur, board, depth, memo):
     cle = board.fen()
     if cle in memo:
         return memo[cle]
+    if board.is_checkmate():
+        cp = 99999 if board.turn == chess.BLACK else -99999
+        memo[cle] = cp
+        return cp
     info = moteur.analyse(board, chess.engine.Limit(depth=depth))
     score = info["score"].white()
     cp = (99999 if score.moves > 0 else -99999) if score.is_mate() else score.score()

@@ -37,6 +37,8 @@ def trouver_moteur(chemin):
 
 
 def evaluer_position(moteur, board, depth):
+    if board.is_checkmate():
+        return {"mate": 1 if board.turn == chess.BLACK else -1}
     info = moteur.analyse(board, chess.engine.Limit(depth=depth))
     score = info["score"].white()
     if score.is_mate():
