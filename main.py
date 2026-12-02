@@ -124,6 +124,7 @@ class Entrainement:
         self.reprise = None
         self.case_erreur = None
         self.erreur_vive = False
+        self.coups_erreur = set()
         self.mode_bases = False
         self.base_coups = []
         self.base_finie = False
@@ -269,6 +270,7 @@ class Entrainement:
         choisi = acceptes.get(move.uci())
         if choisi is None:
             self.essais += 1
+            self.coups_erreur.add(len(self.board.move_stack))
             if self.essais >= 3 and self.noeud.get("toi"):
                 solutions = " ou ".join(san_fr(s) for s in self.noeud["toi"])
                 self.message = ("Solution : " + solutions +
@@ -283,6 +285,7 @@ class Entrainement:
                 and choisi != self.historique[self.reprise]:
             attendu = self.historique[self.reprise]
             self.essais += 1
+            self.coups_erreur.add(len(self.board.move_stack))
             if self.essais >= 3:
                 self.message = ("Solution : " + san_fr(attendu) +
                                 " — rejoue ce coup pour continuer la révision.")
@@ -325,6 +328,7 @@ class Entrainement:
         self.reprise = None
         self.case_erreur = None
         self.erreur_vive = False
+        self.coups_erreur = set()
         self.base_finie = False
         for i, san in enumerate(self.historique):
             if "ia" in self.noeud:
@@ -456,7 +460,8 @@ def texte_multi_lignes(ecran, texte, police, couleur, x, y, largeur_max):
     return y + len(lignes) * (police.get_height() + 6)
 
 
-def dessiner_historique(ecran, historique, joueur_blanc, police, x, y_haut, y_bas):
+def dessiner_historique(ecran, historique, joueur_blanc, police, x, y_haut, y_bas,
+                        coups_erreur=()):
     if not historique:
         return
     ecran.blit(police.render("Coups joués :", True, TEXTE), (x, y_haut))
@@ -471,7 +476,12 @@ def dessiner_historique(ecran, historique, joueur_blanc, police, x, y_haut, y_ba
         ecran.blit(surf, (x, y))
         x_cur = x + surf.get_width() + 7
         for k in range(i, min(i + 2, len(historique))):
-            couleur = SUCCES if (k % 2 == 0) == joueur_blanc else TEXTE
+            if k in coups_erreur:
+                couleur = ERREUR
+            elif (k % 2 == 0) == joueur_blanc:
+                couleur = SUCCES
+            else:
+                couleur = TEXTE
             surf = police.render(san_fr(historique[k]), True, couleur)
             ecran.blit(surf, (x_cur, y))
             x_cur += surf.get_width() + 9
@@ -624,7 +634,7 @@ def main():
                                 entrainement.ouverture.get("couleur_joueur", "blancs") == "blancs",
                                 police_petite, PANNEAU_X,
                                 y + (54 if not entrainement.terminee else 26),
-                                HAUTEUR - 60)
+                                HAUTEUR - 60, entrainement.coups_erreur)
 
         pygame.display.flip()
         horloge.tick(FPS)
