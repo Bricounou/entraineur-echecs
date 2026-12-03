@@ -2,6 +2,7 @@ import json
 import os
 import random
 import sys
+import unicodedata
 from collections import Counter
 
 import pygame
@@ -726,15 +727,47 @@ def boutons_menu_couleur(police):
     ]
 
 
+def cle_tri(texte):
+    """Cle de tri insensible aux accents (E avant F, etc.)."""
+    return unicodedata.normalize("NFKD", texte).encode("ascii", "ignore").decode()
+
+
+def familles_ouvertures(ouvertures, couleur):
+    """Regroupe les ouvertures d'une couleur par famille : tout ce qui precede
+    ' : ' dans le nom (par ex. 'Slave' et 'Slave : pieges' -> famille 'Slave').
+    Renvoie [(famille, [ouvertures...]), ...] trie par nom de famille."""
+    groupes = {}
+    for ouverture in ouvertures:
+        if ouverture.get("couleur_joueur", "blancs") != couleur:
+            continue
+        famille = ouverture["nom"].split(" : ")[0].strip()
+        groupes.setdefault(famille, []).append(ouverture)
+    return [(f, groupes[f]) for f in sorted(groupes, key=cle_tri)]
+
+
 def boutons_menu_ouvertures(ouvertures, couleur, police):
+    familles = familles_ouvertures(ouvertures, couleur)
     boutons = [("← Retour", pygame.Rect(20, 20, 140, 44), ("retour", None))]
-    choix = [o for o in ouvertures if o.get("couleur_joueur", "blancs") == couleur]
     y = 200
-    for ouverture in choix:
+    for famille, liste in familles:
+        if len(liste) == 1:
+            boutons.append((famille, pygame.Rect(LARGEUR // 2 - 200, y, 400, 62),
+                            ("ouverture", liste[0])))
+        else:
+            boutons.append((famille + "  ▸", pygame.Rect(LARGEUR // 2 - 200, y, 400, 62),
+                            ("famille", (famille, liste))))
+        y += 80
+    return boutons, familles
+
+
+def boutons_menu_variantes(famille, liste, police):
+    boutons = [("← Retour", pygame.Rect(20, 20, 140, 44), ("retour_famille", None))]
+    y = 200
+    for ouverture in liste:
         boutons.append((ouverture["nom"], pygame.Rect(LARGEUR // 2 - 200, y, 400, 62),
                         ("ouverture", ouverture)))
         y += 80
-    return boutons, choix
+    return boutons
 
 
 def main():
@@ -762,8 +795,9 @@ def main():
 
     etat = "couleur"
     couleur_choisie = "blancs"
+    famille_choisie = None  # (nom de famille, [ouvertures]) pour le sous-menu
     entrainement = None
-    choix = []
+    familles = []
     menu_lignes = []
     defilement_lignes = 0
     autoquit_ms = int(os.environ.get("CHESS_AUTOQUIT_MS", "0"))
@@ -774,7 +808,10 @@ def main():
         if etat == "couleur":
             boutons = boutons_menu_couleur(police_bouton)
         elif etat == "ouverture":
-            boutons, choix = boutons_menu_ouvertures(ouvertures, couleur_choisie, police_bouton)
+            boutons, familles = boutons_menu_ouvertures(ouvertures, couleur_choisie, police_bouton)
+        elif etat == "variantes":
+            boutons = boutons_menu_variantes(famille_choisie[0], famille_choisie[1],
+                                             police_bouton)
         elif etat == "lignes":
             boutons = boutons_menu_lignes(menu_lignes, defilement_lignes, police_texte)
         else:
@@ -811,6 +848,10 @@ def main():
                         etat = "couleur"
                     elif etat == "lignes":
                         etat = "jeu"
+                    elif etat == "variantes":
+                        etat = "ouverture"
+                    elif etat == "ouverture":
+                        etat = "couleur"
                 elif event.key == pygame.K_SPACE and etat == "jeu" and entrainement.terminee:
                     entrainement.rejouer()
                 elif etat == "lignes" and event.key == pygame.K_DOWN:
@@ -833,6 +874,11 @@ def main():
                             etat = "ouverture"
                         elif genre == "retour":
                             etat = "couleur"
+                        elif genre == "famille":
+                            famille_choisie = valeur
+                            etat = "variantes"
+                        elif genre == "retour_famille":
+                            etat = "ouverture"
                         elif genre == "menu":
                             etat = "couleur"
                         elif genre == "rejouer":
@@ -879,11 +925,17 @@ def main():
             titre = police_titre.render("Choisis l'ouverture à travailler", True, TEXTE)
             ecran.blit(titre, titre.get_rect(center=(LARGEUR // 2, 120)))
             dessiner_boutons(ecran, boutons, police_bouton, souris)
-            if not choix:
+            if not familles:
                 msg = police_texte.render(
                     "Aucun fichier d'ouverture trouvé pour les " + couleur_choisie +
                     " dans le dossier ouvertures/", True, ERREUR)
                 ecran.blit(msg, msg.get_rect(center=(LARGEUR // 2, 420)))
+        elif etat == "variantes":
+            titre = police_titre.render("Choisis la variante", True, TEXTE)
+            ecran.blit(titre, titre.get_rect(center=(LARGEUR // 2, 120)))
+            sous = police_texte.render(famille_choisie[0], True, (150, 154, 170))
+            ecran.blit(sous, sous.get_rect(center=(LARGEUR // 2, 165)))
+            dessiner_boutons(ecran, boutons, police_bouton, souris)
         elif etat == "lignes":
             titre = police_titre.render("Choisis la ligne à travailler", True, TEXTE)
             ecran.blit(titre, titre.get_rect(center=(LARGEUR // 2, 55)))
