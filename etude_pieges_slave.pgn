@@ -1,22 +1,3 @@
-[Event "Slave : pièges: Le piège du fou f5 : à éviter !"]
-[Date "2025.01.01"]
-[Result "*"]
-[Variant "Standard"]
-[ECO "D15"]
-[Opening "Slav Defence"]
-[StudyName "Slave : pièges"]
-[ChapterName "Le piège du fou f5 : à éviter !"]
-[Annotator "Bricounou"]
-[Orientation "black"]
-
-{ ATTENTION : dans la Slave, ne JAMAIS jouer 3...Ff5 (développer le fou avant
-d'avoir repris c4). Si 3...Ff5?? alors 4.cxd5! cxd5 5.Db3! attaque d5 et b7 ;
-si 5...Db6?? 6.Cxd5!! gagne une pièce (6...Dxb3 7.axb3 et les Blancs sont
-gagnants). Le bon plan : d'abord ...e6 (ou ...dxc4), le fou sortira ensuite
-par f8-g7 ou e7. Ici l'ordinateur joue 3.Cc3 : trouve la bonne reponse ! }
-1. d4 d5 2. c4 c6 3. Nc3 e6 4. e3 Nf6 5. Nf3 Nbd7 6. Bd3 dxc4 7. Bxc4 b5
-8. Bd3 a6 9. e4 c5 10. d5 c4 11. Bc2 Qc7 *
-
 [Event "Slave : pièges: Variante d'échange : le coup de fouet ...e5 !"]
 [Date "2025.01.01"]
 [Result "*"]
@@ -37,6 +18,7 @@ est gagnante. Les Blancs doivent plutot jouer 6.Fxe5, mais apres 6...Cxe5
 1. d4 d5 2. c4 c6 3. cxd5 cxd5 4. Nc3 Nc6 5. Bf4 e5 6. dxe5 (6. Bxe5 Nxe5
 7. dxe5 d4 8. Ne4 Qa5+) d4 7. Na4 Bb4+ 8. Bd2 Qa5 9. Nf3 Nge7 10. Rc1 Bxd2+
 11. Nxd2 O-O *
+
 
 [Event "Slave : pièges: Le piège du fou g5 : gagnez une pièce !"]
 [Date "2025.01.01"]
