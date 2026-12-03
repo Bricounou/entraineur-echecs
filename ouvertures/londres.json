@@ -1,948 +1,957 @@
 {
-  "nom": "Système de Londres",
-  "couleur_joueur": "blancs",
-  "arbre": {
-    "toi": [
-      "d4"
-    ],
+ "nom": "Système de Londres",
+ "couleur_joueur": "blancs",
+ "arbre": {
+  "toi": [
+   "d4"
+  ],
+  "suite": {
+   "d4": {
+    "ia": {
+     "d5": 2,
+     "Nf6": 5
+    },
     "suite": {
-      "d4": {
+     "d5": {
+      "toi": [
+       "Bf4"
+      ],
+      "suite": {
+       "Bf4": {
         "ia": {
-          "d5": 2,
-          "Nf6": 5
+         "Bf5": 2
         },
         "suite": {
-          "d5": {
-            "toi": [
-              "Bf4"
-            ],
+         "Bf5": {
+          "toi": [
+           "e3"
+          ],
+          "suite": {
+           "e3": {
+            "ia": {
+             "e6": 1,
+             "Nc6": 1
+            },
             "suite": {
-              "Bf4": {
+             "e6": {
+              "toi": [
+               "Nf3"
+              ],
+              "suite": {
+               "Nf3": {
                 "ia": {
-                  "Bf5": 2
+                 "Nf6": 1
                 },
                 "suite": {
-                  "Bf5": {
-                    "toi": [
-                      "e3"
-                    ],
+                 "Nf6": {
+                  "toi": [
+                   "Nbd2"
+                  ],
+                  "suite": {
+                   "Nbd2": {
+                    "ia": {
+                     "c5": 1
+                    },
                     "suite": {
-                      "e3": {
+                     "c5": {
+                      "toi": [
+                       "c3"
+                      ],
+                      "suite": {
+                       "c3": {
                         "ia": {
-                          "e6": 1,
-                          "Nc6": 1
+                         "Nc6": 1
                         },
                         "suite": {
-                          "e6": {
-                            "toi": [
-                              "Nf3"
-                            ],
+                         "Nc6": {
+                          "toi": [
+                           "Qb3"
+                          ],
+                          "suite": {
+                           "Qb3": {
+                            "ia": {
+                             "Rb8": 1
+                            },
                             "suite": {
-                              "Nf3": {
+                             "Rb8": {
+                              "toi": [
+                               "Be2"
+                              ],
+                              "suite": {
+                               "Be2": {
                                 "ia": {
-                                  "Nf6": 1
+                                 "Bd6": 1
                                 },
                                 "suite": {
-                                  "Nf6": {
-                                    "toi": [
-                                      "Nbd2"
-                                    ],
-                                    "suite": {
-                                      "Nbd2": {
-                                        "ia": {
-                                          "c5": 1
-                                        },
-                                        "suite": {
-                                          "c5": {
-                                            "toi": [
-                                              "c3"
-                                            ],
-                                            "suite": {
-                                              "c3": {
-                                                "ia": {
-                                                  "Nc6": 1
-                                                },
-                                                "suite": {
-                                                  "Nc6": {
-                                                    "toi": [
-                                                      "Qb3"
-                                                    ],
-                                                    "suite": {
-                                                      "Qb3": {
-                                                        "ia": {
-                                                          "Rb8": 1
-                                                        },
-                                                        "suite": {
-                                                          "Rb8": {
-                                                            "toi": [
-                                                              "Be2"
-                                                            ],
-                                                            "suite": {
-                                                              "Be2": {
-                                                                "ia": {
-                                                                  "Bd6": 1
-                                                                },
-                                                                "suite": {
-                                                                  "Bd6": {
-                                                                    "toi": [
-                                                                      "Bg3"
-                                                                    ],
-                                                                    "suite": {
-                                                                      "Bg3": {
-                                                                        "ia": {
-                                                                          "O-O": 1
-                                                                        },
-                                                                        "eval": {
-                                                                          "cp": -50
-                                                                        }
-                                                                      }
-                                                                    }
-                                                                  }
-                                                                }
-                                                              }
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
+                                 "Bd6": {
+                                  "toi": [
+                                   "Bg3"
+                                  ],
+                                  "suite": {
+                                   "Bg3": {
+                                    "ia": {
+                                     "O-O": 1
+                                    },
+                                    "eval": {
+                                     "cp": -50
                                     }
+                                   }
                                   }
+                                 }
                                 }
+                               }
                               }
+                             }
                             }
-                          },
-                          "Nc6": {
-                            "toi": [
-                              "c3"
-                            ],
-                            "suite": {
-                              "c3": {
-                                "ia": {
-                                  "Nf6": 1
-                                },
-                                "suite": {
-                                  "Nf6": {
-                                    "toi": [
-                                      "Nf3"
-                                    ],
-                                    "suite": {
-                                      "Nf3": {
-                                        "ia": {
-                                          "e6": 1
-                                        },
-                                        "suite": {
-                                          "e6": {
-                                            "toi": [
-                                              "Qb3"
-                                            ],
-                                            "suite": {
-                                              "Qb3": {
-                                                "ia": {
-                                                  "b6": 1
-                                                },
-                                                "suite": {
-                                                  "b6": {
-                                                    "toi": [
-                                                      "Bb5"
-                                                    ],
-                                                    "suite": {
-                                                      "Bb5": {
-                                                        "ia": {
-                                                          "Qd7": 1
-                                                        },
-                                                        "suite": {
-                                                          "Qd7": {
-                                                            "toi": [
-                                                              "Qa4"
-                                                            ],
-                                                            "suite": {
-                                                              "Qa4": {
-                                                                "ia": {
-                                                                  "Qc8": 1
-                                                                },
-                                                                "suite": {
-                                                                  "Qc8": {
-                                                                    "toi": [
-                                                                      "Bxc6+"
-                                                                    ],
-                                                                    "eval": {
-                                                                      "cp": 960
-                                                                    },
-                                                                    "fins": {
-                                                                      "Bxc6+": {
-                                                                        "cp": 927
-                                                                      }
-                                                                    }
-                                                                  }
-                                                                }
-                                                              }
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                },
-                                                "erreur": {
-                                                  "san": "b6",
-                                                  "case": "b6"
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
+                           }
                           }
+                         }
                         }
+                       }
                       }
+                     }
                     }
+                   }
                   }
+                 }
                 }
+               }
               }
-            }
-          },
-          "Nf6": {
-            "toi": [
-              "Bf4"
-            ],
-            "suite": {
-              "Bf4": {
+             },
+             "Nc6": {
+              "toi": [
+               "c3"
+              ],
+              "suite": {
+               "c3": {
                 "ia": {
-                  "d5": 4,
-                  "c5": 1
+                 "Nf6": 1
                 },
                 "suite": {
-                  "d5": {
-                    "toi": [
-                      "e3"
-                    ],
+                 "Nf6": {
+                  "toi": [
+                   "Nf3"
+                  ],
+                  "suite": {
+                   "Nf3": {
+                    "ia": {
+                     "e6": 1
+                    },
                     "suite": {
-                      "e3": {
+                     "e6": {
+                      "toi": [
+                       "Qb3"
+                      ],
+                      "suite": {
+                       "Qb3": {
                         "ia": {
-                          "e6": 4
+                         "b6": 1
                         },
                         "suite": {
-                          "e6": {
-                            "toi": [
-                              "c3",
-                              "Nf3"
-                            ],
+                         "b6": {
+                          "toi": [
+                           "Bb5"
+                          ],
+                          "suite": {
+                           "Bb5": {
+                            "ia": {
+                             "Qd7": 1
+                            },
                             "suite": {
-                              "c3": {
+                             "Qd7": {
+                              "toi": [
+                               "Qa4"
+                              ],
+                              "suite": {
+                               "Qa4": {
                                 "ia": {
-                                  "c6": 1
+                                 "Qc8": 1
                                 },
                                 "suite": {
-                                  "c6": {
-                                    "toi": [
-                                      "Nf3"
-                                    ],
-                                    "suite": {
-                                      "Nf3": {
-                                        "ia": {
-                                          "Nh5": 1
-                                        },
-                                        "suite": {
-                                          "Nh5": {
-                                            "toi": [
-                                              "Bg5"
-                                            ],
-                                            "suite": {
-                                              "Bg5": {
-                                                "ia": {
-                                                  "f6": 1
-                                                },
-                                                "suite": {
-                                                  "f6": {
-                                                    "toi": [
-                                                      "Bh4"
-                                                    ],
-                                                    "suite": {
-                                                      "Bh4": {
-                                                        "ia": {
-                                                          "g5": 1
-                                                        },
-                                                        "suite": {
-                                                          "g5": {
-                                                            "toi": [
-                                                              "Nxg5"
-                                                            ],
-                                                            "suite": {
-                                                              "Nxg5": {
-                                                                "ia": {
-                                                                  "fxg5": 1
-                                                                },
-                                                                "suite": {
-                                                                  "fxg5": {
-                                                                    "toi": [
-                                                                      "Qxh5+"
-                                                                    ],
-                                                                    "suite": {
-                                                                      "Qxh5+": {
-                                                                        "ia": {
-                                                                          "Kd7": 1
-                                                                        },
-                                                                        "suite": {
-                                                                          "Kd7": {
-                                                                            "toi": [
-                                                                              "Bxg5"
-                                                                            ],
-                                                                            "eval": {
-                                                                              "cp": 615
-                                                                            },
-                                                                            "fins": {
-                                                                              "Bxg5": {
-                                                                                "cp": 598
-                                                                              }
-                                                                            }
-                                                                          }
-                                                                        }
-                                                                      }
-                                                                    }
-                                                                  }
-                                                                }
-                                                              }
-                                                            }
-                                                          }
-                                                        },
-                                                        "erreur": {
-                                                          "san": "g5",
-                                                          "case": "g5"
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
+                                 "Qc8": {
+                                  "toi": [
+                                   "Bxc6+"
+                                  ],
+                                  "eval": {
+                                   "cp": 960
+                                  },
+                                  "fins": {
+                                   "Bxc6+": {
+                                    "cp": 927
+                                   }
                                   }
+                                 }
                                 }
-                              },
-                              "Nf3": {
-                                "ia": {
-                                  "c5": 3
-                                },
-                                "suite": {
-                                  "c5": {
-                                    "toi": [
-                                      "c3"
-                                    ],
-                                    "suite": {
-                                      "c3": {
-                                        "ia": {
-                                          "Nc6": 3
-                                        },
-                                        "suite": {
-                                          "Nc6": {
-                                            "toi": [
-                                              "Nbd2"
-                                            ],
-                                            "suite": {
-                                              "Nbd2": {
-                                                "ia": {
-                                                  "Be7": 1,
-                                                  "Bd6": 2
-                                                },
-                                                "suite": {
-                                                  "Be7": {
-                                                    "toi": [
-                                                      "Bd3"
-                                                    ],
-                                                    "suite": {
-                                                      "Bd3": {
-                                                        "ia": {
-                                                          "O-O": 1
-                                                        },
-                                                        "suite": {
-                                                          "O-O": {
-                                                            "toi": [
-                                                              "Ne5"
-                                                            ],
-                                                            "suite": {
-                                                              "Ne5": {
-                                                                "ia": {
-                                                                  "Nxe5": 1
-                                                                },
-                                                                "suite": {
-                                                                  "Nxe5": {
-                                                                    "toi": [
-                                                                      "dxe5"
-                                                                    ],
-                                                                    "suite": {
-                                                                      "dxe5": {
-                                                                        "ia": {
-                                                                          "Nd7": 1
-                                                                        },
-                                                                        "suite": {
-                                                                          "Nd7": {
-                                                                            "toi": [
-                                                                              "h4"
-                                                                            ],
-                                                                            "suite": {
-                                                                              "h4": {
-                                                                                "ia": {
-                                                                                  "c4": 1
-                                                                                },
-                                                                                "suite": {
-                                                                                  "c4": {
-                                                                                    "toi": [
-                                                                                      "Bxh7+"
-                                                                                    ],
-                                                                                    "suite": {
-                                                                                      "Bxh7+": {
-                                                                                        "ia": {
-                                                                                          "Kxh7": 1
-                                                                                        },
-                                                                                        "suite": {
-                                                                                          "Kxh7": {
-                                                                                            "toi": [
-                                                                                              "Qh5+"
-                                                                                            ],
-                                                                                            "suite": {
-                                                                                              "Qh5+": {
-                                                                                                "ia": {
-                                                                                                  "Kg8": 1
-                                                                                                },
-                                                                                                "suite": {
-                                                                                                  "Kg8": {
-                                                                                                    "toi": [
-                                                                                                      "Nf3"
-                                                                                                    ],
-                                                                                                    "suite": {
-                                                                                                      "Nf3": {
-                                                                                                        "ia": {
-                                                                                                          "f6": 1
-                                                                                                        },
-                                                                                                        "suite": {
-                                                                                                          "f6": {
-                                                                                                            "toi": [
-                                                                                                              "Ng5"
-                                                                                                            ],
-                                                                                                            "suite": {
-                                                                                                              "Ng5": {
-                                                                                                                "ia": {
-                                                                                                                  "fxg5": 1
-                                                                                                                },
-                                                                                                                "suite": {
-                                                                                                                  "fxg5": {
-                                                                                                                    "toi": [
-                                                                                                                      "hxg5"
-                                                                                                                    ],
-                                                                                                                    "suite": {
-                                                                                                                      "hxg5": {
-                                                                                                                        "ia": {
-                                                                                                                          "Qe8": 1
-                                                                                                                        },
-                                                                                                                        "suite": {
-                                                                                                                          "Qe8": {
-                                                                                                                            "toi": [
-                                                                                                                              "g6"
-                                                                                                                            ],
-                                                                                                                            "suite": {
-                                                                                                                              "g6": {
-                                                                                                                                "ia": {
-                                                                                                                                  "Rf5": 1
-                                                                                                                                },
-                                                                                                                                "suite": {
-                                                                                                                                  "Rf5": {
-                                                                                                                                    "toi": [
-                                                                                                                                      "Qh8#"
-                                                                                                                                    ],
-                                                                                                                                    "eval": {
-                                                                                                                                      "mate": 1
-                                                                                                                                    },
-                                                                                                                                    "fins": {
-                                                                                                                                      "Qh8#": {
-                                                                                                                                        "mate": 1
-                                                                                                                                      }
-                                                                                                                                    }
-                                                                                                                                  }
-                                                                                                                                }
-                                                                                                                              }
-                                                                                                                            }
-                                                                                                                          }
-                                                                                                                        }
-                                                                                                                      }
-                                                                                                                    }
-                                                                                                                  }
-                                                                                                                }
-                                                                                                              }
-                                                                                                            }
-                                                                                                          }
-                                                                                                        }
-                                                                                                      }
-                                                                                                    }
-                                                                                                  }
-                                                                                                }
-                                                                                              }
-                                                                                            }
-                                                                                          }
-                                                                                        }
-                                                                                      }
-                                                                                    }
-                                                                                  }
-                                                                                },
-                                                                                "erreur": {
-                                                                                  "san": "c4",
-                                                                                  "case": "c4"
-                                                                                }
-                                                                              }
-                                                                            }
-                                                                          }
-                                                                        }
-                                                                      }
-                                                                    }
-                                                                  }
-                                                                }
-                                                              }
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  },
-                                                  "Bd6": {
-                                                    "toi": [
-                                                      "Bg3"
-                                                    ],
-                                                    "suite": {
-                                                      "Bg3": {
-                                                        "ia": {
-                                                          "O-O": 2
-                                                        },
-                                                        "suite": {
-                                                          "O-O": {
-                                                            "toi": [
-                                                              "Bd3"
-                                                            ],
-                                                            "suite": {
-                                                              "Bd3": {
-                                                                "ia": {
-                                                                  "Qe7": 1,
-                                                                  "b6": 1
-                                                                },
-                                                                "suite": {
-                                                                  "Qe7": {
-                                                                    "toi": [
-                                                                      "Ne5"
-                                                                    ],
-                                                                    "suite": {
-                                                                      "Ne5": {
-                                                                        "ia": {
-                                                                          "Nd7": 1
-                                                                        },
-                                                                        "suite": {
-                                                                          "Nd7": {
-                                                                            "toi": [
-                                                                              "Nxd7"
-                                                                            ],
-                                                                            "suite": {
-                                                                              "Nxd7": {
-                                                                                "ia": {
-                                                                                  "Bxd7": 1
-                                                                                },
-                                                                                "suite": {
-                                                                                  "Bxd7": {
-                                                                                    "toi": [
-                                                                                      "Bxd6"
-                                                                                    ],
-                                                                                    "suite": {
-                                                                                      "Bxd6": {
-                                                                                        "ia": {
-                                                                                          "Qxd6": 1
-                                                                                        },
-                                                                                        "suite": {
-                                                                                          "Qxd6": {
-                                                                                            "toi": [
-                                                                                              "dxc5"
-                                                                                            ],
-                                                                                            "suite": {
-                                                                                              "dxc5": {
-                                                                                                "ia": {
-                                                                                                  "Qxc5": 1
-                                                                                                },
-                                                                                                "suite": {
-                                                                                                  "Qxc5": {
-                                                                                                    "toi": [
-                                                                                                      "Bxh7+"
-                                                                                                    ],
-                                                                                                    "suite": {
-                                                                                                      "Bxh7+": {
-                                                                                                        "ia": {
-                                                                                                          "Kxh7": 1
-                                                                                                        },
-                                                                                                        "suite": {
-                                                                                                          "Kxh7": {
-                                                                                                            "toi": [
-                                                                                                              "Qh5+"
-                                                                                                            ],
-                                                                                                            "suite": {
-                                                                                                              "Qh5+": {
-                                                                                                                "ia": {
-                                                                                                                  "Kg8": 1
-                                                                                                                },
-                                                                                                                "suite": {
-                                                                                                                  "Kg8": {
-                                                                                                                    "toi": [
-                                                                                                                      "Ne4"
-                                                                                                                    ],
-                                                                                                                    "suite": {
-                                                                                                                      "Ne4": {
-                                                                                                                        "ia": {
-                                                                                                                          "Qe7": 1,
-                                                                                                                          "dxe4": 1
-                                                                                                                        },
-                                                                                                                        "suite": {
-                                                                                                                          "Qe7": {
-                                                                                                                            "toi": [
-                                                                                                                              "Ng5"
-                                                                                                                            ],
-                                                                                                                            "suite": {
-                                                                                                                              "Ng5": {
-                                                                                                                                "ia": {
-                                                                                                                                  "Qxg5": 1
-                                                                                                                                },
-                                                                                                                                "suite": {
-                                                                                                                                  "Qxg5": {
-                                                                                                                                    "toi": [
-                                                                                                                                      "Qxg5"
-                                                                                                                                    ],
-                                                                                                                                    "eval": {
-                                                                                                                                      "cp": 603
-                                                                                                                                    },
-                                                                                                                                    "fins": {
-                                                                                                                                      "Qxg5": {
-                                                                                                                                        "cp": 612
-                                                                                                                                      }
-                                                                                                                                    }
-                                                                                                                                  }
-                                                                                                                                }
-                                                                                                                              }
-                                                                                                                            }
-                                                                                                                          },
-                                                                                                                          "dxe4": {
-                                                                                                                            "toi": [
-                                                                                                                              "Qxc5"
-                                                                                                                            ],
-                                                                                                                            "eval": {
-                                                                                                                              "cp": 640
-                                                                                                                            },
-                                                                                                                            "fins": {
-                                                                                                                              "Qxc5": {
-                                                                                                                                "cp": 632
-                                                                                                                              }
-                                                                                                                            }
-                                                                                                                          }
-                                                                                                                        },
-                                                                                                                        "erreur": {
-                                                                                                                          "san": "dxe4",
-                                                                                                                          "case": "e4"
-                                                                                                                        }
-                                                                                                                      }
-                                                                                                                    }
-                                                                                                                  }
-                                                                                                                }
-                                                                                                              }
-                                                                                                            }
-                                                                                                          }
-                                                                                                        }
-                                                                                                      }
-                                                                                                    }
-                                                                                                  }
-                                                                                                }
-                                                                                              }
-                                                                                            }
-                                                                                          }
-                                                                                        }
-                                                                                      }
-                                                                                    }
-                                                                                  }
-                                                                                }
-                                                                              }
-                                                                            }
-                                                                          }
-                                                                        }
-                                                                      }
-                                                                    }
-                                                                  },
-                                                                  "b6": {
-                                                                    "toi": [
-                                                                      "Ne5"
-                                                                    ],
-                                                                    "suite": {
-                                                                      "Ne5": {
-                                                                        "ia": {
-                                                                          "Bb7": 1
-                                                                        },
-                                                                        "suite": {
-                                                                          "Bb7": {
-                                                                            "toi": [
-                                                                              "Ndf3"
-                                                                            ],
-                                                                            "suite": {
-                                                                              "Ndf3": {
-                                                                                "ia": {
-                                                                                  "Re8": 1
-                                                                                },
-                                                                                "suite": {
-                                                                                  "Re8": {
-                                                                                    "toi": [
-                                                                                      "Ng5"
-                                                                                    ],
-                                                                                    "suite": {
-                                                                                      "Ng5": {
-                                                                                        "ia": {
-                                                                                          "Rf8": 1
-                                                                                        },
-                                                                                        "suite": {
-                                                                                          "Rf8": {
-                                                                                            "toi": [
-                                                                                              "Qf3"
-                                                                                            ],
-                                                                                            "suite": {
-                                                                                              "Qf3": {
-                                                                                                "ia": {
-                                                                                                  "h6": 1
-                                                                                                },
-                                                                                                "suite": {
-                                                                                                  "h6": {
-                                                                                                    "toi": [
-                                                                                                      "Nexf7"
-                                                                                                    ],
-                                                                                                    "suite": {
-                                                                                                      "Nexf7": {
-                                                                                                        "ia": {
-                                                                                                          "Rxf7": 1
-                                                                                                        },
-                                                                                                        "suite": {
-                                                                                                          "Rxf7": {
-                                                                                                            "toi": [
-                                                                                                              "Bh7+"
-                                                                                                            ],
-                                                                                                            "suite": {
-                                                                                                              "Bh7+": {
-                                                                                                                "ia": {
-                                                                                                                  "Nxh7": 1
-                                                                                                                },
-                                                                                                                "suite": {
-                                                                                                                  "Nxh7": {
-                                                                                                                    "toi": [
-                                                                                                                      "Qxf7+"
-                                                                                                                    ],
-                                                                                                                    "suite": {
-                                                                                                                      "Qxf7+": {
-                                                                                                                        "ia": {
-                                                                                                                          "Kh8": 1
-                                                                                                                        },
-                                                                                                                        "suite": {
-                                                                                                                          "Kh8": {
-                                                                                                                            "toi": [
-                                                                                                                              "Qxb7"
-                                                                                                                            ],
-                                                                                                                            "suite": {
-                                                                                                                              "Qxb7": {
-                                                                                                                                "ia": {
-                                                                                                                                  "hxg5": 1
-                                                                                                                                },
-                                                                                                                                "suite": {
-                                                                                                                                  "hxg5": {
-                                                                                                                                    "toi": [
-                                                                                                                                      "Bxd6"
-                                                                                                                                    ],
-                                                                                                                                    "suite": {
-                                                                                                                                      "Bxd6": {
-                                                                                                                                        "ia": {
-                                                                                                                                          "Rc8": 1
-                                                                                                                                        },
-                                                                                                                                        "eval": {
-                                                                                                                                          "cp": 539
-                                                                                                                                        }
-                                                                                                                                      }
-                                                                                                                                    }
-                                                                                                                                  }
-                                                                                                                                }
-                                                                                                                              }
-                                                                                                                            }
-                                                                                                                          }
-                                                                                                                        }
-                                                                                                                      }
-                                                                                                                    }
-                                                                                                                  }
-                                                                                                                }
-                                                                                                              }
-                                                                                                            }
-                                                                                                          }
-                                                                                                        }
-                                                                                                      }
-                                                                                                    }
-                                                                                                  }
-                                                                                                }
-                                                                                              }
-                                                                                            }
-                                                                                          }
-                                                                                        }
-                                                                                      }
-                                                                                    }
-                                                                                  }
-                                                                                },
-                                                                                "erreur": {
-                                                                                  "san": "Re8",
-                                                                                  "case": "e8"
-                                                                                }
-                                                                              }
-                                                                            }
-                                                                          }
-                                                                        }
-                                                                      }
-                                                                    }
-                                                                  }
-                                                                }
-                                                              }
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
+                               }
                               }
+                             }
                             }
+                           }
                           }
+                         }
+                        },
+                        "erreur": {
+                         "san": "b6",
+                         "case": "b6"
                         }
+                       }
                       }
+                     }
                     }
-                  },
-                  "c5": {
-                    "toi": [
-                      "d5"
-                    ],
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "Nf6": {
+      "toi": [
+       "Bf4"
+      ],
+      "suite": {
+       "Bf4": {
+        "ia": {
+         "d5": 4,
+         "c5": 1
+        },
+        "suite": {
+         "d5": {
+          "toi": [
+           "e3"
+          ],
+          "suite": {
+           "e3": {
+            "ia": {
+             "e6": 4
+            },
+            "suite": {
+             "e6": {
+              "toi": [
+               "c3",
+               "Nf3"
+              ],
+              "suite": {
+               "c3": {
+                "ia": {
+                 "c6": 1
+                },
+                "suite": {
+                 "c6": {
+                  "toi": [
+                   "Nf3"
+                  ],
+                  "suite": {
+                   "Nf3": {
+                    "ia": {
+                     "Nh5": 1
+                    },
                     "suite": {
-                      "d5": {
+                     "Nh5": {
+                      "toi": [
+                       "Bg5"
+                      ],
+                      "suite": {
+                       "Bg5": {
                         "ia": {
-                          "Qb6": 1
+                         "f6": 1
                         },
                         "suite": {
-                          "Qb6": {
-                            "toi": [
-                              "Nc3"
-                            ],
+                         "f6": {
+                          "toi": [
+                           "Bh4"
+                          ],
+                          "suite": {
+                           "Bh4": {
+                            "ia": {
+                             "g5": 1
+                            },
                             "suite": {
-                              "Nc3": {
+                             "g5": {
+                              "toi": [
+                               "Nxg5"
+                              ],
+                              "suite": {
+                               "Nxg5": {
                                 "ia": {
-                                  "Qxb2": 1
+                                 "fxg5": 1
                                 },
                                 "suite": {
-                                  "Qxb2": {
-                                    "toi": [
-                                      "Bd2"
-                                    ],
+                                 "fxg5": {
+                                  "toi": [
+                                   "Qxh5+"
+                                  ],
+                                  "suite": {
+                                   "Qxh5+": {
+                                    "ia": {
+                                     "Kd7": 1
+                                    },
                                     "suite": {
-                                      "Bd2": {
+                                     "Kd7": {
+                                      "toi": [
+                                       "Bxg5"
+                                      ],
+                                      "eval": {
+                                       "cp": 615
+                                      },
+                                      "fins": {
+                                       "Bxg5": {
+                                        "cp": 598
+                                       }
+                                      }
+                                     }
+                                    }
+                                   }
+                                  }
+                                 }
+                                }
+                               }
+                              }
+                             }
+                            },
+                            "erreur": {
+                             "san": "g5",
+                             "case": "g5"
+                            }
+                           }
+                          }
+                         }
+                        }
+                       }
+                      }
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               },
+               "Nf3": {
+                "ia": {
+                 "c5": 3
+                },
+                "suite": {
+                 "c5": {
+                  "toi": [
+                   "c3"
+                  ],
+                  "suite": {
+                   "c3": {
+                    "ia": {
+                     "Nc6": 3
+                    },
+                    "suite": {
+                     "Nc6": {
+                      "toi": [
+                       "Nbd2"
+                      ],
+                      "suite": {
+                       "Nbd2": {
+                        "ia": {
+                         "Be7": 1,
+                         "Bd6": 2
+                        },
+                        "suite": {
+                         "Be7": {
+                          "toi": [
+                           "Bd3"
+                          ],
+                          "suite": {
+                           "Bd3": {
+                            "ia": {
+                             "O-O": 1
+                            },
+                            "suite": {
+                             "O-O": {
+                              "toi": [
+                               "Ne5"
+                              ],
+                              "suite": {
+                               "Ne5": {
+                                "ia": {
+                                 "Nxe5": 1
+                                },
+                                "suite": {
+                                 "Nxe5": {
+                                  "toi": [
+                                   "dxe5"
+                                  ],
+                                  "suite": {
+                                   "dxe5": {
+                                    "ia": {
+                                     "Nd7": 1
+                                    },
+                                    "suite": {
+                                     "Nd7": {
+                                      "toi": [
+                                       "h4"
+                                      ],
+                                      "suite": {
+                                       "h4": {
                                         "ia": {
-                                          "d6": 1
+                                         "c4": 1
                                         },
                                         "suite": {
-                                          "d6": {
-                                            "toi": [
-                                              "Rb1"
-                                            ],
+                                         "c4": {
+                                          "toi": [
+                                           "Bxh7+"
+                                          ],
+                                          "suite": {
+                                           "Bxh7+": {
+                                            "ia": {
+                                             "Kxh7": 1
+                                            },
                                             "suite": {
-                                              "Rb1": {
+                                             "Kxh7": {
+                                              "toi": [
+                                               "Qh5+"
+                                              ],
+                                              "suite": {
+                                               "Qh5+": {
                                                 "ia": {
-                                                  "Qa3": 1
+                                                 "Kg8": 1
                                                 },
                                                 "suite": {
-                                                  "Qa3": {
-                                                    "toi": [
-                                                      "Nb5"
-                                                    ],
+                                                 "Kg8": {
+                                                  "toi": [
+                                                   "Nf3"
+                                                  ],
+                                                  "suite": {
+                                                   "Nf3": {
+                                                    "ia": {
+                                                     "f6": 1
+                                                    },
                                                     "suite": {
-                                                      "Nb5": {
+                                                     "f6": {
+                                                      "toi": [
+                                                       "Ng5"
+                                                      ],
+                                                      "suite": {
+                                                       "Ng5": {
                                                         "ia": {
-                                                          "Qxa2": 1
+                                                         "fxg5": 1
                                                         },
                                                         "suite": {
-                                                          "Qxa2": {
-                                                            "toi": [
-                                                              "Nc7+"
-                                                            ],
+                                                         "fxg5": {
+                                                          "toi": [
+                                                           "hxg5"
+                                                          ],
+                                                          "suite": {
+                                                           "hxg5": {
+                                                            "ia": {
+                                                             "Qe8": 1
+                                                            },
                                                             "suite": {
-                                                              "Nc7+": {
+                                                             "Qe8": {
+                                                              "toi": [
+                                                               "g6"
+                                                              ],
+                                                              "suite": {
+                                                               "g6": {
                                                                 "ia": {
-                                                                  "Kd7": 1
+                                                                 "Rf5": 1
                                                                 },
                                                                 "suite": {
-                                                                  "Kd7": {
-                                                                    "toi": [
-                                                                      "Nxa8"
-                                                                    ],
-                                                                    "eval": {
-                                                                      "cp": 410
-                                                                    },
-                                                                    "fins": {
-                                                                      "Nxa8": {
-                                                                        "cp": 415
-                                                                      }
-                                                                    }
+                                                                 "Rf5": {
+                                                                  "toi": [
+                                                                   "Qh8#"
+                                                                  ],
+                                                                  "eval": {
+                                                                   "mate": 1
+                                                                  },
+                                                                  "fins": {
+                                                                   "Qh8#": {
+                                                                    "mate": 1
+                                                                   }
                                                                   }
+                                                                 }
                                                                 }
+                                                               }
                                                               }
+                                                             }
                                                             }
+                                                           }
                                                           }
+                                                         }
                                                         }
+                                                       }
                                                       }
+                                                     }
                                                     }
+                                                   }
                                                   }
+                                                 }
                                                 }
+                                               }
                                               }
+                                             }
                                             }
+                                           }
                                           }
+                                         }
                                         },
                                         "erreur": {
-                                          "san": "d6",
-                                          "case": "d6"
+                                         "san": "c4",
+                                         "case": "c4"
                                         }
+                                       }
                                       }
+                                     }
                                     }
+                                   }
                                   }
+                                 }
                                 }
+                               }
                               }
+                             }
                             }
+                           }
                           }
+                         },
+                         "Bd6": {
+                          "toi": [
+                           "Bg3"
+                          ],
+                          "suite": {
+                           "Bg3": {
+                            "ia": {
+                             "O-O": 2
+                            },
+                            "suite": {
+                             "O-O": {
+                              "toi": [
+                               "Bd3"
+                              ],
+                              "suite": {
+                               "Bd3": {
+                                "ia": {
+                                 "Qe7": 1,
+                                 "b6": 1
+                                },
+                                "suite": {
+                                 "Qe7": {
+                                  "toi": [
+                                   "Ne5"
+                                  ],
+                                  "suite": {
+                                   "Ne5": {
+                                    "ia": {
+                                     "Nd7": 1
+                                    },
+                                    "suite": {
+                                     "Nd7": {
+                                      "toi": [
+                                       "Nxd7"
+                                      ],
+                                      "suite": {
+                                       "Nxd7": {
+                                        "ia": {
+                                         "Bxd7": 1
+                                        },
+                                        "suite": {
+                                         "Bxd7": {
+                                          "toi": [
+                                           "Bxd6"
+                                          ],
+                                          "suite": {
+                                           "Bxd6": {
+                                            "ia": {
+                                             "Qxd6": 1
+                                            },
+                                            "suite": {
+                                             "Qxd6": {
+                                              "toi": [
+                                               "dxc5"
+                                              ],
+                                              "suite": {
+                                               "dxc5": {
+                                                "ia": {
+                                                 "Qxc5": 1
+                                                },
+                                                "suite": {
+                                                 "Qxc5": {
+                                                  "toi": [
+                                                   "Bxh7+"
+                                                  ],
+                                                  "suite": {
+                                                   "Bxh7+": {
+                                                    "ia": {
+                                                     "Kxh7": 1
+                                                    },
+                                                    "suite": {
+                                                     "Kxh7": {
+                                                      "toi": [
+                                                       "Qh5+"
+                                                      ],
+                                                      "suite": {
+                                                       "Qh5+": {
+                                                        "ia": {
+                                                         "Kg8": 1
+                                                        },
+                                                        "suite": {
+                                                         "Kg8": {
+                                                          "toi": [
+                                                           "Ne4"
+                                                          ],
+                                                          "suite": {
+                                                           "Ne4": {
+                                                            "ia": {
+                                                             "Qe7": 1,
+                                                             "dxe4": 1
+                                                            },
+                                                            "suite": {
+                                                             "Qe7": {
+                                                              "toi": [
+                                                               "Ng5"
+                                                              ],
+                                                              "suite": {
+                                                               "Ng5": {
+                                                                "ia": {
+                                                                 "Qxg5": 1
+                                                                },
+                                                                "suite": {
+                                                                 "Qxg5": {
+                                                                  "toi": [
+                                                                   "Qxg5"
+                                                                  ],
+                                                                  "eval": {
+                                                                   "cp": 603
+                                                                  },
+                                                                  "fins": {
+                                                                   "Qxg5": {
+                                                                    "cp": 612
+                                                                   }
+                                                                  }
+                                                                 }
+                                                                }
+                                                               }
+                                                              }
+                                                             },
+                                                             "dxe4": {
+                                                              "toi": [
+                                                               "Qxc5"
+                                                              ],
+                                                              "eval": {
+                                                               "cp": 640
+                                                              },
+                                                              "fins": {
+                                                               "Qxc5": {
+                                                                "cp": 632
+                                                               }
+                                                              }
+                                                             }
+                                                            },
+                                                            "erreur": {
+                                                             "san": "dxe4",
+                                                             "case": "e4"
+                                                            }
+                                                           }
+                                                          }
+                                                         }
+                                                        }
+                                                       }
+                                                      }
+                                                     }
+                                                    }
+                                                   }
+                                                  }
+                                                 }
+                                                }
+                                               }
+                                              }
+                                             }
+                                            }
+                                           }
+                                          }
+                                         }
+                                        }
+                                       }
+                                      }
+                                     }
+                                    }
+                                   }
+                                  }
+                                 },
+                                 "b6": {
+                                  "toi": [
+                                   "Ne5"
+                                  ],
+                                  "suite": {
+                                   "Ne5": {
+                                    "ia": {
+                                     "Bb7": 1
+                                    },
+                                    "suite": {
+                                     "Bb7": {
+                                      "toi": [
+                                       "Ndf3"
+                                      ],
+                                      "suite": {
+                                       "Ndf3": {
+                                        "ia": {
+                                         "Re8": 1
+                                        },
+                                        "suite": {
+                                         "Re8": {
+                                          "toi": [
+                                           "Ng5"
+                                          ],
+                                          "suite": {
+                                           "Ng5": {
+                                            "ia": {
+                                             "Rf8": 1
+                                            },
+                                            "suite": {
+                                             "Rf8": {
+                                              "toi": [
+                                               "Qf3"
+                                              ],
+                                              "suite": {
+                                               "Qf3": {
+                                                "ia": {
+                                                 "h6": 1
+                                                },
+                                                "suite": {
+                                                 "h6": {
+                                                  "toi": [
+                                                   "Nexf7"
+                                                  ],
+                                                  "suite": {
+                                                   "Nexf7": {
+                                                    "ia": {
+                                                     "Rxf7": 1
+                                                    },
+                                                    "suite": {
+                                                     "Rxf7": {
+                                                      "toi": [
+                                                       "Bh7+"
+                                                      ],
+                                                      "suite": {
+                                                       "Bh7+": {
+                                                        "ia": {
+                                                         "Nxh7": 1
+                                                        },
+                                                        "suite": {
+                                                         "Nxh7": {
+                                                          "toi": [
+                                                           "Qxf7+"
+                                                          ],
+                                                          "suite": {
+                                                           "Qxf7+": {
+                                                            "ia": {
+                                                             "Kh8": 1
+                                                            },
+                                                            "suite": {
+                                                             "Kh8": {
+                                                              "toi": [
+                                                               "Qxb7"
+                                                              ],
+                                                              "suite": {
+                                                               "Qxb7": {
+                                                                "ia": {
+                                                                 "hxg5": 1
+                                                                },
+                                                                "suite": {
+                                                                 "hxg5": {
+                                                                  "toi": [
+                                                                   "Bxd6"
+                                                                  ],
+                                                                  "suite": {
+                                                                   "Bxd6": {
+                                                                    "ia": {
+                                                                     "Rc8": 1
+                                                                    },
+                                                                    "eval": {
+                                                                     "cp": 539
+                                                                    }
+                                                                   }
+                                                                  }
+                                                                 }
+                                                                }
+                                                               }
+                                                              }
+                                                             }
+                                                            }
+                                                           }
+                                                          }
+                                                         }
+                                                        }
+                                                       }
+                                                      }
+                                                     }
+                                                    }
+                                                   }
+                                                  }
+                                                 }
+                                                }
+                                               }
+                                              }
+                                             }
+                                            }
+                                           }
+                                          }
+                                         }
+                                        },
+                                        "erreur": {
+                                         "san": "Re8",
+                                         "case": "e8"
+                                        }
+                                       }
+                                      }
+                                     }
+                                    }
+                                   }
+                                  }
+                                 }
+                                }
+                               }
+                              }
+                             }
+                            }
+                           }
+                          }
+                         }
                         }
+                       }
                       }
+                     }
                     }
+                   }
                   }
+                 }
                 }
+               }
               }
+             }
             }
+           }
           }
+         },
+         "c5": {
+          "toi": [
+           "d5"
+          ],
+          "suite": {
+           "d5": {
+            "ia": {
+             "Qb6": 1
+            },
+            "suite": {
+             "Qb6": {
+              "toi": [
+               "Nc3"
+              ],
+              "suite": {
+               "Nc3": {
+                "ia": {
+                 "Qxb2": 1
+                },
+                "suite": {
+                 "Qxb2": {
+                  "toi": [
+                   "Bd2"
+                  ],
+                  "suite": {
+                   "Bd2": {
+                    "ia": {
+                     "d6": 1
+                    },
+                    "suite": {
+                     "d6": {
+                      "toi": [
+                       "Rb1"
+                      ],
+                      "suite": {
+                       "Rb1": {
+                        "ia": {
+                         "Qa3": 1
+                        },
+                        "suite": {
+                         "Qa3": {
+                          "toi": [
+                           "Nb5"
+                          ],
+                          "suite": {
+                           "Nb5": {
+                            "ia": {
+                             "Qxa2": 1
+                            },
+                            "suite": {
+                             "Qxa2": {
+                              "toi": [
+                               "Nc7+"
+                              ],
+                              "suite": {
+                               "Nc7+": {
+                                "ia": {
+                                 "Kd7": 1
+                                },
+                                "suite": {
+                                 "Kd7": {
+                                  "toi": [
+                                   "Nxa8"
+                                  ],
+                                  "eval": {
+                                   "cp": 410
+                                  },
+                                  "fins": {
+                                   "Nxa8": {
+                                    "cp": 415
+                                   }
+                                  }
+                                 }
+                                }
+                               }
+                              }
+                             }
+                            }
+                           }
+                          }
+                         }
+                        }
+                       }
+                      }
+                     }
+                    },
+                    "erreur": {
+                     "san": "d6",
+                     "case": "d6"
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
         }
+       }
       }
+     }
     }
+   }
   }
+ },
+ "lignes_noms": {
+  "d4 d5 Bf4 Bf5 e3 e6 Nf3 Nf6 Nbd2 c5 c3 Nc6 Qb3 Rb8 Be2 Bd6 Bg3": "Introduction: London System",
+  "d4 d5 Bf4 Bf5 e3 Nc6 c3 Nf6 Nf3 e6 Qb3 b6 Bb5 Qd7 Qa4 Qc8 Bxc6+": "Piège n1 : En cas de fou blanc (développé) bloqué par e6",
+  "d4 Nf6 Bf4 d5 e3 e6 c3 c6 Nf3 Nh5 Bg5 f6 Bh4 g5 Nxg5 fxg5 Qxh5+ Kd7 Bxg5": "Piège n2 : Si le cavalier noir part en h5",
+  "d4 Nf6 Bf4 d5 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Be7 Bd3 O-O Ne5 Nxe5 dxe5 Nd7 h4 c4 Bxh7+ Kxh7 Qh5+ Kg8 Nf3 f6 Ng5 fxg5 hxg5 Qe8 g6 Rf5 Qh8#": "Piège n3 : Fou e7 et coups douteux",
+  "d4 Nf6 Bf4 d5 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 Qe7 Ne5 Nd7 Nxd7 Bxd7 Bxd6 Qxd6 dxc5 Qxc5 Bxh7+ Kxh7 Qh5+ Kg8 Ne4 Qe7 Ng5 Qxg5 Qxg5": "Piège n4 : Après un certain échange de cavaliers...",
+  "d4 Nf6 Bf4 d5 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 b6 Ne5 Bb7 Ndf3 Re8 Ng5 Rf8 Qf3 h6 Nexf7 Rxf7 Bh7+ Nxh7 Qxf7+ Kh8 Qxb7 hxg5 Bxd6": "Piège n6 : Bon développement des 2 côtés puis fou b7 chez l'adversaire",
+  "d4 Nf6 Bf4 c5 d5 Qb6 Nc3 Qxb2 Bd2 d6 Rb1 Qa3 Nb5 Qxa2 Nc7+ Kd7 Nxa8": "Piège n5 : c5 et attaque de dame sur b2"
+ }
 }

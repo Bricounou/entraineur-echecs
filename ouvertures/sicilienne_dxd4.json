@@ -5069,5 +5069,11 @@
     }
    }
   }
+ },
+ "lignes_noms": {
+  "e4 c5 d4 cxd4 Qxd4 Nc6 Qd3 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O d6 Nd5 Nd7 c3 Nc5 Qc2 e6 Ne3": "Chapitre 1 : Avec 'g6'",
+  "e4 c5 d4 cxd4 Qxd4 Nc6 Qd3 Nf6 Nc3 e6 Bf4 Bb4 Ne2 O-O O-O-O Qa5 Kb1 d5 exd5 Rd8 a3 Bxc3 Qxc3": "Chapitre 2 : Avec 'e6'",
+  "e4 c5 d4 cxd4 Qxd4 Nc6 Qd3 a6 c4 Nf6 Nc3 e6 Nf3 b5 Be2 bxc4 Qxc4 Bb7 O-O": "Chapitre 3 : Les coups annexes",
+  "e4 c5 Nf3 d6 d4 cxd4 Qxd4 Nc6 Qd3 Nf6 Nc3 g6 Be2 Bg7 O-O": "Chapitre 4 : Les nuances dans les ordres de coups"
  }
 }

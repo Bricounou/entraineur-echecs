@@ -2,12 +2,15 @@ import json
 import os
 import random
 import sys
+from collections import Counter
 
 import pygame
 import chess
 
+import progression
+
 # --- CONFIGURATION ---
-LARGEUR, HAUTEUR = 920, 660
+LARGEUR, HAUTEUR = 920, 700
 TAILLE_CASE = 72
 PLATEAU_X, PLATEAU_Y = 40, 40
 PANNEAU_X = PLATEAU_X + 8 * TAILLE_CASE + 24
@@ -15,6 +18,7 @@ PANNEAU_LARGEUR = LARGEUR - PANNEAU_X - 24
 FPS = 60
 DELAI_COUP_IA = 500  # ms
 NB_COUPS_BASES = 16  # 8 coups pleins
+LIGNES_VISIBLES = 11  # lignes affichees a l'ecran dans le menu deroulant
 
 DOSSIER_OUVERTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ouvertures")
 DOSSIER_PIECES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "pieces")
@@ -105,10 +109,33 @@ def poids_total(noeud):
     return sum(max(1, int(v)) for v in noeud.get("ia", {}).values())
 
 
+def lister_lignes(noeud):
+    """Toutes les lignes de l'arbre : chemins racine -> feuille (SAN).
+    Un coup du joueur qui termine une ligne fait partie du chemin."""
+    lignes = []
+
+    def rec(n, coups):
+        suite = n.get("suite") or {}
+        for san in n.get("toi", []):
+            if san not in suite:
+                lignes.append(coups + [san])
+        if suite:
+            for san, enfant in suite.items():
+                rec(enfant, coups + [san])
+        elif not n.get("toi") and coups:
+            lignes.append(list(coups))
+
+    rec(noeud, [])
+    return lignes
+
+
 # --- ENTRAÎNEMENT ---
 class Entrainement:
-    def __init__(self, ouverture):
+    def __init__(self, ouverture, progression_donnees=None, sur_ligne=None,
+                 exclue=None):
         self.ouverture = ouverture
+        self.progression = progression_donnees
+        self.sur_ligne = sur_ligne
         self.board = chess.Board()
         self.noeud = ouverture["arbre"]
         self.vue_inversee = ouverture.get("couleur_joueur", "blancs") == "noirs"
@@ -128,7 +155,47 @@ class Entrainement:
         self.mode_bases = False
         self.base_coups = []
         self.base_finie = False
+        self.mode_ligne = False
+        self.ligne_finie = False
+        self.nom_ligne = ""
+        self.indices_utilises = 0
+        self.indice_case = None
+        self.indice_expiration = 0
+        self.erreurs_ligne = []
+        self.solution_montree = False
+        self.lignes = lister_lignes(ouverture["arbre"])
+        self.ligne_cible = self.choisir_ligne(exclue)
+        if self.ligne_cible:
+            noms = ouverture.get("lignes_noms", {})
+            self.nom_ligne = noms.get(" ".join(self.ligne_cible), "")
         self.preparer_tour()
+
+    def meme_ligne(self, a, b):
+        sa, sb = " ".join(a), " ".join(b)
+        return sa.startswith(sb) or sb.startswith(sa)
+
+    def choisir_ligne(self, exclue=None):
+        """Ligne que l'ordinateur cherchera a suivre : les lignes deja ratees
+        reviennent plus souvent que les autres."""
+        if not self.lignes:
+            return None
+        signatures = [" ".join(l) for l in self.lignes]
+        poids = progression.poids_lignes(self.progression or {},
+                                         self.ouverture["nom"], signatures)
+        indices = list(range(len(self.lignes)))
+        if exclue is not None and len(indices) > 1:
+            gardes = [i for i in indices if not self.meme_ligne(self.lignes[i], exclue)]
+            if gardes:
+                indices = gardes
+        choix = random.choices(indices, weights=[poids[i] for i in indices], k=1)[0]
+        return self.lignes[choix]
+
+    def coup_cible(self):
+        """Coup que la ligne visee donne a ce tour-ci, ou None."""
+        if not self.ligne_cible:
+            return None
+        i = len(self.historique)
+        return self.ligne_cible[i] if i < len(self.ligne_cible) else None
 
     def construire_bases(self, nb=NB_COUPS_BASES):
         """Ligne de base : coup le plus frequent de l'ordinateur, premier coup
@@ -152,7 +219,7 @@ class Entrainement:
         return coups
 
     def reviser_bases(self):
-        self.__init__(self.ouverture)
+        self.__init__(self.ouverture, self.progression, self.sur_ligne)
         self.base_coups = self.construire_bases()
         if len(self.base_coups) < 2:
             return
@@ -160,6 +227,41 @@ class Entrainement:
         self.historique = list(self.base_coups)
         self.reprise = 0
         self.preparer_tour()
+
+    def jouer_ligne(self, cible, nom):
+        """Mode ligne choisie : rejouer une ligne precise depuis le debut,
+        coups du joueur imposes (deviations refusees)."""
+        self.__init__(self.ouverture, self.progression, self.sur_ligne)
+        if not cible:
+            return
+        self.mode_ligne = True
+        self.nom_ligne = nom
+        self.historique = list(cible)
+        self.reprise = 0
+        self.preparer_tour()
+
+    def donner_indice(self):
+        """Fait clignoter la case de depart du coup attendu du joueur."""
+        if self.terminee or self.heure_coup_ia is not None:
+            return
+        attendu = None
+        if self.reprise is not None and self.reprise < len(self.historique):
+            attendu = self.historique[self.reprise]
+        elif "toi" in self.noeud:
+            options = self.noeud["toi"]
+            cible = self.coup_cible()
+            attendu = cible if cible in options else (options[0] if options else None)
+        if attendu is None:
+            return
+        try:
+            move = self.board.parse_san(attendu)
+        except ValueError:
+            return
+        self.indice_case = move.from_square
+        self.indice_expiration = pygame.time.get_ticks() + 3000
+        self.indices_utilises += 1
+        self.message = "Indice : la pièce à bouger clignote en vert."
+        self.message_couleur = TEXTE
 
     def marquer_bases_terminees(self):
         self.terminee = True
@@ -176,10 +278,15 @@ class Entrainement:
         self.selection = None
         self.coups_possibles = []
         self.essais = 0
+        self.indice_case = None
+        self.indice_expiration = 0
         if self.terminee:
             return
         if self.mode_bases and self.base_finie:
             self.marquer_bases_terminees()
+            return
+        if self.mode_ligne and self.ligne_finie:
+            self.marquer_terminee(self.historique[-1] if self.historique else None)
             return
         if "ia" in self.noeud:
             self.message = "L'ordinateur réfléchit..."
@@ -191,6 +298,9 @@ class Entrainement:
                 self.message = (f"Révision des bases : coup {numero} sur "
                                 f"{len(self.base_coups) // 2}. Trouve le coup de "
                                 f"la ligne principale.")
+            elif self.mode_ligne:
+                self.message = (f"{self.nom_ligne} : à toi de jouer, "
+                                f"retrouve le coup de la ligne.")
             elif self.erreur_vive:
                 self.erreur_vive = False
                 adversaire = ("Noirs" if self.ouverture.get("couleur_joueur", "blancs") == "blancs"
@@ -210,6 +320,20 @@ class Entrainement:
         self.coups_possibles = []
         self.message = "Ligne terminée ! Bien joué." + self.texte_evaluation(san)
         self.message_couleur = SUCCES
+        self.enregistrer_ligne()
+
+    def enregistrer_ligne(self):
+        """Compte la ligne jouée dans la progression et la session."""
+        if self.mode_bases or not self.historique or self.sur_ligne is None:
+            return
+        self.sur_ligne({
+            "nom": self.ouverture["nom"],
+            "ligne": self.nom_ligne or None,
+            "reussie": not self.solution_montree,
+            "erreurs": list(self.erreurs_ligne),
+            "indices": self.indices_utilises,
+            "sig": " ".join(self.historique),
+        })
 
     def texte_evaluation(self, san):
         if san is None:
@@ -245,10 +369,16 @@ class Entrainement:
                 self.reprise = None
                 if self.mode_bases:
                     self.base_finie = True
+                elif self.mode_ligne:
+                    self.ligne_finie = True
         else:
             coups = list(self.noeud["ia"].keys())
-            poids = [max(1, int(self.noeud["ia"][c])) for c in coups]
-            san = random.choices(coups, weights=poids, k=1)[0]
+            san_cible = self.coup_cible()
+            if san_cible is not None and san_cible in coups:
+                san = san_cible
+            else:
+                poids = [max(1, int(self.noeud["ia"][c])) for c in coups]
+                san = random.choices(coups, weights=poids, k=1)[0]
             self.historique.append(san)
         err = self.noeud.get("erreur") or {}
         if not self.mode_bases and err.get("san") == san and "case" in err:
@@ -271,7 +401,12 @@ class Entrainement:
         if choisi is None:
             self.essais += 1
             self.coups_erreur.add(len(self.board.move_stack))
+            try:
+                self.erreurs_ligne.append(self.board.san(move))
+            except ValueError:
+                pass
             if self.essais >= 3 and self.noeud.get("toi"):
+                self.solution_montree = True
                 solutions = " ou ".join(san_fr(s) for s in self.noeud["toi"])
                 self.message = ("Solution : " + solutions +
                                 " — rejoue ce coup, ou clique sur « Relancer la ligne ».")
@@ -281,16 +416,20 @@ class Entrainement:
             self.selection = None
             self.coups_possibles = []
             return
-        if self.mode_bases and self.reprise is not None \
+        if (self.mode_bases or self.mode_ligne) and self.reprise is not None \
                 and choisi != self.historique[self.reprise]:
             attendu = self.historique[self.reprise]
             self.essais += 1
             self.coups_erreur.add(len(self.board.move_stack))
+            self.erreurs_ligne.append(choisi)
             if self.essais >= 3:
+                self.solution_montree = True
+                contexte = "la révision" if self.mode_bases else "la ligne"
                 self.message = ("Solution : " + san_fr(attendu) +
-                                " — rejoue ce coup pour continuer la révision.")
+                                " — rejoue ce coup pour continuer " + contexte + ".")
             else:
-                self.message = ("Ce n'est pas le coup de la ligne principale ! "
+                cible = "la ligne principale" if self.mode_bases else "la ligne choisie"
+                self.message = (f"Ce n'est pas le coup de {cible} ! "
                                 "Réessaie.")
             self.message_couleur = ERREUR
             self.selection = None
@@ -303,6 +442,8 @@ class Entrainement:
                     self.reprise = None
                     if self.mode_bases:
                         self.base_finie = True
+                    elif self.mode_ligne:
+                        self.ligne_finie = True
             else:
                 self.historique = self.historique[:self.reprise] + [choisi]
                 self.reprise = None
@@ -330,6 +471,7 @@ class Entrainement:
         self.erreur_vive = False
         self.coups_erreur = set()
         self.base_finie = False
+        self.ligne_finie = False
         for i, san in enumerate(self.historique):
             if "ia" in self.noeud:
                 if san not in self.noeud["ia"]:
@@ -346,9 +488,13 @@ class Entrainement:
         self.preparer_tour()
 
     def rejouer(self):
-        self.__init__(self.ouverture)
+        self.__init__(self.ouverture, self.progression, self.sur_ligne,
+                      exclue=self.ligne_cible)
 
     def update(self, maintenant):
+        if self.indice_expiration and maintenant >= self.indice_expiration:
+            self.indice_case = None
+            self.indice_expiration = 0
         if self.heure_coup_ia is not None and maintenant >= self.heure_coup_ia and not self.terminee:
             self.heure_coup_ia = None
             self.jouer_ia()
@@ -420,6 +566,9 @@ def dessiner_plateau(ecran, board, police, police_coords, entrainement, pieces):
             elif case == entrainement.selection or (
                     entrainement.dernier_coup and case in (entrainement.dernier_coup.from_square,
                                                            entrainement.dernier_coup.to_square)):
+                couleur = teinte_surlignage(couleur_base)
+            elif case == entrainement.indice_case \
+                    and pygame.time.get_ticks() % 600 < 330:
                 couleur = teinte_surlignage(couleur_base)
             else:
                 couleur = couleur_base
@@ -496,6 +645,78 @@ def dessiner_boutons(ecran, boutons, police, souris):
         ecran.blit(surf, surf.get_rect(center=rect.center))
 
 
+def construire_menu_lignes(lignes, noms):
+    """Entrees du menu : (label, nom, chemin)."""
+    entrees = []
+    for i, ligne in enumerate(lignes):
+        nom = noms.get(" ".join(ligne))
+        if not nom:
+            nom = f"Ligne {i + 1}"
+        ap = " ".join(san_fr(s) for s in ligne[:5])
+        if len(ligne) > 5:
+            ap += "…"
+        entrees.append((f"{nom} — {ap}", nom, ligne))
+    return entrees
+
+
+def boutons_menu_lignes(entrees, offset, police):
+    """Boutons visibles de la liste deroulante des lignes."""
+    boutons = [("← Retour", pygame.Rect(20, 20, 140, 44), ("retour_lignes", None))]
+    visibles = entrees[offset:offset + LIGNES_VISIBLES]
+    y = 90
+    for label, nom, chemin in visibles:
+        boutons.append((label, pygame.Rect(120, y, LARGEUR - 240, 42),
+                        ("ligne", (nom, chemin))))
+        y += 50
+    return boutons
+
+
+def dessiner_bilan(ecran, evenements, police_titre, police_texte, police_petite):
+    """Ecran de bilan affiche a la fermeture apres une session de jeu."""
+    titre = police_titre.render("Bilan de la session", True, TEXTE)
+    ecran.blit(titre, titre.get_rect(center=(LARGEUR // 2, 70)))
+    total = len(evenements)
+    reussies = sum(1 for e in evenements if e["reussie"])
+    y = 150
+    if total:
+        surf = police_texte.render(
+            f"{total} ligne(s) jouée(s), {reussies} réussie(s).", True, TEXTE)
+        ecran.blit(surf, (80, y))
+        y += 44
+        fautes = Counter()
+        for e in evenements:
+            for san in e["erreurs"]:
+                fautes[san] += 1
+        if fautes:
+            pires = ", ".join(f"{san_fr(s)} (×{n})" for s, n in fautes.most_common(5))
+            surf = police_texte.render("Coups à revoir : " + pires, True, ERREUR)
+            ecran.blit(surf, (80, y))
+            y += 44
+        surf = police_petite.render("Dernières lignes :", True, (150, 154, 170))
+        ecran.blit(surf, (80, y))
+        y += 30
+        for e in reversed(evenements[-10:]):
+            statut = "réussie" if e["reussie"] else "ratée"
+            couleur = SUCCES if e["reussie"] else ERREUR
+            details = []
+            if e["erreurs"]:
+                details.append(f"{len(e['erreurs'])} erreur(s)")
+            if e["indices"]:
+                details.append(f"{e['indices']} indice(s)")
+            detail = (" (" + ", ".join(details) + ")") if details else ""
+            ligne = f"{e['nom']} — {e['ligne'] or 'ligne libre'} : {statut}{detail}"
+            ecran.blit(police_texte.render(ligne, True, couleur), (100, y))
+            y += 30
+    else:
+        surf = police_texte.render("Aucune ligne jouée pendant cette session.",
+                                   True, TEXTE)
+        ecran.blit(surf, (80, y))
+    aide = police_petite.render(
+        "Appuie sur une touche ou ferme la fenêtre pour quitter. "
+        "Ta progression est enregistrée dans progression.json.", True, TEXTE)
+    ecran.blit(aide, aide.get_rect(center=(LARGEUR // 2, HAUTEUR - 40)))
+
+
 def boutons_menu_couleur(police):
     Largeur, H = 260, 70
     cx = LARGEUR // 2 - Largeur // 2
@@ -530,10 +751,21 @@ def main():
     pieces = charger_pieces(TAILLE_CASE)
 
     ouvertures = charger_ouvertures()
+    progression_donnees = progression.charger()
+    session_evenements = []
+
+    def traiter_ligne(evenement):
+        progression.enregistrer_ligne(progression_donnees,
+                                      evenement["nom"], evenement)
+        progression.sauvegarder(progression_donnees)
+        session_evenements.append(evenement)
+
     etat = "couleur"
     couleur_choisie = "blancs"
     entrainement = None
     choix = []
+    menu_lignes = []
+    defilement_lignes = 0
     autoquit_ms = int(os.environ.get("CHESS_AUTOQUIT_MS", "0"))
     debut = pygame.time.get_ticks()
 
@@ -543,6 +775,8 @@ def main():
             boutons = boutons_menu_couleur(police_bouton)
         elif etat == "ouverture":
             boutons, choix = boutons_menu_ouvertures(ouvertures, couleur_choisie, police_bouton)
+        elif etat == "lignes":
+            boutons = boutons_menu_lignes(menu_lignes, defilement_lignes, police_texte)
         else:
             Largeur, H = PANNEAU_LARGEUR, 48
             boutons = [("Menu", pygame.Rect(PANNEAU_X, PLATEAU_Y, Largeur, H), ("menu", None)),
@@ -552,21 +786,45 @@ def main():
                        ("Nouvelle ligne",
                         pygame.Rect(PANNEAU_X, PLATEAU_Y + 112, Largeur, H),
                         ("rejouer", None)),
-                       ("Réviser les bases",
+                       ("Choisir une ligne",
                         pygame.Rect(PANNEAU_X, PLATEAU_Y + 168, Largeur, H),
-                        ("bases", None))]
+                        ("lignes", None)),
+                       ("Réviser les bases",
+                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 224, Largeur, H),
+                        ("bases", None)),
+                       ("Indice",
+                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 280, Largeur, H),
+                        ("indice", None))]
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                pygame.quit()
-                sys.exit()
+                if autoquit_ms or etat == "bilan" or not session_evenements:
+                    pygame.quit()
+                    sys.exit()
+                etat = "bilan"
             if event.type == pygame.KEYDOWN:
+                if etat == "bilan":
+                    pygame.quit()
+                    sys.exit()
                 if event.key == pygame.K_ESCAPE:
                     if etat == "jeu":
                         etat = "couleur"
+                    elif etat == "lignes":
+                        etat = "jeu"
                 elif event.key == pygame.K_SPACE and etat == "jeu" and entrainement.terminee:
                     entrainement.rejouer()
+                elif etat == "lignes" and event.key == pygame.K_DOWN:
+                    defilement_lignes = min(defilement_lignes + 1,
+                                            max(0, len(menu_lignes) - LIGNES_VISIBLES))
+                elif etat == "lignes" and event.key == pygame.K_UP:
+                    defilement_lignes = max(0, defilement_lignes - 1)
+            if event.type == pygame.MOUSEWHEEL and etat == "lignes":
+                defilement_lignes = max(0, min(defilement_lignes - event.y,
+                                               max(0, len(menu_lignes) - LIGNES_VISIBLES)))
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                if etat == "bilan":
+                    pygame.quit()
+                    sys.exit()
                 for label, rect, action in boutons:
                     if rect.collidepoint(event.pos):
                         genre, valeur = action
@@ -583,8 +841,23 @@ def main():
                             entrainement.relancer_ligne()
                         elif genre == "bases":
                             entrainement.reviser_bases()
+                        elif genre == "lignes":
+                            menu_lignes = construire_menu_lignes(
+                                entrainement.lignes,
+                                entrainement.ouverture.get("lignes_noms", {}))
+                            defilement_lignes = 0
+                            etat = "lignes"
+                        elif genre == "retour_lignes":
+                            etat = "jeu"
+                        elif genre == "ligne":
+                            nom, chemin = valeur
+                            entrainement.jouer_ligne(chemin, nom)
+                            etat = "jeu"
+                        elif genre == "indice":
+                            entrainement.donner_indice()
                         elif genre == "ouverture":
-                            entrainement = Entrainement(valeur)
+                            entrainement = Entrainement(valeur, progression_donnees,
+                                                        traiter_ligne)
                             etat = "jeu"
                         break
                 else:
@@ -611,13 +884,26 @@ def main():
                     "Aucun fichier d'ouverture trouvé pour les " + couleur_choisie +
                     " dans le dossier ouvertures/", True, ERREUR)
                 ecran.blit(msg, msg.get_rect(center=(LARGEUR // 2, 420)))
+        elif etat == "lignes":
+            titre = police_titre.render("Choisis la ligne à travailler", True, TEXTE)
+            ecran.blit(titre, titre.get_rect(center=(LARGEUR // 2, 55)))
+            dessiner_boutons(ecran, boutons, police_texte, souris)
+            if len(menu_lignes) > LIGNES_VISIBLES:
+                info = police_petite.render(
+                    f"{defilement_lignes + 1}–{min(len(menu_lignes), defilement_lignes + LIGNES_VISIBLES)} "
+                    f"sur {len(menu_lignes)} — molette ou flèches pour défiler",
+                    True, (150, 154, 170))
+                ecran.blit(info, info.get_rect(center=(LARGEUR // 2, HAUTEUR - 20)))
+        elif etat == "bilan":
+            dessiner_bilan(ecran, session_evenements, police_titre, police_texte,
+                           police_petite)
         else:
             dessiner_plateau(ecran, entrainement.board, police_pieces, police_coords,
                              entrainement, pieces)
             dessiner_boutons(ecran, boutons, police_bouton, souris)
             y = texte_multi_lignes(ecran, entrainement.message, police_texte,
                                    entrainement.message_couleur,
-                                   PANNEAU_X, PLATEAU_Y + 228, PANNEAU_LARGEUR)
+                                   PANNEAU_X, PLATEAU_Y + 336, PANNEAU_LARGEUR)
             if not entrainement.terminee:
                 if "ia" in entrainement.noeud:
                     sous = police_petite.render(
@@ -625,8 +911,10 @@ def main():
                         True, TEXTE)
                     ecran.blit(sous, (PANNEAU_X, y + 20))
                 else:
-                    sous = police_petite.render("Essais sur cette position : " + str(entrainement.essais),
-                                                True, TEXTE)
+                    sous = police_petite.render(
+                        f"Essais sur cette position : {entrainement.essais} — "
+                        f"indices utilisés : {entrainement.indices_utilises}",
+                        True, TEXTE)
                     ecran.blit(sous, (PANNEAU_X, y + 20))
                 aide = police_petite.render("Échap : menu", True, TEXTE)
                 ecran.blit(aide, (PANNEAU_X, HAUTEUR - 50))

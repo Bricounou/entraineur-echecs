@@ -51,15 +51,24 @@ Colin M.L. Burnett, licence GPL 2+, distribuées via Wikimedia Commons.
    coup (l'ordinateur rejoue exactement ses coups précédents) pour que tu
    répètes la ligne qui t'a posé problème. Si tu changes de réponse en cours de
    route, la suite s'adapte naturellement.
-5. Les quatre boutons du panneau sont disponibles à tout moment :
+5. Les six boutons du panneau sont disponibles à tout moment :
    - « Nouvelle ligne » (ou `Espace` en fin de ligne) : tirage pondéré d'une
-     nouvelle ligne.
+     nouvelle ligne. Les **lignes déjà ratées** reviennent plus souvent :
+     le programme te fait retravailler tes points faibles.
    - « Relancer la ligne » : refaire **la même ligne** depuis le début.
+   - « Choisir une ligne » : liste défilante de toutes les lignes de
+     l'ouverture (molette ou flèches pour défiler). Les lignes issues d'une
+     étude Lichess portent le nom de leur chapitre (par ex. « Piège n°2 »).
+     La ligne choisie est rejouée depuis le début : tes coups sont imposés
+     (un écart est refusé, solution après 3 erreurs).
    - « Réviser les bases » : rejouer la **ligne principale des 8 premiers
      coups** (le coup le plus fréquent de l'ordinateur, le premier coup
      proposé pour toi). Un coup hors de cette ligne est refusé ; après 3
      erreurs, la solution s'affiche. « Relancer la ligne » redémarre la
      révision, « Nouvelle ligne » en sort.
+   - « Indice » : la case de départ de la bonne pièce **clignote en vert**
+     pendant 3 secondes, sans te donner le coup. Chaque indice utilisé est
+     compté et apparaît dans la progression.
    - « Menu » (ou `Échap`) : retour au menu.
 6. En fin de ligne, l'**évaluation Stockfish** de la position finale est
    affichée (par ex. « Évaluation : avantage aux Noirs (0.6). »). Les
@@ -74,6 +83,11 @@ Colin M.L. Burnett, licence GPL 2+, distribuées via Wikimedia Commons.
    fautif repéré par Stockfish (`marquer_erreurs.py`), la case d'arrivée
    de ce coup est surlignée **en rouge** et le message devient « À toi de
    jouer : les Blancs/les Noirs viennent de fauter (case en rouge). Punis-les ! ».
+9. **Progression enregistrée** : chaque ligne terminée met à jour le fichier
+   `progression.json` (créé automatiquement à côté de `main.py`) : lignes
+   jouées, réussies, série en cours, coups ratés et lignes ratées. À la
+   fermeture du programme, un **bilan de session** s'affiche (lignes,
+   réussites, coups à revoir). Supprime ce fichier pour repartir de zéro.
 
 ## Format des fichiers d'ouvertures (`ouvertures/*.json`)
 
@@ -81,10 +95,12 @@ Chaque fichier décrit un arbre de variantes. Un nud contient soit
 `ia` (coups de l'ordinateur avec poids), soit `toi` (coups considérés bons), et
 éventuellement `suite` (les nuds enfants, indexés par le coup joué en SAN).
 Les clés facultatives `eval` (feuilles) et `fins` (évaluation des coups
-qui terminent une ligne) sont ajoutées par `filtrer_eval.py --sec`, et la clé
+qui terminent une ligne) sont ajoutées par `filtrer_eval.py --sec`, la clé
 facultative `erreur` (coup fautif de l'adversaire dans une ligne favorable
 au joueur, avec
-sa case d'arrivée) par `marquer_erreurs.py` :
+sa case d'arrivée) par `marquer_erreurs.py`, et la clé facultative
+`lignes_noms` (nom des lignes issues d'une étude, utilisée par le bouton
+« Choisir une ligne ») par `nommer_lignes.py` :
 
 ```json
 {
