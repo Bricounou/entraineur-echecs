@@ -22,6 +22,7 @@ CORRESPONDANCES = {
     "slave.json": "etude_slave.pgn",
     "sicilienne_dxd4.json": "etude_sicilienne_dxd4.pgn",
     "londres.json": "etude_londres.pgn",
+    "slave_pieges.json": "etude_pieges_slave.pgn",
 }
 
 
