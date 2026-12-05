@@ -41,10 +41,10 @@ Colin M.L. Burnett, licence GPL 2+, distribuées via Wikimedia Commons.
 2. Menu 2 : choisir l'ouverture.
    - Blancs : Écossaise, Espagnole, Italienne, Sicilienne Dxd4, Système de Londres.
    - Noirs : Française, Scandinave, Slave.
-   - Quand une ouverture possède plusieurs études, le bouton ouvre un
-     sous-menu : « Slave ▸ » propose « Slave » et « Slave : pièges ».
-     (Le regroupement est automatique : tout ce qui précède « : » dans le
-     nom du fichier JSON définit la famille.)
+   - Quand une ouverture possède plusieurs études, le bouton ouvre
+     automatiquement un sous-menu de variantes. (Le regroupement est
+     automatique : tout ce qui précède « : » dans le nom du fichier JSON
+     définit la famille ; une ouverture seule reste en accès direct.)
 3. Entraînement : clique sur une pièce puis sur sa case d'arrivée.
    - Bon coup : l'ordinateur enchaîne avec un coup tiré au hasard pondéré.
    - Mauvais coup : message d'erreur, la pièce ne bouge pas, tu réessayes.
