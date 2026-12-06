@@ -19,7 +19,8 @@ import chess.pgn
 DOSSIER = os.path.dirname(os.path.abspath(__file__))
 
 CORRESPONDANCES = {
-    "slave.json": "etude_slave.pgn",
+    "ecossaise.json": "etude_ecossaise.pgn",
+        "slave.json": "etude_slave.pgn",
     "sicilienne_dxd4.json": "etude_sicilienne_dxd4.pgn",
     "londres.json": "etude_londres.pgn",
 }
