@@ -951,6 +951,7 @@
   "d4 Nf6 Bf4 d5 e3 e6 c3 c6 Nf3 Nh5 Bg5 f6 Bh4 g5 Nxg5 fxg5 Qxh5+ Kd7 Bxg5": "Piège n2 : Si le cavalier noir part en h5",
   "d4 Nf6 Bf4 d5 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Be7 Bd3 O-O Ne5 Nxe5 dxe5 Nd7 h4 c4 Bxh7+ Kxh7 Qh5+ Kg8 Nf3 f6 Ng5 fxg5 hxg5 Qe8 g6 Rf5 Qh8#": "Piège n3 : Fou e7 et coups douteux",
   "d4 Nf6 Bf4 d5 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 Qe7 Ne5 Nd7 Nxd7 Bxd7 Bxd6 Qxd6 dxc5 Qxc5 Bxh7+ Kxh7 Qh5+ Kg8 Ne4 Qe7 Ng5 Qxg5 Qxg5": "Piège n4 : Après un certain échange de cavaliers...",
+  "d4 Nf6 Bf4 d5 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 Qe7 Ne5 Nd7 Nxd7 Bxd7 Bxd6 Qxd6 dxc5 Qxc5 Bxh7+ Kxh7 Qh5+ Kg8 Ne4 dxe4 Qxc5": "Piège n4 : Après un certain échange de cavaliers... (variante 2)",
   "d4 Nf6 Bf4 d5 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 b6 Ne5 Bb7 Ndf3 Re8 Ng5 Rf8 Qf3 h6 Nexf7 Rxf7 Bh7+ Nxh7 Qxf7+ Kh8 Qxb7 hxg5 Bxd6": "Piège n6 : Bon développement des 2 côtés puis fou b7 chez l'adversaire",
   "d4 Nf6 Bf4 c5 d5 Qb6 Nc3 Qxb2 Bd2 d6 Rb1 Qa3 Nb5 Qxa2 Nc7+ Kd7 Nxa8": "Piège n5 : c5 et attaque de dame sur b2"
  }
