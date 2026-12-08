@@ -879,7 +879,7 @@ def main():
             demi = (Largeur - 12) // 2
             x2 = PANNEAU_X + demi + 12
             boutons = [("Menu", pygame.Rect(PANNEAU_X, PLATEAU_Y, Largeur, H), ("menu", None)),
-                       ("Relancer",
+                       ("Relancer la ligne",
                         pygame.Rect(PANNEAU_X, PLATEAU_Y + 56, demi, H),
                         ("relancer", None)),
                        ("Nouvelle ligne",
