@@ -407,3 +407,16 @@
 [Orientation "white"]
 
 { Ligne écossaise contre 4...g6 : les blancs installent leur attaque (Cc3, Fe3, Dd2, f3, puis grand roque) avant de jouer l'attaque à la baïonnette h4-h5. Attention au piège : si les noirs jouent 5...Cge7, alors 6.Fg5 Fg7 7.Cd5 ! Fxd4 8.Dxd4 Cxd4 9.Cf6+ ! Kf8 10.Fh6 mat ! } 1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 g6 5. Nc3 5... Bg7 (5... Nge7 6. Bg5 6... Bg7 7. Nd5 7... Bxd4 8. Qxd4 Nxd4 9. Nf6+ Kf8 10. Bh6#) 6. Be3 d6 (6... Nf6 7. Nxc6 bxc6 8. e5 Nh5 9. g4) 7. Qd2 Nf6 8. f3 O-O 9. O-O-O *
+
+
+[Event "La partie écossaise: Cf6 hâtif"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C44"]
+[Opening "Scotch Game"]
+[StudyName "La partie écossaise"]
+[ChapterName "Cf6 hâtif"]
+[Annotator "https://lichess.org/@/apprendre-les-echecs"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nxd4 5. Qxd4 Nf6 6. e5 Qe7 7. Be3 Nh5 (7... Ng8 8. Nc3 d6 9. Nd5 Qd7 10. exd6 Qxd6 11. Bf4 Qe6+ 12. Be2 Bd6 13. Nxc7+ Bxc7 14. Bxc7 Nf6 (14... Bd7 15. Qxg7 Qf6 16. Be5 Qxg7 17. Bxg7) (14... Qd7 15. Bb5 Qxb5 16. Qd8#) 15. Qd8#) (7... c5 8. exf6 cxd4 9. fxe7 dxe3 10. exf8=Q+ Kxf8 11. fxe3) 8. g4 c5 (8... d6 9. exd6 Qxd6 10. Qxd6 Bxd6 11. gxh5) (8... Qb4+ 9. Qxb4 Bxb4+ 10. c3 Ba5 11. gxh5) 9. Qd5 Rb8 10. gxh5 *
