@@ -55,7 +55,7 @@ Colin M.L. Burnett, licence GPL 2+, distribuées via Wikimedia Commons.
    coup (l'ordinateur rejoue exactement ses coups précédents) pour que tu
    répètes la ligne qui t'a posé problème. Si tu changes de réponse en cours de
    route, la suite s'adapte naturellement.
-5. Les six boutons du panneau sont disponibles à tout moment :
+5. Les sept boutons du panneau sont disponibles à tout moment :
    - « Nouvelle ligne » (ou `Espace` en fin de ligne) : tirage pondéré d'une
      nouvelle ligne. Les **lignes déjà ratées** reviennent plus souvent :
      le programme te fait retravailler tes points faibles.
@@ -73,6 +73,13 @@ Colin M.L. Burnett, licence GPL 2+, distribuées via Wikimedia Commons.
    - « Indice » : la case de départ de la bonne pièce **clignote en vert**
      pendant 3 secondes, sans te donner le coup. Chaque indice utilisé est
      compté et apparaît dans la progression.
+   - « Travailler un chapitre » : restreindre l'entraînement aux lignes d'un
+     seul chapitre (par ex. « Cf6 hâtif »). La liste des chapitres est
+     défilante (molette ou flèches) et commence par « Tous les chapitres » pour
+     tout réactiver. Quand un chapitre est actif, « Nouvelle ligne » ne tire
+     que parmi ses lignes (la pondération des lignes ratées s'applique à
+     l'intérieur du chapitre), « Choisir une ligne » n'affiche que ses
+     lignes, et le chapitre en cours est rappelé en vert dans le panneau.
    - « Menu » (ou `Échap`) : retour au menu.
 6. En fin de ligne, l'**évaluation Stockfish** de la position finale est
    affichée (par ex. « Évaluation : avantage aux Noirs (0.6). »). Les

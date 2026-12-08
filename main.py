@@ -133,7 +133,7 @@ def lister_lignes(noeud):
 # --- ENTRAÎNEMENT ---
 class Entrainement:
     def __init__(self, ouverture, progression_donnees=None, sur_ligne=None,
-                 exclue=None):
+                 exclue=None, chapitre=None):
         self.ouverture = ouverture
         self.progression = progression_donnees
         self.sur_ligne = sur_ligne
@@ -165,6 +165,7 @@ class Entrainement:
         self.erreurs_ligne = []
         self.solution_montree = False
         self.lignes = lister_lignes(ouverture["arbre"])
+        self.chapitre = chapitre
         self.ligne_cible = self.choisir_ligne(exclue)
         if self.ligne_cible:
             noms = ouverture.get("lignes_noms", {})
@@ -180,15 +181,22 @@ class Entrainement:
         reviennent plus souvent que les autres."""
         if not self.lignes:
             return None
-        signatures = [" ".join(l) for l in self.lignes]
-        poids = progression.poids_lignes(self.progression or {},
-                                         self.ouverture["nom"], signatures)
+        noms = self.ouverture.get("lignes_noms", {})
         indices = list(range(len(self.lignes)))
+        if self.chapitre is not None:
+            gardes = [i for i in indices
+                      if base_nom_ligne(noms.get(" ".join(self.lignes[i]), ""))
+                      == self.chapitre]
+            if gardes:
+                indices = gardes
         if exclue is not None and len(indices) > 1:
             gardes = [i for i in indices if not self.meme_ligne(self.lignes[i], exclue)]
             if gardes:
                 indices = gardes
-        choix = random.choices(indices, weights=[poids[i] for i in indices], k=1)[0]
+        signatures = [" ".join(self.lignes[i]) for i in indices]
+        poids = progression.poids_lignes(self.progression or {},
+                                         self.ouverture["nom"], signatures)
+        choix = random.choices(indices, weights=poids, k=1)[0]
         return self.lignes[choix]
 
     def coup_cible(self):
@@ -220,7 +228,8 @@ class Entrainement:
         return coups
 
     def reviser_bases(self):
-        self.__init__(self.ouverture, self.progression, self.sur_ligne)
+        self.__init__(self.ouverture, self.progression, self.sur_ligne,
+                      chapitre=self.chapitre)
         self.base_coups = self.construire_bases()
         if len(self.base_coups) < 2:
             return
@@ -232,7 +241,8 @@ class Entrainement:
     def jouer_ligne(self, cible, nom):
         """Mode ligne choisie : rejouer une ligne precise depuis le debut,
         coups du joueur imposes (deviations refusees)."""
-        self.__init__(self.ouverture, self.progression, self.sur_ligne)
+        self.__init__(self.ouverture, self.progression, self.sur_ligne,
+                      chapitre=self.chapitre)
         if not cible:
             return
         self.mode_ligne = True
@@ -490,7 +500,7 @@ class Entrainement:
 
     def rejouer(self):
         self.__init__(self.ouverture, self.progression, self.sur_ligne,
-                      exclue=self.ligne_cible)
+                      exclue=self.ligne_cible, chapitre=self.chapitre)
 
     def update(self, maintenant):
         if self.indice_expiration and maintenant >= self.indice_expiration:
@@ -646,6 +656,33 @@ def dessiner_boutons(ecran, boutons, police, souris):
         ecran.blit(surf, surf.get_rect(center=rect.center))
 
 
+def base_nom_ligne(nom):
+    """Nom de chapitre d'une ligne : nom complet sans le suffixe ' (variante N)'."""
+    if not nom:
+        return None
+    i = nom.find(" (variante ")
+    return nom[:i].strip() if i != -1 else nom.strip()
+
+
+def chapitres_disponibles(lignes, noms):
+    """Liste triee des chapitres presents dans les lignes (sans doublons)."""
+    chapitres = set()
+    for ligne in lignes:
+        base = base_nom_ligne(noms.get(" ".join(ligne), ""))
+        if base:
+            chapitres.add(base)
+    return sorted(chapitres, key=cle_tri)
+
+
+def lignes_du_chapitre(lignes, noms, chapitre):
+    """Lignes du chapitre donne (toutes les lignes si chapitre est None)."""
+    if chapitre is None:
+        return list(lignes)
+    gardees = [l for l in lignes
+               if base_nom_ligne(noms.get(" ".join(l), "")) == chapitre]
+    return gardees or list(lignes)
+
+
 def construire_menu_lignes(lignes, noms):
     """Entrees du menu : (label, nom, chemin)."""
     entrees = []
@@ -668,6 +705,20 @@ def boutons_menu_lignes(entrees, offset, police):
     for label, nom, chemin in visibles:
         boutons.append((label, pygame.Rect(120, y, LARGEUR - 240, 42),
                         ("ligne", (nom, chemin))))
+        y += 50
+    return boutons
+
+
+def boutons_menu_chapitres(entrees, offset, police):
+    """Boutons de l'ecran de choix du chapitre a travailler.
+    entrees : liste de (label, valeur) ; valeur None = tous les chapitres."""
+    boutons = [("← Retour", pygame.Rect(20, 20, 140, 44),
+                ("retour_chapitres", None))]
+    visibles = entrees[offset:offset + LIGNES_VISIBLES]
+    y = 90
+    for label, valeur in visibles:
+        boutons.append((label, pygame.Rect(120, y, LARGEUR - 240, 42),
+                        ("choix_chapitre", valeur)))
         y += 50
     return boutons
 
@@ -800,6 +851,8 @@ def main():
     familles = []
     menu_lignes = []
     defilement_lignes = 0
+    menu_chapitres = []
+    defilement_chapitres = 0
     autoquit_ms = int(os.environ.get("CHESS_AUTOQUIT_MS", "0"))
     debut = pygame.time.get_ticks()
 
@@ -814,6 +867,9 @@ def main():
                                              police_bouton)
         elif etat == "lignes":
             boutons = boutons_menu_lignes(menu_lignes, defilement_lignes, police_texte)
+        elif etat == "chapitres":
+            boutons = boutons_menu_chapitres(menu_chapitres, defilement_chapitres,
+                                             police_texte)
         else:
             Largeur, H = PANNEAU_LARGEUR, 48
             boutons = [("Menu", pygame.Rect(PANNEAU_X, PLATEAU_Y, Largeur, H), ("menu", None)),
@@ -831,7 +887,10 @@ def main():
                         ("bases", None)),
                        ("Indice",
                         pygame.Rect(PANNEAU_X, PLATEAU_Y + 280, Largeur, H),
-                        ("indice", None))]
+                        ("indice", None)),
+                       ("Travailler un chapitre",
+                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 336, Largeur, H),
+                        ("chapitres", None))]
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -846,7 +905,7 @@ def main():
                 if event.key == pygame.K_ESCAPE:
                     if etat == "jeu":
                         etat = "couleur"
-                    elif etat == "lignes":
+                    elif etat == "lignes" or etat == "chapitres":
                         etat = "jeu"
                     elif etat == "variantes":
                         etat = "ouverture"
@@ -859,9 +918,17 @@ def main():
                                             max(0, len(menu_lignes) - LIGNES_VISIBLES))
                 elif etat == "lignes" and event.key == pygame.K_UP:
                     defilement_lignes = max(0, defilement_lignes - 1)
+                elif etat == "chapitres" and event.key == pygame.K_DOWN:
+                    defilement_chapitres = min(defilement_chapitres + 1,
+                                               max(0, len(menu_chapitres) - LIGNES_VISIBLES))
+                elif etat == "chapitres" and event.key == pygame.K_UP:
+                    defilement_chapitres = max(0, defilement_chapitres - 1)
             if event.type == pygame.MOUSEWHEEL and etat == "lignes":
                 defilement_lignes = max(0, min(defilement_lignes - event.y,
                                                max(0, len(menu_lignes) - LIGNES_VISIBLES)))
+            if event.type == pygame.MOUSEWHEEL and etat == "chapitres":
+                defilement_chapitres = max(0, min(defilement_chapitres - event.y,
+                                                  max(0, len(menu_chapitres) - LIGNES_VISIBLES)))
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if etat == "bilan":
                     pygame.quit()
@@ -888,12 +955,28 @@ def main():
                         elif genre == "bases":
                             entrainement.reviser_bases()
                         elif genre == "lignes":
+                            noms = entrainement.ouverture.get("lignes_noms", {})
                             menu_lignes = construire_menu_lignes(
-                                entrainement.lignes,
-                                entrainement.ouverture.get("lignes_noms", {}))
+                                lignes_du_chapitre(entrainement.lignes, noms,
+                                                   entrainement.chapitre),
+                                noms)
                             defilement_lignes = 0
                             etat = "lignes"
                         elif genre == "retour_lignes":
+                            etat = "jeu"
+                        elif genre == "chapitres":
+                            lst = chapitres_disponibles(
+                                entrainement.lignes,
+                                entrainement.ouverture.get("lignes_noms", {}))
+                            menu_chapitres = [("Tous les chapitres", None)] + \
+                                             [(c, c) for c in lst]
+                            defilement_chapitres = 0
+                            etat = "chapitres"
+                        elif genre == "retour_chapitres":
+                            etat = "jeu"
+                        elif genre == "choix_chapitre":
+                            entrainement.chapitre = valeur
+                            entrainement.rejouer()
                             etat = "jeu"
                         elif genre == "ligne":
                             nom, chemin = valeur
@@ -946,6 +1029,16 @@ def main():
                     f"sur {len(menu_lignes)} — molette ou flèches pour défiler",
                     True, (150, 154, 170))
                 ecran.blit(info, info.get_rect(center=(LARGEUR // 2, HAUTEUR - 20)))
+        elif etat == "chapitres":
+            titre = police_titre.render("Choisis le chapitre à travailler", True, TEXTE)
+            ecran.blit(titre, titre.get_rect(center=(LARGEUR // 2, 55)))
+            dessiner_boutons(ecran, boutons, police_texte, souris)
+            if len(menu_chapitres) > LIGNES_VISIBLES:
+                info = police_petite.render(
+                    f"{defilement_chapitres + 1}–{min(len(menu_chapitres), defilement_chapitres + LIGNES_VISIBLES)} "
+                    f"sur {len(menu_chapitres)} — molette ou flèches pour défiler",
+                    True, (150, 154, 170))
+                ecran.blit(info, info.get_rect(center=(LARGEUR // 2, HAUTEUR - 20)))
         elif etat == "bilan":
             dessiner_bilan(ecran, session_evenements, police_titre, police_texte,
                            police_petite)
@@ -953,9 +1046,15 @@ def main():
             dessiner_plateau(ecran, entrainement.board, police_pieces, police_coords,
                              entrainement, pieces)
             dessiner_boutons(ecran, boutons, police_bouton, souris)
+            y_message = PLATEAU_Y + 392
+            if entrainement.chapitre:
+                badge = police_petite.render(
+                    "Chapitre : " + entrainement.chapitre, True, SUCCES)
+                ecran.blit(badge, (PANNEAU_X, PLATEAU_Y + 392))
+                y_message = PLATEAU_Y + 412
             y = texte_multi_lignes(ecran, entrainement.message, police_texte,
                                    entrainement.message_couleur,
-                                   PANNEAU_X, PLATEAU_Y + 336, PANNEAU_LARGEUR)
+                                   PANNEAU_X, y_message, PANNEAU_LARGEUR)
             if not entrainement.terminee:
                 if "ia" in entrainement.noeud:
                     sous = police_petite.render(
