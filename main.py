@@ -11,8 +11,8 @@ import chess
 import progression
 
 # --- CONFIGURATION ---
-LARGEUR, HAUTEUR = 920, 700
-TAILLE_CASE = 72
+LARGEUR, HAUTEUR = 1000, 780
+TAILLE_CASE = 76
 PLATEAU_X, PLATEAU_Y = 40, 40
 PANNEAU_X = PLATEAU_X + 8 * TAILLE_CASE + 24
 PANNEAU_LARGEUR = LARGEUR - PANNEAU_X - 24
@@ -653,6 +653,10 @@ def dessiner_boutons(ecran, boutons, police, souris):
         couleur = BOUTON_SURVOL if rect.collidepoint(souris) else BOUTON
         pygame.draw.rect(ecran, couleur, rect, border_radius=8)
         surf = police.render(label, True, TEXTE)
+        taille = police.get_height()
+        while surf.get_width() > rect.width - 12 and taille > 12:
+            taille -= 2
+            surf = pygame.font.SysFont(None, taille).render(label, True, TEXTE)
         ecran.blit(surf, surf.get_rect(center=rect.center))
 
 
@@ -872,25 +876,27 @@ def main():
                                              police_texte)
         else:
             Largeur, H = PANNEAU_LARGEUR, 48
+            demi = (Largeur - 12) // 2
+            x2 = PANNEAU_X + demi + 12
             boutons = [("Menu", pygame.Rect(PANNEAU_X, PLATEAU_Y, Largeur, H), ("menu", None)),
-                       ("Relancer la ligne",
-                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 56, Largeur, H),
+                       ("Relancer",
+                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 56, demi, H),
                         ("relancer", None)),
                        ("Nouvelle ligne",
-                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 112, Largeur, H),
+                        pygame.Rect(x2, PLATEAU_Y + 56, demi, H),
                         ("rejouer", None)),
                        ("Choisir une ligne",
-                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 168, Largeur, H),
+                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 112, demi, H),
                         ("lignes", None)),
+                       ("Travailler un chapitre",
+                        pygame.Rect(x2, PLATEAU_Y + 112, demi, H),
+                        ("chapitres", None)),
                        ("Réviser les bases",
-                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 224, Largeur, H),
+                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 168, demi, H),
                         ("bases", None)),
                        ("Indice",
-                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 280, Largeur, H),
-                        ("indice", None)),
-                       ("Travailler un chapitre",
-                        pygame.Rect(PANNEAU_X, PLATEAU_Y + 336, Largeur, H),
-                        ("chapitres", None))]
+                        pygame.Rect(x2, PLATEAU_Y + 168, demi, H),
+                        ("indice", None))]
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -1046,12 +1052,12 @@ def main():
             dessiner_plateau(ecran, entrainement.board, police_pieces, police_coords,
                              entrainement, pieces)
             dessiner_boutons(ecran, boutons, police_bouton, souris)
-            y_message = PLATEAU_Y + 392
+            y_message = PLATEAU_Y + 224
             if entrainement.chapitre:
                 badge = police_petite.render(
                     "Chapitre : " + entrainement.chapitre, True, SUCCES)
-                ecran.blit(badge, (PANNEAU_X, PLATEAU_Y + 392))
-                y_message = PLATEAU_Y + 412
+                ecran.blit(badge, (PANNEAU_X, PLATEAU_Y + 224))
+                y_message = PLATEAU_Y + 244
             y = texte_multi_lignes(ecran, entrainement.message, police_texte,
                                    entrainement.message_couleur,
                                    PANNEAU_X, y_message, PANNEAU_LARGEUR)
