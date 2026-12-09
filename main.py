@@ -134,7 +134,7 @@ def lister_lignes(noeud):
 # --- ENTRAÎNEMENT ---
 class Entrainement:
     def __init__(self, ouverture, progression_donnees=None, sur_ligne=None,
-                 exclue=None, chapitre=None):
+                 exclue=None, chapitre=None, a_retravailler=False):
         self.ouverture = ouverture
         self.progression = progression_donnees
         self.sur_ligne = sur_ligne
@@ -167,6 +167,7 @@ class Entrainement:
         self.solution_montree = False
         self.lignes = lister_lignes(ouverture["arbre"])
         self.chapitre = chapitre
+        self.a_retravailler = a_retravailler
         self.ligne_cible = self.choisir_ligne(exclue)
         if self.ligne_cible:
             noms = ouverture.get("lignes_noms", {})
@@ -188,6 +189,15 @@ class Entrainement:
             gardes = [i for i in indices
                       if base_nom_ligne(noms.get(" ".join(self.lignes[i]), ""))
                       == self.chapitre]
+            if gardes:
+                indices = gardes
+        if self.a_retravailler:
+            # seulement les lignes ratees plus souvent que reussies ; le filtre
+            # est dynamique : une ligne reussie sort du pool au prochain tirage
+            gardes = [i for i in indices
+                      if progression.poids_lignes(
+                          self.progression or {}, self.ouverture["nom"],
+                          [" ".join(self.lignes[i])])[0] == 4]
             if gardes:
                 indices = gardes
         if exclue is not None and len(indices) > 1:
@@ -230,7 +240,8 @@ class Entrainement:
 
     def reviser_bases(self):
         self.__init__(self.ouverture, self.progression, self.sur_ligne,
-                      chapitre=self.chapitre)
+                      chapitre=self.chapitre,
+                      a_retravailler=self.a_retravailler)
         self.base_coups = self.construire_bases()
         if len(self.base_coups) < 2:
             return
@@ -243,7 +254,8 @@ class Entrainement:
         """Mode ligne choisie : rejouer une ligne precise depuis le debut,
         coups du joueur imposes (deviations refusees)."""
         self.__init__(self.ouverture, self.progression, self.sur_ligne,
-                      chapitre=self.chapitre)
+                      chapitre=self.chapitre,
+                      a_retravailler=self.a_retravailler)
         if not cible:
             return
         self.mode_ligne = True
@@ -506,7 +518,8 @@ class Entrainement:
 
     def rejouer(self):
         self.__init__(self.ouverture, self.progression, self.sur_ligne,
-                      exclue=self.ligne_cible, chapitre=self.chapitre)
+                      exclue=self.ligne_cible, chapitre=self.chapitre,
+                      a_retravailler=self.a_retravailler)
 
     def update(self, maintenant):
         if self.indice_expiration and maintenant >= self.indice_expiration:
@@ -970,9 +983,15 @@ def main():
                         else "Effacer mes progrès",
                         pygame.Rect(LARGEUR - 264, 20, 244, 44),
                         ("effacer_progres", None))]
-            # Un petit bouton Effacer par ouverture, aligne sur sa ligne
-            for i, (ouv, _s) in enumerate(lignes_progres(ouvertures,
-                                                         progression_donnees)):
+            # Un petit bouton Retravailler (si des lignes sont ratees) et un
+            # bouton Effacer, alignes sur la ligne de chaque ouverture
+            for i, (ouv, s) in enumerate(lignes_progres(ouvertures,
+                                                        progression_donnees)):
+                if s["a_revoir"]:
+                    boutons.append(
+                        (f"Retravailler ({s['a_revoir']})",
+                         pygame.Rect(LARGEUR - 274, 148 + 60 * i, 124, 32),
+                         ("retravailler", ouv)))
                 boutons.append(
                     ("Confirmer ?" if confirmation_progres == ouv["nom"]
                      else "Effacer",
@@ -1060,6 +1079,12 @@ def main():
                             confirmation_progres = None
                         elif genre == "progres":
                             etat = "progres"
+                        elif genre == "retravailler":
+                            confirmation_progres = None
+                            entrainement = Entrainement(valeur, progression_donnees,
+                                                        traiter_ligne,
+                                                        a_retravailler=True)
+                            etat = "jeu"
                         elif genre == "effacer_progres":
                             if confirmation_progres == "tout":
                                 progression_donnees.clear()
@@ -1187,6 +1212,11 @@ def main():
             if entrainement.chapitre:
                 badge = police_petite.render(
                     "Chapitre : " + entrainement.chapitre, True, SUCCES)
+                ecran.blit(badge, (PANNEAU_X, PLATEAU_Y + 224))
+                y_message = PLATEAU_Y + 244
+            elif entrainement.a_retravailler:
+                badge = police_petite.render(
+                    "Lignes à retravailler uniquement", True, ERREUR)
                 ecran.blit(badge, (PANNEAU_X, PLATEAU_Y + 224))
                 y_message = PLATEAU_Y + 244
             y = texte_multi_lignes(ecran, entrainement.message, police_texte,

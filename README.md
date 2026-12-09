@@ -168,7 +168,11 @@ incohérents et les erreurs d'alternance (qui doit jouer à quel nud).
   il demande une confirmation — le bouton devient « Vraiment tout effacer ? »,
   un seul clic ne suffit pas. Chaque ligne d'ouverture a aussi son petit
   bouton **Effacer** pour ne réinitialiser qu'une seule ouverture (même
-  protection : « Confirmer ? » au premier clic).
+  protection : « Confirmer ? » au premier clic). Quand une ouverture a des
+  lignes à retravailler, un bouton **Retravailler (n)** apparaît : il lance
+  directement l'entraînement limité à ces lignes (badge rouge « Lignes à
+  retravailler uniquement » dans le jeu, et une ligne réussie sort du pool
+  dès le coup suivant).
 
 ## Tout construire d'un coup (`tout_construire.sh`)
 
