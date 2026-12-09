@@ -17,14 +17,15 @@ _actif = False
 _sons = {}
 
 
-def _echantillons(duree, fonction, attaque=0.004):
-    """Echantillons 16 bits mono : fonction(t) -> frequence instantanee."""
+def _echantillons(duree, fonction, attaque=0.004, chute=4.0):
+    """Echantillons 16 bits mono : fonction(t) -> frequence instantanee.
+    chute = rapidite de l'extinction (grand = son court et sec)."""
     n = int(TAUX * duree)
     donnees = array.array("h")
     phase = 0.0
     for i in range(n):
         t = i / TAUX
-        env = math.exp(-t / (duree / 4)) if duree > 0 else 0.0
+        env = math.exp(-t * chute / duree) if duree > 0 else 0.0
         env = min(1.0, t / attaque) * env if attaque else env
         phase += 2 * math.pi * fonction(t) / TAUX
         v = int(VOLUME * 32767 * env * math.sin(phase))
@@ -41,8 +42,9 @@ def _fusion(*morceaux):
 
 
 def _coup():
-    """Toc de bois : descente rapide de hauteur, chute tres courte."""
-    return _echantillons(0.10, lambda t: 950 - 4500 * t)
+    """Toc de bois : grave (~200 Hz), attaque seche, extinction rapide."""
+    freq = lambda t: 200 + 320 * math.exp(-t / 0.008)
+    return _echantillons(0.09, freq, attaque=0.001, chute=6.0)
 
 
 def _erreur():
@@ -66,7 +68,14 @@ def init():
         return
     try:
         import pygame
-        if not pygame.mixer.get_init():
+        # pygame.init() a peut-etre deja ouvert le mixeur a une autre frequence
+        # (44100 Hz par defaut) : nos sons sont fabriques pour TAUX, on impose
+        # donc la bonne frequence, quitte a reinitialiser le mixeur.
+        init_actuel = pygame.mixer.get_init()
+        if init_actuel and init_actuel[0] != TAUX:
+            pygame.mixer.quit()
+            init_actuel = None
+        if not init_actuel:
             pygame.mixer.init(frequency=TAUX, size=-16, channels=1, buffer=512)
         _sons = {
             "coup": pygame.mixer.Sound(buffer=_coup()),
