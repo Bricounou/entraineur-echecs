@@ -9,6 +9,7 @@ La variable d'environnement CHESS_SANS_SON desactive les sons.
 import array
 import math
 import os
+import random
 
 TAUX = 22050  # echantillons / seconde
 VOLUME = 0.35
@@ -42,9 +43,27 @@ def _fusion(*morceaux):
 
 
 def _coup():
-    """Toc de bois : grave (~200 Hz), attaque seche, extinction rapide."""
-    freq = lambda t: 200 + 320 * math.exp(-t / 0.008)
-    return _echantillons(0.09, freq, attaque=0.001, chute=6.0)
+    """Toc de bois : claquement initial (bruit filtre) + corps grave amorti
+    (deux resonances qui glissent vers le bas), extinction rapide."""
+    rnd = random.Random(11)          # graine fixe : son identique a chaque partie
+    n = int(TAUX * 0.12)
+    out = array.array("h")
+    p1 = p2 = 0.0
+    lp = 0.0                         # memoire du passe-bas du bruit
+    for i in range(n):
+        t = i / TAUX
+        f1 = 185 - 400 * t           # corps principal : 185 -> ~135 Hz
+        p1 += 2 * math.pi * f1 / TAUX
+        f2 = 2.9 * f1                # harmonique de bois
+        p2 += 2 * math.pi * f2 / TAUX
+        corps = (0.9 * math.exp(-t / 0.020) * math.sin(p1)
+                 + 0.35 * math.exp(-t / 0.009) * math.sin(p2))
+        brut = rnd.random() * 2 - 1
+        lp += 0.25 * (brut - lp)     # passe-bas : le "toc" mat du bois
+        clac = 2.2 * lp * math.exp(-t / 0.004)
+        v = int(VOLUME * 32767 * (corps + clac) * min(1.0, t / 0.0006))
+        out.append(max(-32767, min(32767, v)))
+    return bytes(out)
 
 
 def _erreur():
