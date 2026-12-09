@@ -740,8 +740,7 @@ def dessiner_progres(ecran, ouvertures, progression, police_titre, police_texte,
     titre = police_titre.render("Mes progrès", True, TEXTE)
     ecran.blit(titre, titre.get_rect(center=(LARGEUR // 2, 50)))
 
-    tri = sorted(ouvertures, key=lambda o: cle_tri(o["nom"]))
-    stats = [(o, stats_ouverture(o, progression)) for o in tri]
+    stats = lignes_progres(ouvertures, progression)
     tot_jouees = sum(s["jouees"] for _, s in stats)
     tot_reussies = sum(s["reussies"] for _, s in stats)
     if tot_jouees:
@@ -777,6 +776,13 @@ def dessiner_progres(ecran, ouvertures, progression, police_titre, police_texte,
     note = police_petite.render(
         "Échap ou Retour pour revenir au menu", True, (150, 154, 170))
     ecran.blit(note, (80, min(y + 8, HAUTEUR - 36)))
+
+
+def lignes_progres(ouvertures, progression):
+    """Liste [(ouverture, stats)] triee, dans l'ordre affiche sur l'ecran
+    Mes progres (chaque ouverture occupe 60 px a partir de y = 148)."""
+    tri = sorted(ouvertures, key=lambda o: cle_tri(o["nom"]))
+    return [(o, stats_ouverture(o, progression)) for o in tri]
 
 
 def dessiner_bilan(ecran, evenements, police_titre, police_texte, police_petite):
@@ -944,7 +950,7 @@ def main():
     defilement_lignes = 0
     menu_chapitres = []
     defilement_chapitres = 0
-    confirmation_progres = False
+    confirmation_progres = None
     autoquit_ms = int(os.environ.get("CHESS_AUTOQUIT_MS", "0"))
     debut = pygame.time.get_ticks()
 
@@ -960,10 +966,18 @@ def main():
         elif etat == "progres":
             boutons = [("← Retour", pygame.Rect(20, 20, 140, 44),
                         ("retour", None)),
-                       ("Vraiment tout effacer ?" if confirmation_progres
+                       ("Vraiment tout effacer ?" if confirmation_progres == "tout"
                         else "Effacer mes progrès",
                         pygame.Rect(LARGEUR - 264, 20, 244, 44),
                         ("effacer_progres", None))]
+            # Un petit bouton Effacer par ouverture, aligne sur sa ligne
+            for i, (ouv, _s) in enumerate(lignes_progres(ouvertures,
+                                                         progression_donnees)):
+                boutons.append(
+                    ("Confirmer ?" if confirmation_progres == ouv["nom"]
+                     else "Effacer",
+                     pygame.Rect(LARGEUR - 140, 148 + 60 * i, 110, 32),
+                     ("effacer_ouverture", ouv["nom"])))
         elif etat == "lignes":
             boutons = boutons_menu_lignes(menu_lignes, defilement_lignes, police_texte)
         elif etat == "chapitres":
@@ -1012,7 +1026,7 @@ def main():
                         etat = "ouverture"
                     elif etat == "ouverture" or etat == "progres":
                         etat = "couleur"
-                        confirmation_progres = False
+                        confirmation_progres = None
                 elif event.key == pygame.K_SPACE and etat == "jeu" and entrainement.terminee:
                     entrainement.rejouer()
                 elif etat == "lignes" and event.key == pygame.K_DOWN:
@@ -1043,16 +1057,23 @@ def main():
                             etat = "ouverture"
                         elif genre == "retour":
                             etat = "couleur"
-                            confirmation_progres = False
+                            confirmation_progres = None
                         elif genre == "progres":
                             etat = "progres"
                         elif genre == "effacer_progres":
-                            if confirmation_progres:
+                            if confirmation_progres == "tout":
                                 progression_donnees.clear()
                                 progression.sauvegarder(progression_donnees)
-                                confirmation_progres = False
+                                confirmation_progres = None
                             else:
-                                confirmation_progres = True
+                                confirmation_progres = "tout"
+                        elif genre == "effacer_ouverture":
+                            if confirmation_progres == valeur:
+                                progression_donnees.pop(valeur, None)
+                                progression.sauvegarder(progression_donnees)
+                                confirmation_progres = None
+                            else:
+                                confirmation_progres = valeur
                         elif genre == "famille":
                             famille_choisie = valeur
                             etat = "variantes"
@@ -1119,6 +1140,7 @@ def main():
         elif etat == "progres":
             dessiner_progres(ecran, ouvertures, progression_donnees,
                              police_titre, police_texte, police_petite)
+            dessiner_boutons(ecran, boutons, police_bouton, souris)
         elif etat == "ouverture":
             titre = police_titre.render("Choisis l'ouverture à travailler", True, TEXTE)
             ecran.blit(titre, titre.get_rect(center=(LARGEUR // 2, 120)))
