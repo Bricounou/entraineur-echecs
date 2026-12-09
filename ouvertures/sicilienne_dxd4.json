@@ -5345,23 +5345,27 @@
  },
  "popularite_chapitres": {
   "Chapitre 1 : Avec 'g6'": {
-   "part": 1.02,
-   "parties": 1,
+   "part": 17.2,
+   "parties": 24700,
+   "base": "lichess_joueurs",
    "debut": "e4 c5 d4 cxd4 Qxd4 Nc6 Qd3 Nf6 Nf3"
   },
   "Chapitre 2 : Avec 'e6'": {
-   "part": 11.98,
-   "parties": 29,
+   "part": 14.37,
+   "parties": 86216,
+   "base": "lichess_joueurs",
    "debut": "e4 c5 d4 cxd4 Qxd4 Nc6 Qd3 e6"
   },
   "Chapitre 3 : Les coups annexes": {
-   "part": 1.45,
-   "parties": 55,
+   "part": 6.63,
+   "parties": 2236547,
+   "base": "lichess_joueurs",
    "debut": "e4 c5 d4 e6"
   },
   "Chapitre 4 : Les nuances dans les ordres de coups": {
-   "part": 46.36,
-   "parties": 242681,
+   "part": 31.01,
+   "parties": 69919969,
+   "base": "lichess_joueurs",
    "debut": "e4 c5 Nf3 d6"
   }
  }

@@ -5584,13 +5584,15 @@
  },
  "popularite_chapitres": {
   "3. Cc3 et 4. e3": {
-   "part": 5.33,
-   "parties": 1401,
+   "part": 7.2,
+   "parties": 1566729,
+   "base": "lichess_joueurs",
    "debut": "d4 d5 c4 c6 Nc3 dxc4"
   },
   "e3 rapide": {
-   "part": 3.15,
-   "parties": 3495,
+   "part": 10.58,
+   "parties": 4252482,
+   "base": "lichess_joueurs",
    "debut": "d4 d5 c4 c6 e3"
   }
  }
