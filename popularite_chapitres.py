@@ -17,6 +17,7 @@ Utilisation :
 import argparse
 import glob
 import json
+import os
 import sys
 import time
 import urllib.parse
@@ -24,7 +25,11 @@ import urllib.request
 
 import chess
 
-URL_EXPLORER = "https://explorer.lichess.ovh/masters"
+URL_MASTERS = "https://explorer.lichess.ovh/masters"
+URL_JOUEURS = "https://explorer.lichess.ovh/lichess"
+# filtres de la base joueurs (pour coller au niveau de jeu souhaite)
+VITESSES = "blitz,rapid,classical"
+ELOS = "1200,1400,1600,1800"
 
 
 def base_nom(nom):
@@ -75,14 +80,22 @@ def prefixe_definant(lignes, autres, joueur_noirs):
     return meilleur
 
 
-def part_lichess(prefixe):
-    """Part (%) du dernier coup de prefixe dans la base masters de Lichess."""
+def part_lichess(prefixe, token=None):
+    """Part (%) du dernier coup de prefixe dans la base de Lichess.
+    Sans token : base masters. Avec token : base de TOUS les joueurs
+    (filtree par vitesses et Elo), bien plus proche du niveau club."""
     board = chess.Board()
     for san in prefixe[:-1]:
         board.push_san(san)
     fen = urllib.parse.quote(board.fen())
-    url = f"{URL_EXPLORER}?fen={fen}&topGames=0"
-    requete = urllib.request.Request(url, headers={"User-Agent": "entraineur-echecs/1.0"})
+    entetes = {"User-Agent": "entraineur-echecs/1.0"}
+    if token:
+        url = (f"{URL_JOUEURS}?variant=standard&fen={fen}"
+               f"&speeds={VITESSES}&ratings={ELOS}&topGames=0")
+        entetes["Authorization"] = f"Bearer {token}"
+    else:
+        url = f"{URL_MASTERS}?fen={fen}&topGames=0"
+    requete = urllib.request.Request(url, headers=entetes)
     with urllib.request.urlopen(requete, timeout=20) as reponse:
         donnees = json.load(reponse)
     total = donnees["white"] + donnees["draws"] + donnees["black"]
@@ -90,11 +103,12 @@ def part_lichess(prefixe):
     for coup in donnees.get("moves", []):
         if coup["san"] == san:
             n = coup["white"] + coup["draws"] + coup["black"]
-            return (100.0 * n / total if total else 0.0), n, total
-    return 0.0, 0, total
+            base = "lichess_joueurs" if token else "masters"
+            return (100.0 * n / total if total else 0.0), n, total, base
+    return 0.0, 0, total, ("lichess_joueurs" if token else "masters")
 
 
-def traiter(chemin_json):
+def traiter(chemin_json, token=None):
     with open(chemin_json, encoding="utf-8") as f:
         donnees = json.load(f)
     noms = donnees.get("lignes_noms", {})
@@ -130,12 +144,13 @@ def traiter(chemin_json):
             print(f"  {chapitre}: pas de coup propre (lignes prefixees ailleurs) -> en fin de liste")
             continue
         try:
-            part, n, total = part_lichess(definant)
+            part, n, total, base = part_lichess(definant, token)
         except Exception as e:
             print(f"  {chapitre}: ERREUR API ({e})")
             time.sleep(2)
             continue
         popularite[chapitre] = {"part": round(part, 2), "parties": n,
+                                "base": base,
                                 "debut": " ".join(definant)}
         print(f"  {chapitre}: {part:5.1f} %  ({n} / {total} parties apres "
               f"« {' '.join(definant)} »)")
@@ -151,12 +166,23 @@ def traiter(chemin_json):
 def main():
     parseur = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parseur.add_argument("json", help="fichier(s) d'ouverture (glob possible)")
+    parseur.add_argument("--token", default=None,
+                         help="token API Lichess pour la base de tous les "
+                              "joueurs (sinon variable d'environnement "
+                              "LICHESS_TOKEN, sinon base masters)")
     args = parseur.parse_args()
+    token = args.token or os.environ.get("LICHESS_TOKEN")
     chemins = sorted(glob.glob(args.json))
     if not chemins:
         sys.exit(f"Aucun fichier trouve : {args.json}")
+    if token:
+        print("Base utilisee : tous les joueurs Lichess "
+              f"(vitesses {VITESSES}, Elo {ELOS})")
+    else:
+        print("Base utilisee : masters de Lichess "
+              "(donne un token pour la base de tous les joueurs)")
     for chemin in chemins:
-        traiter(chemin)
+        traiter(chemin, token)
 
 
 if __name__ == "__main__":
