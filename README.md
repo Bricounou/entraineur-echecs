@@ -149,6 +149,19 @@ python3 verifier_ouvertures.py
 Il signale les coups illégaux ou mal orthographiés, les poids invalides, les nuds
 incohérents et les erreurs d'alternance (qui doit jouer à quel nud).
 
+## Sons et écran « Mes progrès »
+
+- **Sons** : petit « toc » à chaque coup, double bip en cas de coup refusé,
+  carillon en fin de ligne. Les sons sont synthétisés au démarrage (aucun
+  fichier audio requis) et coupés automatiquement si aucun matériel audio
+  n'est disponible. Pour jouer sans son : variable d'environnement
+  `CHESS_SANS_SON=1`.
+- **« Mes progrès »** : bouton du menu principal. Résumé par ouverture :
+  lignes jouées et réussies (avec taux), meilleure série, lignes à
+  retravailler (ratées plus souvent que réussies), lignes jamais vues et
+  ton coup fautif le plus fréquent. Les lignes à retravailler reviennent
+  aussi 4 fois plus souvent via « Nouvelle ligne ».
+
 ## Tout construire d'un coup (`tout_construire.sh`)
 
 Le pipeline complet (conversion → filtrage → marquage des fautes → nommage →

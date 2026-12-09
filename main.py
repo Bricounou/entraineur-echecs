@@ -9,6 +9,7 @@ import pygame
 import chess
 
 import progression
+import sons
 
 # --- CONFIGURATION ---
 LARGEUR, HAUTEUR = 1000, 780
@@ -331,6 +332,7 @@ class Entrainement:
         self.coups_possibles = []
         self.message = "Ligne terminée ! Bien joué." + self.texte_evaluation(san)
         self.message_couleur = SUCCES
+        sons.jouer("fin")
         self.enregistrer_ligne()
 
     def enregistrer_ligne(self):
@@ -398,6 +400,7 @@ class Entrainement:
         move = self.board.parse_san(san)
         self.dernier_coup = move
         self.board.push(move)
+        sons.jouer("coup")
         self.avancer(san)
 
     def coup_utilisateur(self, move):
@@ -426,6 +429,7 @@ class Entrainement:
             self.message_couleur = ERREUR
             self.selection = None
             self.coups_possibles = []
+            sons.jouer("erreur")
             return
         if (self.mode_bases or self.mode_ligne) and self.reprise is not None \
                 and choisi != self.historique[self.reprise]:
@@ -445,6 +449,7 @@ class Entrainement:
             self.message_couleur = ERREUR
             self.selection = None
             self.coups_possibles = []
+            sons.jouer("erreur")
             return
         if self.reprise is not None and self.reprise < len(self.historique):
             if choisi == self.historique[self.reprise]:
@@ -463,6 +468,7 @@ class Entrainement:
         self.dernier_coup = move
         self.board.push(move)
         self.case_erreur = None
+        sons.jouer("coup")
         self.avancer(choisi)
 
     def relancer_ligne(self):
@@ -727,6 +733,52 @@ def boutons_menu_chapitres(entrees, offset, police):
     return boutons
 
 
+def dessiner_progres(ecran, ouvertures, progression, police_titre, police_texte,
+                     police_petite):
+    """Ecran Mes progres : resume par ouverture (lignes jouees, reussies,
+    a retravailler, jamais vues, faute la plus frequente)."""
+    titre = police_titre.render("Mes progrès", True, TEXTE)
+    ecran.blit(titre, titre.get_rect(center=(LARGEUR // 2, 50)))
+
+    tri = sorted(ouvertures, key=lambda o: cle_tri(o["nom"]))
+    stats = [(o, stats_ouverture(o, progression)) for o in tri]
+    tot_jouees = sum(s["jouees"] for _, s in stats)
+    tot_reussies = sum(s["reussies"] for _, s in stats)
+    if tot_jouees:
+        resume = police_texte.render(
+            f"Total : {tot_jouees} ligne(s) jouée(s), {tot_reussies} réussie(s) "
+            f"({round(100 * tot_reussies / tot_jouees)} %).", True, TEXTE)
+    else:
+        resume = police_texte.render(
+            "Aucune ligne jouée pour l'instant — lance-toi !", True, TEXTE)
+    ecran.blit(resume, (80, 104))
+
+    y = 148
+    for ouverture, s in stats:
+        if s["jouees"]:
+            ligne1 = police_texte.render(
+                f"{ouverture['nom']} — {s['jouees']} jouée(s), "
+                f"{s['reussies']} réussie(s) "
+                f"({round(100 * s['reussies'] / s['jouees'])} %), "
+                f"meilleure série {s['serie_max']}", True, TEXTE)
+        else:
+            ligne1 = police_texte.render(
+                f"{ouverture['nom']} — jamais jouée", True, (150, 154, 170))
+        ecran.blit(ligne1, (80, y))
+        suite = (f"{s['total']} lignes · "
+                 f"{s['a_revoir']} à retravailler · "
+                 f"{s['jamais']} jamais vues")
+        if s["pire_erreur"]:
+            suite += f" · faute fréquente : {s['pire_erreur']} (×{s['pire_nb']})"
+        couleur_suite = SUCCES if not s["a_revoir"] else ERREUR
+        ligne2 = police_petite.render(suite, True, couleur_suite)
+        ecran.blit(ligne2, (80, y + 30))
+        y += 60
+    note = police_petite.render(
+        "Échap ou Retour pour revenir au menu", True, (150, 154, 170))
+    ecran.blit(note, (80, min(y + 8, HAUTEUR - 36)))
+
+
 def dessiner_bilan(ecran, evenements, police_titre, police_texte, police_petite):
     """Ecran de bilan affiche a la fermeture apres une session de jeu."""
     titre = police_titre.render("Bilan de la session", True, TEXTE)
@@ -777,8 +829,9 @@ def boutons_menu_couleur(police):
     Largeur, H = 260, 70
     cx = LARGEUR // 2 - Largeur // 2
     return [
-        ("Jouer les Blancs", pygame.Rect(cx, 240, Largeur, H), ("couleur", "blancs")),
-        ("Jouer les Noirs", pygame.Rect(cx, 340, Largeur, H), ("couleur", "noirs")),
+        ("Jouer les Blancs", pygame.Rect(cx, 210, Largeur, H), ("couleur", "blancs")),
+        ("Jouer les Noirs", pygame.Rect(cx, 310, Largeur, H), ("couleur", "noirs")),
+        ("Mes progrès", pygame.Rect(cx, 410, Largeur, H), ("progres", None)),
     ]
 
 
@@ -798,6 +851,39 @@ def familles_ouvertures(ouvertures, couleur):
         famille = ouverture["nom"].split(" : ")[0].strip()
         groupes.setdefault(famille, []).append(ouverture)
     return [(f, groupes[f]) for f in sorted(groupes, key=cle_tri)]
+
+
+def stats_ouverture(ouverture, progression):
+    """Statistiques d'une ouverture pour l'ecran Mes progres :
+    dict(jouees, reussies, serie_max, total, a_revoir, jamais, pire_erreur,
+    pire_nb)."""
+    lignes = lister_lignes(ouverture["arbre"])
+    donnees = progression.get(ouverture["nom"], {})
+    infos = donnees.get("lignes", {})
+    total = len(lignes)
+    a_revoir = jamais = 0
+    for ligne in lignes:
+        sig = " ".join(ligne)
+        ratees = reussies = 0
+        for s, v in infos.items():
+            if s.startswith(sig) or sig.startswith(s):
+                ratees += v.get("ratees", 0)
+                reussies += v.get("reussies", 0)
+        if ratees > reussies:
+            a_revoir += 1
+        if not ratees and not reussies:
+            jamais += 1
+    erreurs = donnees.get("erreurs", {})
+    if erreurs:
+        san, nb = max(erreurs.items(), key=lambda kv: kv[1])
+        pire_erreur, pire_nb = san_fr(san), nb
+    else:
+        pire_erreur, pire_nb = None, 0
+    return {"jouees": donnees.get("jouees", 0),
+            "reussies": donnees.get("reussies", 0),
+            "serie_max": donnees.get("serie_max", 0),
+            "total": total, "a_revoir": a_revoir, "jamais": jamais,
+            "pire_erreur": pire_erreur, "pire_nb": pire_nb}
 
 
 def boutons_menu_ouvertures(ouvertures, couleur, police):
@@ -827,6 +913,7 @@ def boutons_menu_variantes(famille, liste, police):
 
 def main():
     pygame.init()
+    sons.init()
     ecran = pygame.display.set_mode((LARGEUR, HAUTEUR))
     pygame.display.set_caption("Entraîneur d'ouvertures")
     horloge = pygame.time.Clock()
@@ -869,6 +956,9 @@ def main():
         elif etat == "variantes":
             boutons = boutons_menu_variantes(famille_choisie[0], famille_choisie[1],
                                              police_bouton)
+        elif etat == "progres":
+            boutons = [("← Retour", pygame.Rect(20, 20, 140, 44),
+                        ("retour", None))]
         elif etat == "lignes":
             boutons = boutons_menu_lignes(menu_lignes, defilement_lignes, police_texte)
         elif etat == "chapitres":
@@ -915,7 +1005,7 @@ def main():
                         etat = "jeu"
                     elif etat == "variantes":
                         etat = "ouverture"
-                    elif etat == "ouverture":
+                    elif etat == "ouverture" or etat == "progres":
                         etat = "couleur"
                 elif event.key == pygame.K_SPACE and etat == "jeu" and entrainement.terminee:
                     entrainement.rejouer()
@@ -947,6 +1037,8 @@ def main():
                             etat = "ouverture"
                         elif genre == "retour":
                             etat = "couleur"
+                        elif genre == "progres":
+                            etat = "progres"
                         elif genre == "famille":
                             famille_choisie = valeur
                             etat = "variantes"
@@ -1010,6 +1102,9 @@ def main():
             sous = police_texte.render("Choisis ta couleur :", True, TEXTE)
             ecran.blit(sous, sous.get_rect(center=(LARGEUR // 2, 190)))
             dessiner_boutons(ecran, boutons, police_bouton, souris)
+        elif etat == "progres":
+            dessiner_progres(ecran, ouvertures, progression_donnees,
+                             police_titre, police_texte, police_petite)
         elif etat == "ouverture":
             titre = police_titre.render("Choisis l'ouverture à travailler", True, TEXTE)
             ecran.blit(titre, titre.get_rect(center=(LARGEUR // 2, 120)))
