@@ -94,8 +94,14 @@
                                     },
                                     "eval": {
                                      "cp": -50
+                                    },
+                                    "commentaires": {
+                                     "O-O": "C'est l'une des différentes formes développées du London System (certaines modifications sont évidemment possibles). Voyons désormais certains pièges qu'on peut tendre aux noirs pendant ce développement."
                                     }
                                    }
+                                  },
+                                  "commentaires": {
+                                   "Bg3": "C'est important de faire Bg3 dans cette position (si Bd6xBg3, reprise par pion h donc ouverture de la colonne h pour attaquer sur la colonne en cas de roque)."
                                   }
                                  }
                                 }
@@ -179,10 +185,16 @@
                                    "Bxc6+": {
                                     "cp": 927
                                    }
+                                  },
+                                  "commentaires": {
+                                   "Bxc6+": "Fin du 1er piège, position vraiment gagnante et avantage de matériel. Abandon des noirs."
                                   }
                                  }
                                 }
                                }
+                              },
+                              "commentaires": {
+                               "Qa4": "Le cavalier noir est alors perdu dans l'échange, la partie est gagnante. Du côté des noirs, il est très important de déclouer la dame, sinon elle se fera aussi prendre par les blancs (ça créera en + une fourchette) et la partie se finira par un abandon inéluctable."
                               }
                              }
                             }
@@ -195,8 +207,14 @@
                          "case": "b6"
                         }
                        }
+                      },
+                      "commentaires": {
+                       "Qb3": "Le bon coup pour les noirs est désormais Rb8. Cependant, le piège ne fonctionne qu'en cas de b6 (qui peut souvent arriver). Or, si l'adversaire fait le bon coup, la position est complètement jouable et votre dame développée."
                       }
                      }
+                    },
+                    "commentaires": {
+                     "e6": "Ce coup bloque le fou blanc, qui ne peut donc pas revenir défendre le pion b faible. Le piège (assez récurrent d'ailleurs) a donc lieu maintenant : Qb3."
                     }
                    }
                   }
@@ -306,6 +324,9 @@
                                        "Bxg5": {
                                         "cp": 598
                                        }
+                                      },
+                                      "commentaires": {
+                                       "Bxg5": "On a donc gagné 2 pions ainsi qu'un grand avantage positionnel, que ce soit en terme de développement ou en impossibilité adverse de roquer. L'avantage est au blanc, qui devrait normalement gagner la partie sans trop de problèmes."
                                       }
                                      }
                                     }
@@ -320,6 +341,9 @@
                             "erreur": {
                              "san": "g5",
                              "case": "g5"
+                            },
+                            "commentaires": {
+                             "g5": "Le piège est désormais mis en place :"
                             }
                            }
                           }
@@ -328,10 +352,16 @@
                        }
                       }
                      }
+                    },
+                    "commentaires": {
+                     "Nh5": "Cette erreur est assez récurrente, à bas niveau notamment, et peut potentiellement entraîner un piège plutôt sympathique."
                     }
                    }
                   }
                  }
+                },
+                "commentaires": {
+                 "c6": "Début d'ouverture classique. Ce piège marche généralement mieux sur des débutants car c'est en faisant une erreur simple que les noirs peuvent provoquer ce piège."
                 }
                },
                "Nf3": {
@@ -471,6 +501,9 @@
                                                                    "Qh8#": {
                                                                     "mate": 1
                                                                    }
+                                                                  },
+                                                                  "commentaires": {
+                                                                   "Qh8#": "Victoire des blancs."
                                                                   }
                                                                  }
                                                                 }
@@ -479,22 +512,34 @@
                                                              }
                                                             }
                                                            }
+                                                          },
+                                                          "commentaires": {
+                                                           "hxg5": "En effet, après sacrifice du cavalier, la reprise du pion permet d'ouvrir la colonne H et une dame et une tour sont déjà dessus ! Gros danger pour le roi noir. Le mat est (presque) inéluctable (et en cas de non-mats, immense avantage blanc donc abandon) Simulons quand même une série de coups potentiels (sachant que le seul moyen de ne pas faire mat est Qe8 puis sacrifice de dame en mangeant le pion qu'on va avancer en g6)"
                                                           }
                                                          }
                                                         }
                                                        }
                                                       }
                                                      }
+                                                    },
+                                                    "commentaires": {
+                                                     "f6": "f6 est le meilleur coup car il est permet de bloquer la venue du cavalier. Mais malheureusement pour les noirs, ça ne va pas suffire..."
                                                     }
                                                    }
                                                   }
                                                  }
+                                                },
+                                                "commentaires": {
+                                                 "Kg8": "Il est maintenant temps d'activer son cavalier pour attaquer le roi adverse."
                                                 }
                                                }
                                               }
                                              }
                                             }
                                            }
+                                          },
+                                          "commentaires": {
+                                           "Bxh7+": "Ce sacrifice va permettre d'ouvrir le jeu et donc de menacer très activement le roi noir."
                                           }
                                          }
                                         },
@@ -503,6 +548,9 @@
                                          "case": "c4"
                                         }
                                        }
+                                      },
+                                      "commentaires": {
+                                       "h4": "H4 peut sembler particulier comme coup, mais il est en réalité excellent car il peut permettre d'appui au cavalier plus tard pour attaquer le roi."
                                       }
                                      }
                                     }
@@ -630,10 +678,16 @@
                                                                    "Qxg5": {
                                                                     "cp": 612
                                                                    }
+                                                                  },
+                                                                  "commentaires": {
+                                                                   "Qxg5": "Abandon des noirs."
                                                                   }
                                                                  }
                                                                 }
                                                                }
+                                                              },
+                                                              "commentaires": {
+                                                               "Ng5": "Il y a une menace de mat en 1. La seule défense possible pour les noirs est de prendre le cavalier avec la dame."
                                                               }
                                                              },
                                                              "dxe4": {
@@ -655,8 +709,14 @@
                                                              "case": "e4"
                                                             }
                                                            }
+                                                          },
+                                                          "commentaires": {
+                                                           "Ne4": "Ce coup est magistral. Il permet d'avancer vers le roi ainsi que de mettre une pression sur la dame. Le pion ne peut pas prendre le cavalier car sinon la dame blanche prend la dame noire (voir seconde combinaison sous le prochain coup)"
                                                           }
                                                          }
+                                                        },
+                                                        "commentaires": {
+                                                         "Kg8": "Cette combinaison de coup a permis de retirer le pion h7 et donc d'agresser intensivement le roi noir."
                                                         }
                                                        }
                                                       }
@@ -675,10 +735,16 @@
                                          }
                                         }
                                        }
+                                      },
+                                      "commentaires": {
+                                       "Nxd7": "S'il reprend de la dame, la partie reste normale et le piège n'est pas déclenchable. S'il reprend du fou comme on va le faire, le piège est alors mis en place :"
                                       }
                                      }
                                     }
                                    }
+                                  },
+                                  "commentaires": {
+                                   "Ne5": "On est donc sur une position très classique du London System. Le prochain coup est le déclencheur du piège (c'est à ce moment là qu'il commence à devenir probable à réaliser) ."
                                   }
                                  },
                                  "b6": {
@@ -772,10 +838,16 @@
                                                                     },
                                                                     "eval": {
                                                                      "cp": 539
+                                                                    },
+                                                                    "commentaires": {
+                                                                     "Rc8": "Le fou blanc peut alors fuir, la structure noire est endommagée et les blancs ont un avantage matériel. Énorme avantage pour les blancs (piège cependant peu réalisable, car beaucoup de coups peuvent contrer le piège)."
                                                                     }
                                                                    }
                                                                   }
                                                                  }
+                                                                },
+                                                                "commentaires": {
+                                                                 "hxg5": "Cet \"échange\" massif permet aux deux joueurs de se retrouver à égalité d'un point de vue matériel. Mais maintenant les blancs peuvent prendre le fou ennemi et donc gagner un avantage matériel assez conséquent puisque si la dame noire défend le fou, la dame blanche pourra alors prendre la tour."
                                                                 }
                                                                }
                                                               }
@@ -790,10 +862,16 @@
                                                      }
                                                     }
                                                    }
+                                                  },
+                                                  "commentaires": {
+                                                   "Nexf7": "Ce coup est le coup majeur du piège. Il attaque la dame et crée un vis-à-vis entre les fous."
                                                   }
                                                  }
                                                 }
                                                }
+                                              },
+                                              "commentaires": {
+                                               "Qf3": "La dame est f3 est très importante, le piège est lancé."
                                               }
                                              }
                                             }
@@ -806,14 +884,23 @@
                                          "case": "e8"
                                         }
                                        }
+                                      },
+                                      "commentaires": {
+                                       "Ndf3": "Le bon coup noir dans cette situation est h6, mais imaginons que le joueur noir ne l'ait pas vu :"
                                       }
                                      }
+                                    },
+                                    "commentaires": {
+                                     "Bb7": "La structure est désormais bonne pour mettre en place le potentiel piège."
                                     }
                                    }
                                   }
                                  }
                                 }
                                }
+                              },
+                              "commentaires": {
+                               "Bd3": "Développement très classique."
                               }
                              }
                             }
@@ -907,6 +994,9 @@
                                    "Nxa8": {
                                     "cp": 415
                                    }
+                                  },
+                                  "commentaires": {
+                                   "Nxa8": "Les blancs ont un bel avantage."
                                   }
                                  }
                                 }
@@ -915,6 +1005,9 @@
                              }
                             }
                            }
+                          },
+                          "commentaires": {
+                           "Nb5": "Ce cavalier en b5 permet d'attaquer la dame qui ne pourra malheureusement pour les noirs pas défendre la case c7 (en allant en a5) car le fou en d2 attaque cette case. Les blancs obtiennent donc une fourchette et un bon avantage matériel."
                           }
                          }
                         }
@@ -927,16 +1020,25 @@
                      "case": "d6"
                     }
                    }
+                  },
+                  "commentaires": {
+                   "Bd2": "Cette position est nulle. Les blancs ne perdent pas d'avantage malgré le pion perdu et le fou qu'on sous-développe. Si la dame noire ne bouge pas (n'importe quel autre coup fait l'affaire), le piège pourra être activé."
                   }
                  }
                 }
                }
+              },
+              "commentaires": {
+               "Nc3": "Ce coup peut sembler étonnant car elle donne à la dame noire le pion b2. Cependant, ce n'est pas très grave car cela fait perdre des temps au joueur adverse et peut servir à le piéger :"
               }
              }
             }
            }
           }
          }
+        },
+        "commentaires": {
+         "c5": "Ce pion en c5 sert à créer du contre-jeu pour mon London System. En effet, il permet à la dame noire de vite sortir en b6 ou, en cas de prise par les blancs, d'aller en a5 pour récupérer ce pion et déjà avoir 2 pièces développées."
         }
        }
       }

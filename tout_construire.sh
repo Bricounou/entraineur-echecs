@@ -6,7 +6,8 @@
 #   4. nommage des lignes d'apres les chapitres du PGN
 #   5. purge des lignes dont la faute arrive apres le coup-max
 #   6. suppression des lignes doublons (memes coups du joueur)
-#   7. re-nommage + verification de tous les JSON
+#   7. re-nommage + injection des commentaires du PGN
+#   8. verification de tous les JSON
 #
 # Usage :
 #   ./tout_construire.sh etude_ecossaise.pgn ecossaise "Écossaise" blancs [coup-max]
@@ -51,17 +52,17 @@ echo "== Moteur : $MOTEUR"
 cd "$(dirname "$0")"
 JSON="ouvertures/$BASE.json"
 
-echo "== 1/6 Conversion du PGN ($NOM, joueur aux $COULEUR)"
+echo "== 1/7 Conversion du PGN ($NOM, joueur aux $COULEUR)"
 python3 pgn_vers_ouvertures.py "$PGN" --nom "$NOM" --sortie "$JSON" \
     --couleur "$COULEUR" --profondeur-min 10 --profondeur 60
 
-echo "== 2/6 Filtrage des lignes + evaluations Stockfish"
+echo "== 2/7 Filtrage des lignes + evaluations Stockfish"
 python3 filtrer_eval.py "$JSON" --moteur "$MOTEUR" --sec
 
-echo "== 3/6 Marquage des fautes adverses"
+echo "== 3/7 Marquage des fautes adverses"
 python3 marquer_erreurs.py "$JSON" --moteur "$MOTEUR" --depth 16
 
-echo "== 4/6 Nommage des lignes"
+echo "== 4/7 Nommage des lignes"
 python3 nommer_lignes.py
 
 if [ "$COUP_MAX" -gt 0 ]; then
@@ -72,8 +73,9 @@ else
 fi
 echo "== 6/7 Suppression des lignes doublons"
 python3 purger_doublons.py "$JSON"
-echo "== 7/7 Re-nommage + verification"
+echo "== 7/7 Re-nommage + commentaires + verification"
 python3 nommer_lignes.py
+python3 ajouter_commentaires.py "$JSON" "$PGN"
 python3 verifier_ouvertures.py
 
 echo "== Termine : $JSON"

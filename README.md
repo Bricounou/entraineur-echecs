@@ -195,6 +195,13 @@ entraînement — une seule est conservée, la plus longue. Les noms de lignes
 sont ensuite re-numérotés (« variante 2, 5, 7 » → « variante 2, 3, 4 »).
 L'outil s'utilise aussi seul : `python3 purger_doublons.py ouvertures/*.json`.
 
+Enfin, `ajouter_commentaires.py` réinjecte dans le JSON les **commentaires
+pédagogiques du PGN** (sans relancer Stockfish) : le plan de chaque chapitre
+s'affiche au début de la ligne, et la note d'un coup (« seul coup ! »,
+« nulle forcée »…) apparaît en gris dans le panneau après le coup concerné.
+Les commentaires inutiles sont écartés automatiquement (résultats « 1-0 »,
+analyses automatiques Lichess, tags ECO).
+
 Stockfish est recherché via la variable d'environnement `STOCKFISH`, puis
 dans `/tmp/sf/stockfish/`, puis dans le `PATH`. Sur Windows (Git Bash),
 définis par exemple `export STOCKFISH="C:/stockfish/stockfish-windows-x86-64.exe"`.

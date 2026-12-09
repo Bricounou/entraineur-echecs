@@ -151,6 +151,9 @@
                                                 },
                                                 "eval": {
                                                  "cp": 13
+                                                },
+                                                "commentaires": {
+                                                 "f5": "Le plus ambitieux pour les noirs"
                                                 }
                                                }
                                               }
@@ -180,6 +183,9 @@
                                                "Qc2": {
                                                 "cp": 2
                                                }
+                                              },
+                                              "commentaires": {
+                                               "Qc2": "Retranspose dans 10...Cc5 puis 11...e6"
                                               }
                                              }
                                             }
@@ -318,6 +324,9 @@
                                                }
                                               }
                                              }
+                                            },
+                                            "commentaires": {
+                                             "Nxd5": "C'est rarement une bonne idée pour les noirs d'échanger d'eux-mêmes sur \"d5\""
                                             }
                                            },
                                            "Nxf6+": {
@@ -337,6 +346,9 @@
                                                 },
                                                 "eval": {
                                                  "cp": 19
+                                                },
+                                                "commentaires": {
+                                                 "a6": "Pas forcément jouer \"a4\" trop tôt pour empêcher \"b5\". Laisser faire \"b5\", jouer \"a3\", laisser faire \"a5\", et jouer \"b4\" comme dans une Carlsbad pour fixer la faiblesse en \"b5\""
                                                 }
                                                }
                                               }
@@ -390,6 +402,9 @@
                                                "Qxf3": {
                                                 "cp": 60
                                                }
+                                              },
+                                              "commentaires": {
+                                               "Qxf3": "Retranspose dans Shimanov-Giri"
                                               }
                                              }
                                             }
@@ -470,6 +485,9 @@
                                                }
                                               }
                                              }
+                                            },
+                                            "commentaires": {
+                                             "e6": "Un cas un peu particulier où \"e6\" est pas mauvais pour les noirs"
                                             }
                                            }
                                           }
@@ -505,6 +523,9 @@
                                                 },
                                                 "eval": {
                                                  "cp": 8
+                                                },
+                                                "commentaires": {
+                                                 "Qb6": "12.Ff4 légèrement moins précis que 12.Td1 pour cette raison"
                                                 }
                                                }
                                               }
@@ -513,6 +534,9 @@
                                            }
                                           }
                                          }
+                                        },
+                                        "commentaires": {
+                                         "Bxf3": "Les deux options sont intéressantes"
                                         }
                                        }
                                       }
@@ -562,6 +586,9 @@
                                                  "cp": 34
                                                 }
                                                }
+                                              },
+                                              "commentaires": {
+                                               "Nd4": "Peut être plus simple de jouer cet avantage mais on a le choix"
                                               }
                                              },
                                              "Nb4": {
@@ -580,6 +607,9 @@
                                                }
                                               }
                                              }
+                                            },
+                                            "commentaires": {
+                                             "Nb4": "Un joli piège à connaître dans cette ouverture"
                                             }
                                            }
                                           }
@@ -624,6 +654,9 @@
                                             },
                                             "eval": {
                                              "cp": 28
+                                            },
+                                            "commentaires": {
+                                             "Bf5": "Retranspose dans 10...Ff5 11.Dd1 Cb4?!"
                                             }
                                            }
                                           }
@@ -842,6 +875,9 @@
                                                }
                                               }
                                              }
+                                            },
+                                            "commentaires": {
+                                             "Nf6": "Le Cf4 se retrouve totalement débile sur cette case"
                                             }
                                            }
                                           }
@@ -877,6 +913,9 @@
                                        }
                                       }
                                      }
+                                    },
+                                    "commentaires": {
+                                     "Nxd5": "C'est rarement une bonne idée pour les noirs d'échanger eux-même sur \"d5\""
                                     }
                                    }
                                   }
@@ -1002,6 +1041,9 @@
                                                "Nd5": {
                                                 "cp": 18
                                                }
+                                              },
+                                              "commentaires": {
+                                               "Nd5": "On retranspose dans la ligne principale avec \"a6-Td1\" inclus dans la position, ce qui fait plutôt l'affaire des blancs"
                                               }
                                              },
                                              "Nb4": {
@@ -1017,6 +1059,9 @@
                                                }
                                               }
                                              }
+                                            },
+                                            "commentaires": {
+                                             "Nb4": "Si les noirs essaient d'être taquins"
                                             }
                                            }
                                           }
@@ -1096,6 +1141,10 @@
                                    }
                                   }
                                  }
+                                },
+                                "commentaires": {
+                                 "d5": "Blunder juste un pion",
+                                 "Nb4": "Ici c'est un peu moins un coup d'épée dans l'eau car la Dd3 ne peut plus revenir sur \"e2\""
                                 }
                                }
                               }
@@ -1111,6 +1160,9 @@
                                 },
                                 "eval": {
                                  "cp": 8
+                                },
+                                "commentaires": {
+                                 "O-O": "Retranspose dans 7...0-0 8.0-0 d6"
                                 }
                                }
                               }
@@ -1181,6 +1233,10 @@
                            }
                           }
                          }
+                        },
+                        "commentaires": {
+                         "d6": "Va retransposer dans 6...Fg7",
+                         "Nb4": "Une nouvelle fois, c'est un grand coup d'épée dans l'eau"
                         }
                        }
                       }
@@ -1324,6 +1380,10 @@
                            }
                           }
                          }
+                        },
+                        "commentaires": {
+                         "e6": "Affaibli trop d6",
+                         "g6": "Va retransposer dans l'ordre de coups 5...g6"
                         }
                        }
                       }
@@ -1666,6 +1726,9 @@
                                            }
                                           }
                                          }
+                                        },
+                                        "commentaires": {
+                                         "d5": "Le classicos"
                                         }
                                        }
                                       }
@@ -1803,6 +1866,9 @@
                                 "erreur": {
                                  "san": "b6",
                                  "case": "b6"
+                                },
+                                "commentaires": {
+                                 "d5": "Juste un freepawn pour les blancs"
                                 }
                                }
                               }
@@ -1831,6 +1897,9 @@
                                    "exd5": {
                                     "cp": 106
                                    }
+                                  },
+                                  "commentaires": {
+                                   "exd5": "Retranspose dans 7...0-0 et 8...d5?!"
                                   }
                                  },
                                  "dxe4": {
@@ -2029,6 +2098,10 @@
                              }
                             }
                            }
+                          },
+                          "commentaires": {
+                           "Ne2": "Je trouve cet ordre de coups plus tricky, même si ça va retransposer dans la majorité des cas",
+                           "O-O-O": "Va retransposer dans 7.Cge2 la plupart du temps"
                           }
                          },
                          "a6": {
@@ -2155,6 +2228,9 @@
                                                  "cp": 10
                                                 }
                                                }
+                                              },
+                                              "commentaires": {
+                                               "Bxc3": "Les noirs ont des compensations, mais ça semble assez inhumain comme façon de jouer"
                                               }
                                              }
                                             }
@@ -2278,6 +2354,9 @@
                                              }
                                             }
                                            }
+                                          },
+                                          "commentaires": {
+                                           "Qxf6": "La finale n'est pas si prometteuse pour les blancs"
                                           }
                                          }
                                         }
@@ -2808,6 +2887,9 @@
                                  }
                                 }
                                }
+                              },
+                              "commentaires": {
+                               "Qg3": "Peut-être encore plus fort et plus simple pour prendre l'avantage que 8.Db5+"
                               }
                              }
                             },
@@ -2816,6 +2898,9 @@
                              "case": "b4"
                             }
                            }
+                          },
+                          "commentaires": {
+                           "O-O-O": "Telle est la version explosive en question"
                           }
                          },
                          "Bc5": {
@@ -3070,6 +3155,9 @@
                             "erreur": {
                              "san": "Bxf2",
                              "case": "f2"
+                            },
+                            "commentaires": {
+                             "Bxf2": "La gourmandise doit parfois être punie"
                             }
                            },
                            "e5": {
@@ -3160,6 +3248,9 @@
                              }
                             }
                            }
+                          },
+                          "commentaires": {
+                           "e5": "Jouable également"
                           }
                          },
                          "Be7": {
@@ -3338,6 +3429,10 @@
                            }
                           }
                          }
+                        },
+                        "commentaires": {
+                         "Bb4": "Le coup le plus joué par les noirs dans la pratique",
+                         "d5": "Ici les blancs ont deux options bien différentes, l'une tranquille et l'autre explosive"
                         }
                        }
                       }
@@ -3401,6 +3496,11 @@
                     "erreur": {
                      "san": "e5",
                      "case": "e5"
+                    },
+                    "commentaires": {
+                     "g6": "Je rencontre 10x plus de setup avec g6 que de e6",
+                     "Nb4": "C'est un réel coup d'épée dans l'eau qui n'accomplit pas grand chose pour les noirs",
+                     "e5": "Encore une fois, les noirs se font une case extrêmement faible sur \"d5\" sans aucune raison"
                     }
                    },
                    "Nf3": {
@@ -3411,6 +3511,9 @@
                      "cp": 5
                     }
                    }
+                  },
+                  "commentaires": {
+                   "Nc3": "On commence par 5.Cc3 plutôt que 5.Cf3 pour empêcher le contre-jeu noirs avec \"d5\""
                   }
                  },
                  "g6": {
@@ -3454,6 +3557,9 @@
                                "O-O": {
                                 "cp": 15
                                }
+                              },
+                              "commentaires": {
+                               "O-O": "Retranspose dans la ligne principale via 4...Cf6"
                               }
                              }
                             }
@@ -3551,6 +3657,9 @@
                                      }
                                     }
                                    }
+                                  },
+                                  "commentaires": {
+                                   "h4": "En anticipation d'un Cg6"
                                   }
                                  }
                                 }
@@ -3579,6 +3688,10 @@
                              }
                             }
                            }
+                          },
+                          "commentaires": {
+                           "Bd3": "Simple, efficace",
+                           "Bg5": "Jouable aussi"
                           }
                          },
                          "d5": {
@@ -3735,8 +3848,14 @@
                            }
                           }
                          }
+                        },
+                        "commentaires": {
+                         "b5": "Le coup le plus joué dans la pratique pour les noirs"
                         }
                        }
+                      },
+                      "commentaires": {
+                       "Qg3": "On change notre fusil d'épaule en plaçant notre dame sur cette magnifique case"
                       }
                      },
                      "Nf6": {
@@ -3750,6 +3869,9 @@
                        "Bf4": {
                         "cp": 6
                        }
+                      },
+                      "commentaires": {
+                       "Bf4": "Retranspose dans 4...Cf6 5.Cc3 e6"
                       }
                      }
                     }
@@ -3931,6 +4053,9 @@
                            }
                           }
                          }
+                        },
+                        "commentaires": {
+                         "g6": "L'inclusion de \"a6-c4\" dans la position change un peu la donne puisqu'on ne peut plus faire barrage au futur Fg7"
                         }
                        }
                       }
@@ -4088,6 +4213,9 @@
                        "Qg3": {
                         "cp": 28
                        }
+                      },
+                      "commentaires": {
+                       "Qg3": "Retranspose dans 4...e6 5.Cc3 a6 6.Dg3!"
                       }
                      }
                     }
@@ -4208,10 +4336,18 @@
                     "erreur": {
                      "san": "Nge7",
                      "case": "e7"
+                    },
+                    "commentaires": {
+                     "Nf6": "Retranspose dans 4...Cf6 5.Cc3 e5?!"
                     }
                    }
                   }
                  }
+                },
+                "commentaires": {
+                 "Nf6": "Ici il y une nuance qu'il n'y avait pas en cas de 4...g6 en premier",
+                 "a6": "C'est la \"petite ligne\" la plus intéressant pour les noirs",
+                 "e5": "Une grosse erreur stratégique qui créé des cases faibles dans le camp noirs sans raison"
                 }
                }
               }
@@ -4568,6 +4704,9 @@
         "erreur": {
          "san": "g6",
          "case": "g6"
+        },
+        "commentaires": {
+         "d6": "Pour les premovers abusifs"
         }
        },
        "Nf3": {
@@ -4854,6 +4993,9 @@
                                    "Nd5": {
                                     "cp": 24
                                    }
+                                  },
+                                  "commentaires": {
+                                   "Nd5": "On obtient une plutôt bonne version de la ligne principale avec \"g6\", sachant qu'ici les noirs ont joué 3...a6 qui n'est pas forcément le coup le plus utile"
                                   }
                                  }
                                 }
@@ -5001,6 +5143,9 @@
                  }
                 }
                }
+              },
+              "commentaires": {
+               "Qxd4": "Beaucoup moins percutant ici, on pourra pas retomber sur nos pattes"
               }
              }
             }

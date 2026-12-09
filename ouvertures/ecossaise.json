@@ -1014,6 +1014,9 @@
                     "erreur": {
                      "san": "Nf6",
                      "case": "f6"
+                    },
+                    "commentaires": {
+                     "Qf6": "On a étudié d6 et Ce7 précédemment."
                     }
                    }
                   }
@@ -1243,6 +1246,9 @@
                                              "case": "g4"
                                             }
                                            }
+                                          },
+                                          "commentaires": {
+                                           "O-O-O": "Menace e5"
                                           }
                                          }
                                         }
@@ -1257,6 +1263,9 @@
                                }
                               }
                              }
+                            },
+                            "commentaires": {
+                             "Bxc6": "Déjà vu précédemment"
                             }
                            }
                           }
@@ -3271,6 +3280,9 @@
                            }
                           }
                          }
+                        },
+                        "commentaires": {
+                         "Qf6": "On joue pour le 0-0-0"
                         }
                        }
                       }
@@ -3384,6 +3396,9 @@
                                        "O-O": {
                                         "cp": 101
                                        }
+                                      },
+                                      "commentaires": {
+                                       "O-O": "Suivi de Dc2, Cf3"
                                       }
                                      }
                                     }
@@ -5149,6 +5164,9 @@
                                }
                               }
                              }
+                            },
+                            "commentaires": {
+                             "Bc5": "comme dans la ligne classique ?!"
                             }
                            }
                           }
@@ -5386,6 +5404,9 @@
                                          }
                                         }
                                        }
+                                      },
+                                      "commentaires": {
+                                       "Bf4": "j'ai joué ça"
                                       }
                                      }
                                     }
@@ -5423,6 +5444,9 @@
                  "case": "g6"
                 }
                }
+              },
+              "commentaires": {
+               "Nxd4": "Position très déséquilibrée"
               }
              },
              "d5": {
@@ -6449,5 +6473,11 @@
   "e4 e5 Nf3 Nf6 Nc3 Nc6 Bb5 d6 d4 exd4 Nxd4 Bd7 Bxc6 Bxc6 Bg5 Be7 Nf5 O-O Qf3 Re8 O-O-O h6 Bxh6 gxh6 Qg3+": "3ème exemple (variante 2)",
   "e4 e5 Nf3 Nf6 Nc3 Nc6 Bb5 d6 d4 exd4 Nxd4 Bd7 Bxc6 Bxc6 Bg5 Be7 Nf5 O-O Qf3 Nxe4 Nxe7+": "3ème exemple (variante 3)",
   "e4 e5 Nf3 Nf6 Nc3 Nc6 Bb5 d6 d4 exd4 Nxd4 Bd7 Bxc6 Bxc6 Bg5 Be7 Nf5 O-O Qf3 d5 O-O-O dxe4 Rxd8 exf3 Nxe7+": "3ème exemple (variante 4)"
+ },
+ "plans_chapitres": {
+  "6... Cf6 avec 0-0": "On joue sur le clouage",
+  "6... d6": "On prend la case d5",
+  "3... Cge7": "On joue sur le contrôle du centre",
+  "4.... g6": "Ligne écossaise contre 4...g6 : les blancs installent leur attaque (Cc3, Fe3, Dd2, f3, puis grand roque) avant de jouer l'attaque à la baïonnette h4-h5. Attention au piège : si les noirs jouent 5...Cge7, alors 6.Fg5 Fg7 7.Cd5 ! Fxd4 8.Dxd4 Cxd4 9.Cf6+ ! Kf8 10.Fh6 mat !"
  }
 }

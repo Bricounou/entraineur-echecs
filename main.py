@@ -162,6 +162,8 @@ class Entrainement:
         self.mode_ligne = False
         self.ligne_finie = False
         self.nom_ligne = ""
+        self.commentaire = ""   # note du PGN (plan du chapitre ou coup joue)
+        self.plans = ouverture.get("plans_chapitres") or {}
         self.indices_utilises = 0
         self.indice_case = None
         self.indice_expiration = 0
@@ -174,7 +176,14 @@ class Entrainement:
         if self.ligne_cible:
             noms = ouverture.get("lignes_noms", {})
             self.nom_ligne = noms.get(" ".join(self.ligne_cible), "")
+        self.commentaire = self.commentaire_depart()
         self.preparer_tour()
+
+    def commentaire_depart(self):
+        """Plan du chapitre (commentaire d'entete du PGN) de la ligne courante."""
+        if not self.plans or not self.nom_ligne:
+            return ""
+        return self.plans.get(base_nom_ligne(self.nom_ligne), "")
 
     def meme_ligne(self, a, b):
         sa, sb = " ".join(a), " ".join(b)
@@ -273,6 +282,7 @@ class Entrainement:
             return
         self.mode_ligne = True
         self.nom_ligne = nom
+        self.commentaire = self.commentaire_depart()
         self.historique = list(cible)
         self.reprise = 0
         self.preparer_tour()
@@ -427,6 +437,7 @@ class Entrainement:
         self.demarrer_animation(move)
         self.board.push(move)
         sons.jouer("coup")
+        self.commentaire = (self.noeud.get("commentaires") or {}).get(san, "")
         self.avancer(san)
 
     def coup_utilisateur(self, move):
@@ -495,6 +506,7 @@ class Entrainement:
         self.demarrer_animation(move)
         self.board.push(move)
         self.case_erreur = None
+        self.commentaire = (self.noeud.get("commentaires") or {}).get(choisi, "")
         sons.jouer("coup")
         self.avancer(choisi)
 
@@ -504,6 +516,7 @@ class Entrainement:
         self.board = chess.Board()
         self.noeud = self.ouverture["arbre"]
         self.terminee = False
+        self.commentaire = self.commentaire_depart()
         self.dernier_coup = None
         self.selection = None
         self.coups_possibles = []
@@ -1270,6 +1283,7 @@ def main():
             y = texte_multi_lignes(ecran, entrainement.message, police_texte,
                                    entrainement.message_couleur,
                                    PANNEAU_X, y_message, PANNEAU_LARGEUR)
+            y_infos = y + (54 if not entrainement.terminee else 26)
             if not entrainement.terminee:
                 if "ia" in entrainement.noeud:
                     sous = police_petite.render(
@@ -1284,10 +1298,14 @@ def main():
                     ecran.blit(sous, (PANNEAU_X, y + 20))
                 aide = police_petite.render("Échap : menu", True, TEXTE)
                 ecran.blit(aide, (PANNEAU_X, HAUTEUR - 50))
+            if entrainement.commentaire:
+                y_infos = texte_multi_lignes(
+                    ecran, "« " + entrainement.commentaire + " »",
+                    police_petite, (150, 154, 170), PANNEAU_X, y_infos,
+                    PANNEAU_LARGEUR) + 8
             dessiner_historique(ecran, entrainement.historique,
                                 entrainement.ouverture.get("couleur_joueur", "blancs") == "blancs",
-                                police_petite, PANNEAU_X,
-                                y + (54 if not entrainement.terminee else 26),
+                                police_petite, PANNEAU_X, y_infos,
                                 HAUTEUR - 60, entrainement.coups_erreur)
 
         pygame.display.flip()

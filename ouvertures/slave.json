@@ -1691,6 +1691,9 @@
                                   },
                                   "eval": {
                                    "cp": 7
+                                  },
+                                  "commentaires": {
+                                   "e4": "Vukovic"
                                   }
                                  }
                                 },
@@ -1737,6 +1740,9 @@
                                  "Qb6": {
                                   "cp": 10
                                  }
+                                },
+                                "commentaires": {
+                                 "Qb6": "! Euwe"
                                 }
                                }
                               }
@@ -1768,12 +1774,18 @@
                              "a5": {
                               "cp": 175
                              }
+                            },
+                            "commentaires": {
+                             "a5": "Steinitz"
                             }
                            }
                           }
                          }
                         }
                        }
+                      },
+                      "commentaires": {
+                       "a3": "c5, b4"
                       }
                      }
                     }
@@ -1844,6 +1856,9 @@
                                       },
                                       "eval": {
                                        "cp": 22
+                                      },
+                                      "commentaires": {
+                                       "f4": "Zukertort,J-Steinitz,W (05)/Wch/1886/"
                                       }
                                      }
                                     }
@@ -4899,6 +4914,9 @@
                                          }
                                         }
                                        }
+                                      },
+                                      "commentaires": {
+                                       "Bc4": "le plus dangereux"
                                       }
                                      }
                                     }
@@ -4921,6 +4939,9 @@
                    }
                   }
                  }
+                },
+                "commentaires": {
+                 "a6": "la Variante Chebanenko de la Slave, popularisée à la fin des années 90 par Shirov."
                 }
                },
                "Bf4": {
