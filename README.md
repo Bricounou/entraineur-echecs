@@ -151,10 +151,13 @@ incohérents et les erreurs d'alternance (qui doit jouer à quel nud).
 
 ## Sons et écran « Mes progrès »
 
-- **Sons** : petit « toc » à chaque coup, double bip en cas de coup refusé,
-  carillon en fin de ligne. Les sons sont synthétisés au démarrage (aucun
-  fichier audio requis) et coupés automatiquement si aucun matériel audio
-  n'est disponible. Pour jouer sans son : variable d'environnement
+- **Sons** : « toc » à chaque coup, son d'erreur en cas de coup refusé,
+  son de victoire en fin de ligne. Ce sont les **vrais sons de Lichess**
+  (fichiers `sons_fichiers/Move.ogg`, `Error.ogg` et `Victory.ogg`, issus du
+  projet libre [lila](https://github.com/lichess-org/lila)). S'ils manquent
+  ou ne se chargent pas, le jeu retombe automatiquement sur des sons
+  synthétisés. Coupés automatiquement si aucun matériel audio n'est
+  disponible. Pour jouer sans son : variable d'environnement
   `CHESS_SANS_SON=1`.
 - **« Mes progrès »** : bouton du menu principal. Résumé par ouverture :
   lignes jouées et réussies (avec taux), meilleure série, lignes à
@@ -163,7 +166,9 @@ incohérents et les erreurs d'alternance (qui doit jouer à quel nud).
   aussi 4 fois plus souvent via « Nouvelle ligne ». Le bouton **Effacer mes
   progrès** (en haut à droite de l'écran) remet tous les compteurs à zéro :
   il demande une confirmation — le bouton devient « Vraiment tout effacer ? »,
-  un seul clic ne suffit pas.
+  un seul clic ne suffit pas. Chaque ligne d'ouverture a aussi son petit
+  bouton **Effacer** pour ne réinitialiser qu'une seule ouverture (même
+  protection : « Confirmer ? » au premier clic).
 
 ## Tout construire d'un coup (`tout_construire.sh`)
 

@@ -1,8 +1,11 @@
-"""Sons du jeu, generes a la volee (aucun fichier audio requis).
+"""Sons du jeu.
 
-Trois sons : "coup" (petit toc de piece), "erreur" (double bip grave),
-"fin" (carillon de fin de ligne). Tout est inoffensif : si le materiel
-audio est absent, muet ou bloque, le jeu reste utilisable sans son.
+Trois sons : "coup" (toc de piece), "erreur" (coup refuse),
+"fin" (fin de ligne). On utilise les vrais sons de Lichess
+(sons_fichiers/Move.ogg, Error.ogg, Victory.ogg — projet libre lila).
+Si un fichier manque ou ne se charge pas, on retombe sur une version
+synthetisee a la volee. Tout est inoffensif : si le materiel audio est
+absent, muet ou bloque, le jeu reste utilisable sans son.
 La variable d'environnement CHESS_SANS_SON desactive les sons.
 """
 
@@ -79,6 +82,12 @@ def _fin():
                    (0.30, lambda t: 1109 + 60 * t, 0.004))
 
 
+_CHEMIN_SONS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            "sons_fichiers")
+FICHIERS = {"coup": "Move.ogg", "erreur": "Error.ogg", "fin": "Victory.ogg"}
+GENERATEURS = {"coup": _coup, "erreur": _erreur, "fin": _fin}
+
+
 def init():
     """Prepare le mixeur et pre-charge les sons. Ne leve jamais d'exception :
     en cas de probleme audio, le jeu continue silencieusement."""
@@ -87,20 +96,22 @@ def init():
         return
     try:
         import pygame
-        # pygame.init() a peut-etre deja ouvert le mixeur a une autre frequence
-        # (44100 Hz par defaut) : nos sons sont fabriques pour TAUX, on impose
-        # donc la bonne frequence, quitte a reinitialiser le mixeur.
+        # Les sons synthetises de secours sont fabriques pour TAUX : si le
+        # mixeur tourne a une autre frequence (44100 Hz par defaut), on la
+        # corrige, quitte a le reinitialiser.
         init_actuel = pygame.mixer.get_init()
         if init_actuel and init_actuel[0] != TAUX:
             pygame.mixer.quit()
             init_actuel = None
         if not init_actuel:
             pygame.mixer.init(frequency=TAUX, size=-16, channels=1, buffer=512)
-        _sons = {
-            "coup": pygame.mixer.Sound(buffer=_coup()),
-            "erreur": pygame.mixer.Sound(buffer=_erreur()),
-            "fin": pygame.mixer.Sound(buffer=_fin()),
-        }
+        _sons = {}
+        for nom, fichier in FICHIERS.items():
+            chemin = os.path.join(_CHEMIN_SONS, fichier)
+            try:
+                _sons[nom] = pygame.mixer.Sound(chemin)   # vrai son de Lichess
+            except Exception:
+                _sons[nom] = pygame.mixer.Sound(buffer=GENERATEURS[nom]())
         _actif = True
     except Exception:
         _actif = False
