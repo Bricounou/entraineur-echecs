@@ -149,6 +149,24 @@ python3 verifier_ouvertures.py
 Il signale les coups illégaux ou mal orthographiés, les poids invalides, les nuds
 incohérents et les erreurs d'alternance (qui doit jouer à quel nud).
 
+## Tout construire d'un coup (`tout_construire.sh`)
+
+Le pipeline complet (conversion → filtrage → marquage des fautes → nommage →
+purge → vérification) est enchaîné par un script unique :
+
+```bash
+./tout_construire.sh etude_ecossaise.pgn ecossaise "Écossaise" blancs 11
+```
+
+Paramètres : fichier PGN, nom de base du JSON (sans extension), nom affiché
+dans le menu, couleur du joueur, puis (optionnel) le coup-max de purge —
+les lignes dont la faute adverse arrive après ce coup sont supprimées ;
+mettre `0` pour désactiver la purge.
+
+Stockfish est recherché via la variable d'environnement `STOCKFISH`, puis
+dans `/tmp/sf/stockfish/`, puis dans le `PATH`. Sur Windows (Git Bash),
+définis par exemple `export STOCKFISH="C:/stockfish/stockfish-windows-x86-64.exe"`.
+
 ## Convertir une étude Lichess en ouverture (`pgn_vers_ouvertures.py`)
 
 Tu peux transformer n'importe quel export PGN d'étude Lichess (bouton
