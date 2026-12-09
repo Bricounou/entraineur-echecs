@@ -5,7 +5,8 @@
 #   3. marquage de la faute adverse sur chaque ligne
 #   4. nommage des lignes d'apres les chapitres du PGN
 #   5. purge des lignes dont la faute arrive apres le coup-max
-#   6. re-nommage + verification de tous les JSON
+#   6. suppression des lignes doublons (memes coups du joueur)
+#   7. re-nommage + verification de tous les JSON
 #
 # Usage :
 #   ./tout_construire.sh etude_ecossaise.pgn ecossaise "Écossaise" blancs [coup-max]
@@ -64,14 +65,15 @@ echo "== 4/6 Nommage des lignes"
 python3 nommer_lignes.py
 
 if [ "$COUP_MAX" -gt 0 ]; then
-    echo "== 5/6 Purge (faute adverse apres le coup $COUP_MAX)"
+    echo "== 5/7 Purge (faute adverse apres le coup $COUP_MAX)"
     python3 purger_lignes.py "$JSON" --coup-max "$COUP_MAX"
-    echo "== 6/6 Re-nommage + verification"
-    python3 nommer_lignes.py
 else
-    echo "== 5/6 Purge desactivee (coup-max = 0)"
-    echo "== 6/6 Verification"
+    echo "== 5/7 Purge desactivee (coup-max = 0)"
 fi
+echo "== 6/7 Suppression des lignes doublons"
+python3 purger_doublons.py "$JSON"
+echo "== 7/7 Re-nommage + verification"
+python3 nommer_lignes.py
 python3 verifier_ouvertures.py
 
 echo "== Termine : $JSON"

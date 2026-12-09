@@ -177,7 +177,7 @@ incohérents et les erreurs d'alternance (qui doit jouer à quel nud).
 ## Tout construire d'un coup (`tout_construire.sh`)
 
 Le pipeline complet (conversion → filtrage → marquage des fautes → nommage →
-purge → vérification) est enchaîné par un script unique :
+purge → dédoublonnage → vérification) est enchaîné par un script unique :
 
 ```bash
 ./tout_construire.sh etude_ecossaise.pgn ecossaise "Écossaise" blancs 11
@@ -187,6 +187,13 @@ Paramètres : fichier PGN, nom de base du JSON (sans extension), nom affiché
 dans le menu, couleur du joueur, puis (optionnel) le coup-max de purge —
 les lignes dont la faute adverse arrive après ce coup sont supprimées ;
 mettre `0` pour désactiver la purge.
+
+Après la purge, `purger_doublons.py` supprime les **lignes doublons** : deux
+lignes où le joueur doit jouer exactement la même chose (l'une préfixe de
+l'autre, ou ne différant qu'au tout dernier coup) n'ont aucun intérêt en
+entraînement — une seule est conservée, la plus longue. Les noms de lignes
+sont ensuite re-numérotés (« variante 2, 5, 7 » → « variante 2, 3, 4 »).
+L'outil s'utilise aussi seul : `python3 purger_doublons.py ouvertures/*.json`.
 
 Stockfish est recherché via la variable d'environnement `STOCKFISH`, puis
 dans `/tmp/sf/stockfish/`, puis dans le `PATH`. Sur Windows (Git Bash),
