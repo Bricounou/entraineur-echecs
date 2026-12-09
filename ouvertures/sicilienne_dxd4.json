@@ -5342,5 +5342,27 @@
   "e4 c5 Nf3 e6 d4 cxd4 Qxd4 Nc6 Qd3 Nf6 Nc3": "Chapitre 4 : Les nuances dans les ordres de coups (variante 9)",
   "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nb5": "Chapitre 4 : Les nuances dans les ordres de coups (variante 10)",
   "e4 c5 Nf3 g6 d4 cxd4 Qxd4 Nf6 Nc3 Nc6 Qd3": "Chapitre 4 : Les nuances dans les ordres de coups (variante 11)"
+ },
+ "popularite_chapitres": {
+  "Chapitre 1 : Avec 'g6'": {
+   "part": 1.02,
+   "parties": 1,
+   "debut": "e4 c5 d4 cxd4 Qxd4 Nc6 Qd3 Nf6 Nf3"
+  },
+  "Chapitre 2 : Avec 'e6'": {
+   "part": 11.98,
+   "parties": 29,
+   "debut": "e4 c5 d4 cxd4 Qxd4 Nc6 Qd3 e6"
+  },
+  "Chapitre 3 : Les coups annexes": {
+   "part": 1.45,
+   "parties": 55,
+   "debut": "e4 c5 d4 e6"
+  },
+  "Chapitre 4 : Les nuances dans les ordres de coups": {
+   "part": 46.36,
+   "parties": 242681,
+   "debut": "e4 c5 Nf3 d6"
+  }
  }
 }

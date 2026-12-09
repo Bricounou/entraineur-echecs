@@ -6479,5 +6479,102 @@
   "6... d6": "On prend la case d5",
   "3... Cge7": "On joue sur le contrôle du centre",
   "4.... g6": "Ligne écossaise contre 4...g6 : les blancs installent leur attaque (Cc3, Fe3, Dd2, f3, puis grand roque) avant de jouer l'attaque à la baïonnette h4-h5. Attention au piège : si les noirs jouent 5...Cge7, alors 6.Fg5 Fg7 7.Cd5 ! Fxd4 8.Dxd4 Cxd4 9.Cf6+ ! Kf8 10.Fh6 mat !"
+ },
+ "popularite_chapitres": {
+  "2ème exemple": {
+   "part": 14.91,
+   "parties": 17,
+   "debut": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 d6"
+  },
+  "3... Cge7": {
+   "part": 10.53,
+   "parties": 18,
+   "debut": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 Nge7 Bf4"
+  },
+  "3... Df6 avec 0-0 des noirs": {
+   "part": 2.94,
+   "parties": 5,
+   "debut": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 Qf6 Qf3"
+  },
+  "3... Df6 avec 0-0-0 des noirs": {
+   "part": 25.93,
+   "parties": 42,
+   "debut": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 Qf6 Qe2 Nge7 h4"
+  },
+  "3ème exemple": {
+   "part": 11.78,
+   "parties": 36196,
+   "debut": "e4 e5 Nf3 Nf6"
+  },
+  "4.... g6": {
+   "part": 65.77,
+   "parties": 146,
+   "debut": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 g6 Nc3"
+  },
+  "4...Cf6": {
+   "part": 11.68,
+   "parties": 900,
+   "debut": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 Bd3"
+  },
+  "6... Cf6 avec 0-0": {
+   "part": 69.82,
+   "parties": 155,
+   "debut": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 Nf6 Qe2 O-O Bg5"
+  },
+  "6... Cf6 sans 0-0": {
+   "part": 61.22,
+   "parties": 210,
+   "debut": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 d6 Qe2"
+  },
+  "6... Cge7": {
+   "part": 9.36,
+   "parties": 16,
+   "debut": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 Nge7 a4"
+  },
+  "6... d6": {
+   "part": 15.74,
+   "parties": 54,
+   "debut": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 d6 a4"
+  },
+  "6...Df6": {
+   "part": 6.17,
+   "parties": 10,
+   "debut": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 Qf6 Qe2 Nge7 Nd5"
+  },
+  "Cf6 hâtif": {
+   "part": 0.88,
+   "parties": 1,
+   "debut": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 Nf6"
+  },
+  "Chap 1 : Explication des premiers coups": {
+   "part": 0.28,
+   "parties": 67,
+   "debut": "e4 e5 Nf3 Nc6 d4 d6"
+  },
+  "Chap 3 : Les variantes rares": {
+   "part": 16.22,
+   "parties": 36,
+   "debut": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 g6 Nxc6"
+  },
+  "Chap 4 : 3... Fc5": {
+   "part": 14.39,
+   "parties": 310,
+   "debut": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb4+"
+  },
+  "Chap 5 : 3... Cf6": {
+   "part": 1.95,
+   "parties": 114,
+   "debut": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 g3"
+  },
+  "Un autre plan : Le quatuor": {
+   "part": 2.92,
+   "parties": 20,
+   "debut": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 Nf6 a4"
+  },
+  "Un autre plan : le contrôle central": {
+   "part": 5.75,
+   "parties": 15213,
+   "debut": "e4 e5 Nf3 Nc6 Nc3"
+  }
  }
 }

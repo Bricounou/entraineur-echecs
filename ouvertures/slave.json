@@ -5581,5 +5581,17 @@
   "d4 d5 c4 c6 Nc3 e5 dxe5 d4 Nb1 f6 exf6 Nxf6 e3 Bb4+ Bd2 dxe3 Bxb4 exf2+ Ke2 fxg1=N+ Ke1 Qb6": "3. Cc3 et 4. e3 (variante 87)",
   "d4 d5 c4 c6 Nc3 e5 dxe5 d4 Nb1 f6 exf6 Nxf6 Nf3 Bc5": "3. Cc3 et 4. e3 (variante 88)",
   "d4 d5 c4 c6 Nc3 e5 dxe5 d4 Nb1 f6 exf6 Nxf6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2 c5 g3 O-O Bg2 Nc6 O-O Bf5": "3. Cc3 et 4. e3 (variante 89)"
+ },
+ "popularite_chapitres": {
+  "3. Cc3 et 4. e3": {
+   "part": 5.33,
+   "parties": 1401,
+   "debut": "d4 d5 c4 c6 Nc3 dxc4"
+  },
+  "e3 rapide": {
+   "part": 3.15,
+   "parties": 3495,
+   "debut": "d4 d5 c4 c6 e3"
+  }
  }
 }

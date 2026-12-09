@@ -1056,5 +1056,42 @@
   "d4 Nf6 Bf4 d5 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 Qe7 Ne5 Nd7 Nxd7 Bxd7 Bxd6 Qxd6 dxc5 Qxc5 Bxh7+ Kxh7 Qh5+ Kg8 Ne4 dxe4 Qxc5": "Piège n4 : Après un certain échange de cavaliers... (variante 2)",
   "d4 Nf6 Bf4 d5 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 b6 Ne5 Bb7 Ndf3 Re8 Ng5 Rf8 Qf3 h6 Nexf7 Rxf7 Bh7+ Nxh7 Qxf7+ Kh8 Qxb7 hxg5 Bxd6": "Piège n6 : Bon développement des 2 côtés puis fou b7 chez l'adversaire",
   "d4 Nf6 Bf4 c5 d5 Qb6 Nc3 Qxb2 Bd2 d6 Rb1 Qa3 Nb5 Qxa2 Nc7+ Kd7 Nxa8": "Piège n5 : c5 et attaque de dame sur b2"
+ },
+ "popularite_chapitres": {
+  "Introduction: London System": {
+   "part": 85.71,
+   "parties": 84,
+   "debut": "d4 d5 Bf4 Bf5 e3 e6"
+  },
+  "Piège n1 : En cas de fou blanc (développé) bloqué par e6": {
+   "part": 1.02,
+   "parties": 1,
+   "debut": "d4 d5 Bf4 Bf5 e3 Nc6"
+  },
+  "Piège n2 : Si le cavalier noir part en h5": {
+   "part": 3.43,
+   "parties": 77,
+   "debut": "d4 Nf6 Bf4 d5 e3 e6 c3"
+  },
+  "Piège n3 : Fou e7 et coups douteux": {
+   "part": 12.95,
+   "parties": 570,
+   "debut": "d4 Nf6 Bf4 d5 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Be7"
+  },
+  "Piège n4 : Après un certain échange de cavaliers...": {
+   "part": 14.41,
+   "parties": 262,
+   "debut": "d4 Nf6 Bf4 d5 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 Qe7"
+  },
+  "Piège n5 : c5 et attaque de dame sur b2": {
+   "part": 13.34,
+   "parties": 1192,
+   "debut": "d4 Nf6 Bf4 c5"
+  },
+  "Piège n6 : Bon développement des 2 côtés puis fou b7 chez l'adversaire": {
+   "part": 68.87,
+   "parties": 1252,
+   "debut": "d4 Nf6 Bf4 d5 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 b6"
+  }
  }
 }

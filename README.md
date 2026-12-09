@@ -202,6 +202,24 @@ s'affiche au début de la ligne, et la note d'un coup (« seul coup ! »,
 Les commentaires inutiles sont écartés automatiquement (résultats « 1-0 »,
 analyses automatiques Lichess, tags ECO).
 
+## Trier les chapitres par popularité (`popularite_chapitres.py`)
+
+Les menus « Travailler un chapitre » et « Choisir une ligne » listent les
+chapitres **du plus joué au moins joué**, avec le nombre de parties en
+parenthèses. Pour classer chaque chapitre, l'outil trouve le premier coup qui
+lui est propre (le coup adverse qui le distingue des autres chapitres) et
+interroge la base **masters de Lichess** (`explorer.lichess.ovh`) : le nombre
+de parties de maîtres où ce coup a été joué. Nécessite Internet
+(~1 requête par chapitre) et ne fait pas partie de `tout_construire.sh` :
+
+```bash
+python3 popularite_chapitres.py ouvertures/ecossaise.json
+python3 popularite_chapitres.py ouvertures/*.json
+```
+
+Sans données de popularité dans le JSON, les menus reviennent à l'ordre
+alphabétique.
+
 Stockfish est recherché via la variable d'environnement `STOCKFISH`, puis
 dans `/tmp/sf/stockfish/`, puis dans le `PATH`. Sur Windows (Git Bash),
 définis par exemple `export STOCKFISH="C:/stockfish/stockfish-windows-x86-64.exe"`.

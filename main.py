@@ -748,14 +748,21 @@ def base_nom_ligne(nom):
     return nom[:i].strip() if i != -1 else nom.strip()
 
 
-def chapitres_disponibles(lignes, noms):
-    """Liste triee des chapitres presents dans les lignes (sans doublons)."""
+def chapitres_disponibles(lignes, noms, popularite=None):
+    """Liste des chapitres presents dans les lignes, du plus joue au moins
+    joue (popularite = base masters de Lichess, voir popularite_chapitres.py) ;
+    sans donnees, ordre alphabetique."""
     chapitres = set()
     for ligne in lignes:
         base = base_nom_ligne(noms.get(" ".join(ligne), ""))
         if base:
             chapitres.add(base)
-    return sorted(chapitres, key=cle_tri)
+
+    def cle(chapitre):
+        p = (popularite or {}).get(chapitre)
+        return (-(p["parties"] if p else -1), cle_tri(chapitre))
+
+    return sorted(chapitres, key=cle)
 
 
 def lignes_du_chapitre(lignes, noms, chapitre):
@@ -767,8 +774,9 @@ def lignes_du_chapitre(lignes, noms, chapitre):
     return gardees or list(lignes)
 
 
-def construire_menu_lignes(lignes, noms):
-    """Entrees du menu : (label, nom, chemin)."""
+def construire_menu_lignes(lignes, noms, popularite=None):
+    """Entrees du menu : (label, nom, chemin). Les lignes sont groupees par
+    chapitre, chapitres les plus joues en premier (ordre de l'arbre sinon)."""
     entrees = []
     for i, ligne in enumerate(lignes):
         nom = noms.get(" ".join(ligne))
@@ -778,6 +786,11 @@ def construire_menu_lignes(lignes, noms):
         if len(ligne) > 5:
             ap += "…"
         entrees.append((f"{nom} — {ap}", nom, ligne))
+    if popularite:
+        def cle(item):
+            p = popularite.get(item[1])
+            return (-(p["parties"] if p else -1),)
+        entrees.sort(key=cle)
     return entrees
 
 
@@ -1178,17 +1191,26 @@ def main():
                             menu_lignes = construire_menu_lignes(
                                 lignes_du_chapitre(entrainement.lignes, noms,
                                                    entrainement.chapitre),
-                                noms)
+                                noms,
+                                entrainement.ouverture.get("popularite_chapitres"))
                             defilement_lignes = 0
                             etat = "lignes"
                         elif genre == "retour_lignes":
                             etat = "jeu"
                         elif genre == "chapitres":
+                            noms = entrainement.ouverture.get("lignes_noms", {})
+                            pop = entrainement.ouverture.get("popularite_chapitres")
                             lst = chapitres_disponibles(
-                                entrainement.lignes,
-                                entrainement.ouverture.get("lignes_noms", {}))
-                            menu_chapitres = [("Tous les chapitres", None)] + \
-                                             [(c, c) for c in lst]
+                                entrainement.lignes, noms, pop)
+                            menu_chapitres = [("Tous les chapitres", None)]
+                            for c in lst:
+                                p = (pop or {}).get(c)
+                                if p and p.get("parties") is not None:
+                                    n = p["parties"]
+                                    label = f"{c}  ({n} partie{'s' if n != 1 else ''})"
+                                else:
+                                    label = c
+                                menu_chapitres.append((label, c))
                             defilement_chapitres = 0
                             etat = "chapitres"
                         elif genre == "retour_chapitres":
