@@ -944,6 +944,7 @@ def main():
     defilement_lignes = 0
     menu_chapitres = []
     defilement_chapitres = 0
+    confirmation_progres = False
     autoquit_ms = int(os.environ.get("CHESS_AUTOQUIT_MS", "0"))
     debut = pygame.time.get_ticks()
 
@@ -958,7 +959,11 @@ def main():
                                              police_bouton)
         elif etat == "progres":
             boutons = [("← Retour", pygame.Rect(20, 20, 140, 44),
-                        ("retour", None))]
+                        ("retour", None)),
+                       ("Vraiment tout effacer ?" if confirmation_progres
+                        else "Effacer mes progrès",
+                        pygame.Rect(LARGEUR - 264, 20, 244, 44),
+                        ("effacer_progres", None))]
         elif etat == "lignes":
             boutons = boutons_menu_lignes(menu_lignes, defilement_lignes, police_texte)
         elif etat == "chapitres":
@@ -1007,6 +1012,7 @@ def main():
                         etat = "ouverture"
                     elif etat == "ouverture" or etat == "progres":
                         etat = "couleur"
+                        confirmation_progres = False
                 elif event.key == pygame.K_SPACE and etat == "jeu" and entrainement.terminee:
                     entrainement.rejouer()
                 elif etat == "lignes" and event.key == pygame.K_DOWN:
@@ -1037,8 +1043,16 @@ def main():
                             etat = "ouverture"
                         elif genre == "retour":
                             etat = "couleur"
+                            confirmation_progres = False
                         elif genre == "progres":
                             etat = "progres"
+                        elif genre == "effacer_progres":
+                            if confirmation_progres:
+                                progression_donnees.clear()
+                                progression.sauvegarder(progression_donnees)
+                                confirmation_progres = False
+                            else:
+                                confirmation_progres = True
                         elif genre == "famille":
                             famille_choisie = valeur
                             etat = "variantes"

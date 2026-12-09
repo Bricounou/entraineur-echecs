@@ -160,7 +160,10 @@ incohérents et les erreurs d'alternance (qui doit jouer à quel nud).
   lignes jouées et réussies (avec taux), meilleure série, lignes à
   retravailler (ratées plus souvent que réussies), lignes jamais vues et
   ton coup fautif le plus fréquent. Les lignes à retravailler reviennent
-  aussi 4 fois plus souvent via « Nouvelle ligne ».
+  aussi 4 fois plus souvent via « Nouvelle ligne ». Le bouton **Effacer mes
+  progrès** (en haut à droite de l'écran) remet tous les compteurs à zéro :
+  il demande une confirmation — le bouton devient « Vraiment tout effacer ? »,
+  un seul clic ne suffit pas.
 
 ## Tout construire d'un coup (`tout_construire.sh`)
 
