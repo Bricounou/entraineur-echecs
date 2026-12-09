@@ -18,7 +18,7 @@ PLATEAU_X, PLATEAU_Y = 40, 40
 PANNEAU_X = PLATEAU_X + 8 * TAILLE_CASE + 24
 PANNEAU_LARGEUR = LARGEUR - PANNEAU_X - 24
 FPS = 60
-DELAI_COUP_IA = 500  # ms
+DELAI_COUP_IA = 900  # ms avant que l'ordinateur ne joue son coup
 NB_COUPS_BASES = 16  # 8 coups pleins
 LIGNES_VISIBLES = 11  # lignes affichees a l'ecran dans le menu deroulant
 
