@@ -148,6 +148,8 @@ class Entrainement:
         self.essais = 0
         self.terminee = False
         self.dernier_coup = None
+        self.animation = None   # glissement de piece : dict(piece, de, vers,
+                                # debut, duree, capturee) ou None
         self.heure_coup_ia = None
         self.historique = []
         self.reprise = None
@@ -209,6 +211,17 @@ class Entrainement:
                                          self.ouverture["nom"], signatures)
         choix = random.choices(indices, weights=poids, k=1)[0]
         return self.lignes[choix]
+
+    def demarrer_animation(self, move):
+        """Prepare le glissement d'une piece vers sa case d'arrivee.
+        A appeler AVANT board.push (il faut lire la position d'avant)."""
+        piece = self.board.piece_at(move.from_square)
+        if piece is None:
+            return
+        self.animation = {"piece": piece, "de": move.from_square,
+                          "vers": move.to_square,
+                          "debut": pygame.time.get_ticks(), "duree": 220,
+                          "capturee": self.board.piece_at(move.to_square)}
 
     def coup_cible(self):
         """Coup que la ligne visee donne a ce tour-ci, ou None."""
@@ -411,6 +424,7 @@ class Entrainement:
             self.erreur_vive = True
         move = self.board.parse_san(san)
         self.dernier_coup = move
+        self.demarrer_animation(move)
         self.board.push(move)
         sons.jouer("coup")
         self.avancer(san)
@@ -478,6 +492,7 @@ class Entrainement:
         else:
             self.historique.append(choisi)
         self.dernier_coup = move
+        self.demarrer_animation(move)
         self.board.push(move)
         self.case_erreur = None
         sons.jouer("coup")
@@ -525,6 +540,8 @@ class Entrainement:
         if self.indice_expiration and maintenant >= self.indice_expiration:
             self.indice_case = None
             self.indice_expiration = 0
+        if self.animation and maintenant >= self.animation["debut"] + self.animation["duree"]:
+            self.animation = None
         if self.heure_coup_ia is not None and maintenant >= self.heure_coup_ia and not self.terminee:
             self.heure_coup_ia = None
             self.jouer_ia()
@@ -615,10 +632,41 @@ def dessiner_plateau(ecran, board, police, police_coords, entrainement, pieces):
                 ecran.blit(surf, surf.get_rect(topleft=(rect.left + 4, rect.top + 3)))
 
             piece = board.piece_at(case)
-            if piece:
+            if piece and not (entrainement.animation
+                              and case == entrainement.animation["vers"]):
+                # pendant le glissement, la piece arrivee n'est pas encore dessinee
                 dessiner_piece(ecran, police, GLYPHES[piece.symbol().upper()],
                                piece.color == chess.WHITE, rect,
                                pieces.get((piece.color == chess.WHITE, piece.symbol().upper())))
+
+    anim = entrainement.animation
+    if anim:
+        # glissement a la Lichess : la piece vole de sa case de depart a sa
+        # case d'arrivee (la piece capturee reste visible dessous)
+        t = min(1.0, (pygame.time.get_ticks() - anim["debut"]) / anim["duree"])
+        t = 1 - (1 - t) * (1 - t)   # freinage doux en fin de course
+        def pixel(case):
+            f, r = chess.square_file(case), chess.square_rank(case)
+            if entrainement.vue_inversee:
+                f, r = 7 - f, 7 - r
+            else:
+                r = 7 - r   # rang 1 = rangee du BAS a l'ecran
+            return (PLATEAU_X + f * TAILLE_CASE, PLATEAU_Y + r * TAILLE_CASE)
+        xd, yd = pixel(anim["de"])
+        xa, ya = pixel(anim["vers"])
+        x = round(xd + (xa - xd) * t)
+        y = round(yd + (ya - yd) * t)
+        rect_arrivee = pygame.Rect(xa, ya, TAILLE_CASE, TAILLE_CASE)
+        if anim["capturee"]:
+            dessiner_piece(ecran, police, GLYPHES[anim["capturee"].symbol().upper()],
+                           anim["capturee"].color == chess.WHITE, rect_arrivee,
+                           pieces.get((anim["capturee"].color == chess.WHITE,
+                                       anim["capturee"].symbol().upper())))
+        dessiner_piece(ecran, police, GLYPHES[anim["piece"].symbol().upper()],
+                       anim["piece"].color == chess.WHITE,
+                       pygame.Rect(x, y, TAILLE_CASE, TAILLE_CASE),
+                       pieces.get((anim["piece"].color == chess.WHITE,
+                                   anim["piece"].symbol().upper())))
 
 
 def texte_multi_lignes(ecran, texte, police, couleur, x, y, largeur_max):
